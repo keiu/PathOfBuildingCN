@@ -18,6 +18,12 @@ SetMainObject(launch)
 jit.opt.start('maxtrace=4000','maxmcode=8192')
 collectgarbage("setpause", 400)
 
+-- 简中汉化：尽早安装绘制层翻译 hook（须在其它模块加载/任何绘制前）
+do
+	local ok, err = pcall(function() LoadModule("Modules/I18n") end)
+	if not ok then ConPrintf("I18n load failed: %s\n", tostring(err)) end
+end
+
 function GetVirtualScreenSize()
 	local width, height = GetScreenSize()
 	local scale = GetScreenScale and GetScreenScale() or 1.0
@@ -424,3 +430,5 @@ function launch:DrawPopup(r, g, b, fmt, ...)
 	DrawImage(nil, ox + 4, oy + 4, w - 8, h - 8)
 	DrawString(0, oy + 10, "CENTER", 20, "VAR", txt)
 end
+
+-- POB_ZH_SYNC: LAUNCH_DONE

@@ -10,6 +10,15 @@ local t_remove = table.remove
 local m_min = math.min
 local m_max = math.max
 
+-- 简中汉化：技能提示框里的静态片段单独翻译，避免动态拼接后整行查词失败。
+local function tr(s)
+	if _G.I18n and I18n.T then
+		return I18n.T(s)
+	end
+	return s
+end
+
+
 local groupSlotDropList = {
 	{ label = "None" },
 	{ label = "Weapon 1", slotName = "Weapon 1" },
@@ -1320,20 +1329,20 @@ end
 function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 	if socketGroup.explodeSources then
 		for _, source in ipairs(socketGroup.explodeSources) do
-			tooltip:AddLine(18, "^7Source: " .. colorCodes[source.rarity or "NORMAL"] .. (source.name or source.dn or "???"))
+			tooltip:AddLine(18, tr("^7Source: ") .. colorCodes[source.rarity or "NORMAL"] .. (source.name or source.dn or "???"))
 		end
 		return
 	end
 	if socketGroup.enabled and not socketGroup.slotEnabled then
-		tooltip:AddLine(16, "^7Note: this group is disabled because it is socketed in the inactive weapon set.")
+		tooltip:AddLine(16, tr("^7Note: this group is disabled because it is socketed in the inactive weapon set."))
 	end
 	local sourceSingle = socketGroup.sourceItem or socketGroup.sourceNode
 	if sourceSingle then
-		tooltip:AddLine(18, "^7Source: " .. colorCodes[sourceSingle.rarity or "NORMAL"] .. sourceSingle.name)
+		tooltip:AddLine(18, tr("^7Source: ") .. colorCodes[sourceSingle.rarity or "NORMAL"] .. sourceSingle.name)
 		tooltip:AddSeparator(10)
 	-- Identify curses granted by Custom Modifiers in the skill-group tooltip.
 	elseif socketGroup.source == "Config" then
-		tooltip:AddLine(18, "^7Source: " .. colorCodes.NORMAL .. "Custom Modifiers")
+		tooltip:AddLine(18, tr("^7Source: ") .. colorCodes.NORMAL .. tr("Custom Modifiers"))
 		tooltip:AddSeparator(10)
 	end
 	local gemShown = { }
@@ -1341,11 +1350,11 @@ function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 		if index > 1 then
 			tooltip:AddSeparator(10)
 		end
-		tooltip:AddLine(16, "^7Active Skill #"..index..":")
+		tooltip:AddLine(16, tr("^7Active Skill #")..index.."：")
 		for _, skillEffect in ipairs(activeSkill.effectList) do
 			tooltip:AddLine(20, string.format("%s%s ^7%d%s/%d%s",
 				data.skillColorMap[skillEffect.grantedEffect.color],
-				skillEffect.grantedEffect.name,
+				tr(skillEffect.grantedEffect.name),
 				skillEffect.srcInstance and skillEffect.srcInstance.level or skillEffect.level,
 				(skillEffect.srcInstance and skillEffect.level > skillEffect.srcInstance.level) and colorCodes.MAGIC.."+"..(skillEffect.level - skillEffect.srcInstance.level).."^7" or "",
 				skillEffect.srcInstance and skillEffect.srcInstance.quality or skillEffect.quality,
@@ -1357,11 +1366,11 @@ function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 		end
 		if activeSkill.minion then
 			tooltip:AddSeparator(10)
-			tooltip:AddLine(16, "^7Active Skill #" .. index .. "'s Main Minion Skill:")
+			tooltip:AddLine(16, tr("^7Active Skill #") .. index .. tr("'s Main Minion Skill:"))
 			local activeEffect = activeSkill.minion.mainSkill.effectList[1]
 			tooltip:AddLine(20, string.format("%s%s ^7%d%s/%d%s",
 				data.skillColorMap[activeEffect.grantedEffect.color],
-				activeEffect.grantedEffect.name,
+				tr(activeEffect.grantedEffect.name),
 				activeEffect.srcInstance and activeEffect.srcInstance.level or activeEffect.level,
 				(activeEffect.srcInstance and activeEffect.level > activeEffect.srcInstance.level) and colorCodes.MAGIC .. "+" .. (activeEffect.level - activeEffect.srcInstance.level) .. "^7" or "",
 				activeEffect.srcInstance and activeEffect.srcInstance.quality or activeEffect.quality,
@@ -1378,7 +1387,7 @@ function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 			if showOtherHeader then
 				showOtherHeader = false
 				tooltip:AddSeparator(10)
-				tooltip:AddLine(16, "^7Inactive Gems:")
+				tooltip:AddLine(16, tr("^7Inactive Gems:"))
 			end
 			local reason = ""
 			local displayEffect = gemInstance.displayEffect or gemInstance
@@ -1397,12 +1406,12 @@ function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 			end
 			tooltip:AddLine(20, string.format("%s%s ^7%d%s/%d%s %s",
 				gemInstance.color,
-				(gemInstance.grantedEffect and gemInstance.grantedEffect.name) or (gemInstance.gemData and gemInstance.gemData.name) or gemInstance.nameSpec,
+				tr((gemInstance.grantedEffect and gemInstance.grantedEffect.name) or (gemInstance.gemData and gemInstance.gemData.name) or gemInstance.nameSpec),
 				displayEffect.srcInstance and displayEffect.srcInstance.level or displayEffect.level,
 				displayEffect.level > gemInstance.level and colorCodes.MAGIC .. "+" .. (displayEffect.level - gemInstance.level) .. "^7" or "",
 				displayEffect.srcInstance and displayEffect.srcInstance.quality or displayEffect.quality,
 				displayEffect.quality > gemInstance.quality and colorCodes.MAGIC .. "+" .. (displayEffect.quality - gemInstance.quality) .. "^7" or "",
-				reason
+				tr(reason)
 			))
 		end
 	end
@@ -1557,3 +1566,5 @@ function SkillsTabClass:SetActiveSkillSet(skillSetId, deferSync)
 		self.build:SyncLoadouts()
 	end
 end
+
+-- POB_ZH_SYNC: SKILLS_TAB_DONE

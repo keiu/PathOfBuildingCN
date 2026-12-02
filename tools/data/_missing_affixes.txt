@@ -1,0 +1,894 @@
+(-10-10)% reduced Charges per use
+(-10-10)% reduced Quantity of Items found
+(-10-10)% reduced Skill Effect Duration
+(-15-15)% reduced Mana Reservation Efficiency of Skills
+(-16-16)% reduced Attack Speed
+(-17-17)% reduced maximum Life
+(-20-20)% reduced Skill Effect Duration
+(-35-35)% reduced Duration
+(-40-40)% reduced Area of Effect for Attacks
+(10-12)% chance to Avoid Elemental Damage from Hits during Soul Gain Prevention
+(10-15)% increased Elemental Damage per 1% Missing
+(12-15)% chance to gain a Power Charge on Killing an Enemy affected by fewer than 5 Poisons
+(14-16)% increased Mine Laying Speed
+(15-20)% increased Cold Damage per 1% Cold Resistance above 75%
+(15-20)% increased Cold Damage per 1% Missing Cold Resistance, up to a maximum of 300%
+(15-20)% increased Fire Damage per 1% Missing Fire Resistance, up to a maximum of 300%
+(15-20)% increased Lightning Damage per 1% Lightning Resistance above 75%
+(15-25)% increased Poison Duration if you have at least 150 Intelligence
+(2-2.5)% of Life Regenerated per Second if you've dealt a Critical Strike in the past 8 seconds
+(20-25)% chance to inflict Withered for 2 seconds on Hit
+(20-25)% increased Spell Damage for each 200 total Mana you have Spent Recently, up to 2000%
+(20-30)% chance on Melee Hit for the Strongest Impale on target to last for 1 additional Hit
+(25-30)% chance to gain a Frenzy Charge on Killing an Enemy affected by at least 5 Poisons
+(25-30)% increased Damage if you Summoned a Golem in the past 8 seconds
+(3-4) to (7-8) added Fire Damage per 100 of Maximum Life or Maximum Mana, whichever is lower
+(30-40)% chance for Elemental Resistances to count as being 90% against Enemy Hits
+(30-40)% chance to Chill Attackers for 4 seconds on Block
+(30-40)% chance to Shock Attackers for 4 seconds on Block
+(30-40)% chance when you Kill a Scorched Enemy to Burn Each surrounding
+(30-40)% increased Elemental Damage with Hits and Ailments for
+(35--35)% increased Mana Burn rate
+(4-6)% chance for a damaging Retaliation skill to
+(4-6)% chance to throw up to 4 additional Traps
+(4-6)% increased Burning Damage for each time you have Shocked a Non-Shocked Enemy Recently, up to a maximum of 120%
+(40-50)% increased Projectile Attack Damage while you have at least 200 Dexterity
+(40-60)% increased Damage with Hits and Ailments against Enemies affected by 3 Spider's Webs
+(45-60)% chance on Melee Hit for the Strongest Impale on target to last for 1 additional Hit
+(5-10) to (20-25) Added Attack Chaos Damage per 100 Maximum Mana
+(5-10)% increased Elemental Damage per 1% Fire, Cold, or Lightning Resistance above 75%
+(5-10)% increased Maximum Recovery per Life Leech for each 5% of Life Reserved
+(50-60)% increased Cost of Skills for each 200 total Mana Spent Recently
+(50-60)% increased Critical Strike Chance while you have at least 200 Intelligence
+(50-60)% increased Spell Damage for each 200 total Mana you have Spent Recently, up to 2000%
+(6-8)% increased Elemental Damage per 1% Fire, Cold, or Lightning Resistance above 75%
+(6-9)% chance to Avoid Elemental Damage from Hits during Soul Gain Prevention
+(60-80)% increased Critical Strike Chance for Spells
+(60-80)% reduced Reflected Damage taken during Effect
+(7-12)% increased Mine Laying Speed
+(75-100)% increased Damage with Poison if you have at least 300 Dexterity
+(8-12)% increased Burning Damage for each time you have Shocked a Non-Shocked Enemy Recently, up to a maximum of 120%
++(-1-1) to Level of all Spell Skill Gems
++(-10-10) to maximum number of Eaten Souls
++(-13-13)% to Chaos Resistance
++(-15-15)% to all Elemental Resistances
++(-2-2) seconds to Avian's Flight Duration
++(-2-2) seconds to Avian's Might Duration
++(-200-200) to maximum Life
++(-23-23)% to Chaos Resistance
++(-25-50)% to Cold Resistance
++(-25-50)% to Fire Resistance
++(-25-50)% to Lightning Resistance
++(-3-3)% to maximum Cold Resistance
++(-3-3)% to maximum Fire Resistance
++(-3-3)% to maximum Lightning Resistance
++(-30-30)% to Cold Resistance
++(-30-30)% to Fire Resistance
++(-30-30)% to Lightning Resistance
++(-40-40)% to Item Rarity
++(-40-90) to Maximum Charges
++(-5-5) to Maximum Rage
++(1-5)% to Item Rarity per Mana Burn, up to a maximum of 100%
++(20-25)% to all Elemental Resistances while you have at least 200 Strength
++(25-35)% to Damage over Time Multiplier for Bleeding from Hits with this Weapon
++(40-60)% to Damage over Time Multiplier if you've dealt a Critical Strike in the past 8 seconds
++(700-1000) to maximum Life if there are no Life Modifiers on other Equipped Items
++0.15% to Off Hand Critical Strike Chance per 10 Maximum Energy Shield on Shield
++0.2% to Off Hand Critical Strike Chance per 10 Maximum Energy Shield on Shield
++1 Life per 4 Dexterity
++1 Mana per 4 Strength
++1 maximum Energy Shield per 5 Strength
++1 to Level of Socketed Skill Gems per 25 Player Levels
++1 to Maximum Energy Shield per 5 Armour on Equipped Shield
++1 to Maximum Life per 10 Dexterity
++1 to Maximum Life per 2 Intelligence
++1 to maximum Mana per 2 Intelligence
++1 to maximum number of Raised Zombies per 300 Strength
++1 to maximum number of Raised Zombies per 500 Strength
++1 to maximum number of Sacred Wisps
++1 to maximum number of Summoned Golems if you have 3 Primordial Items Socketed or Equipped
++1 to number of Sacred Wisps Summoned
++1% Chance to Block Attack Damage per 50 Strength
++1% to Chaos Resistance per 1% Cold Resistance
++1% to Chaos Resistance per 1% Fire Resistance
++1% to Chaos Resistance per 1% Lightning Resistance
++1% to Critical Strike Multiplier per 1% Chance to Block Attack Damage
++1% to Item Rarity per 15 Rampage Kills
++1% to all Elemental Resistances per 15 Omniscience
++10% to Off Hand Critical Strike Multiplier per
++100 to Accuracy Rating per 10 Intelligence on Unallocated Passives in Radius
++125 to Accuracy Rating per 10 Dexterity on Unallocated Passives in Radius
++125 to Accuracy Rating per 10 Intelligence on Unallocated Passives in Radius
++15 to Maximum Mana per 10 Dexterity on Unallocated Passives in Radius
++2 Accuracy Rating per 2 Intelligence
++2 Mana per 4 Strength
++2 maximum Energy Shield per 5 Strength
++2 to Maximum Life per 10 Dexterity
++2 to Maximum Life per 10 Intelligence
++2% to all Elemental Resistances per 10 Devotion
++20 to Evasion Rating per 5 Maximum Energy Shield on Equipped Shield
++20% to Off Hand Critical Strike Multiplier per
++3% Chance to Block Attack Damage while you have at least 5 Crab Barriers
++3% to Damage over Time Multiplier per 10 Intelligence on Unallocated Passives in Radius
++30 to maximum Energy Shield per 100 Reserved Life
++4 Accuracy Rating per 2 Intelligence
++4% to Off Hand Critical Strike Multiplier per 10 Maximum Energy Shield on Shield
++5 to Armour per 5 Evasion Rating on Equipped Shield
++5% Chance to Block Attack Damage while you have at least 10 Crab Barriers
++5% to Critical Strike Multiplier per 10 Strength on Unallocated Passives in Radius
++7% to Critical Strike Multiplier per 10 Strength on Unallocated Passives in Radius
+-1 Dexterity per 1 Dexterity on Allocated Passives in Radius
+-1 Intelligence per 1 Intelligence on Allocated Passives in Radius
+-1 Strength per 1 Strength on Allocated Passives in Radius
+-1% Chance to Block Attack Damage for every 200 Fire Damage taken from Hits Recently
+-2 to level of Socketed Skill Gems per Socketed Gem
+0.5% of Damage Leeched as Life while you have at least 5 total Endurance, Frenzy and Power Charges
+0.5% of Spell Damage Leeched as Life if Equipped Shield has at least 30% Chance to Block
+1% additional Physical Damage Reduction per 10 Strength on Allocated Passives in Radius
+1% increased Area of Effect per 20 Intelligence
+1% increased Area of Effect per Enemy killed recently, up to 50%
+1% increased Armour per 16 Strength when in Off Hand
+1% increased Armour per 50 Reserved Mana
+1% increased Attack Damage per 450 Armour
+1% increased Attack Damage per 450 Evasion Rating
+1% increased Attack Speed per 10 Dexterity
+1% increased Attack Speed per 25 Dexterity
+1% increased Bleeding Duration per 12 Intelligence
+1% increased Claw Physical Damage per 3 Dexterity Allocated in Radius
+1% increased Damage per 15 Dexterity
+1% increased Damage per 8 Strength when in Main Hand
+1% increased Elemental Damage per 10 Dexterity
+1% increased Energy Shield per 10 Strength
+1% increased Evasion Rating per 3 Dexterity Allocated in Radius
+1% increased Fire Damage per 20 Strength
+1% increased Lightning Damage per 10 Intelligence
+1% increased Melee Physical Damage per 10 Dexterity
+1% increased Melee Physical Damage with Unarmed Attacks per 3 Dexterity Allocated in Radius
+1% increased Minion Attack and Cast Speed per 10 Devotion
+1% increased Movement Speed per 600 Evasion Rating, up to 75%
+1% increased Projectile Attack Damage per 200 Accuracy Rating
+1% increased Spell Damage per 10 Intelligence
+1% increased effect of Non-Curse Auras per 10 Devotion
+1% reduced Mana Cost of Skills per 10 Devotion
+10% chance that if you would gain a Crab Barrier, you instead gain up to
+10% chance to Cause Monsters to Flee
+10% chance to Trigger Level 10 Summon Raging Spirit on Kill
+10% chance to Trigger Level 18 Animate Guardian's Weapon when Animated Weapon Kills an Enemy
+10% chance to deal Double Damage while you have at least 200 Strength
+10% chance to gain Adrenaline for 2 Seconds when Leech is
+10% chance to gain Chaotic Might for 10 seconds on Kill
+10% chance to gain Onslaught for 4 Seconds when Leech is
+10% chance to gain an Endurance, Frenzy or Power Charge when any
+10% chance to grant a Frenzy Charge to Allies within 4 metres on Kill
+10% chance to grant a Power Charge to Allies within 4 metres on Kill
+10% increased Elemental Damage with Hits and Ailments for
+10% increased Evasion Rating per 500 Maximum Mana
+10% increased Movement Speed for each Poison on you up to a maximum of 50%
+10% increased Movement Speed for you and nearby Allies
+10% reduced Armour per 50 Strength
+100% of Life Recovery from Flasks is applied to Allies within 7.5 metres instead of You
+120% increased Spell Damage if you've dealt a Critical Strike in the past 8 seconds
+15% increased Damage for each Poison on you up to a maximum of 75%
+15% increased Movement Speed for 9 seconds on Throwing a Trap
+16% increased Physical Weapon Damage per 10 Strength
+2 Enemy Writhing Worms escape the Flask when used
+2% increased Area of Effect per 25 Rampage Kills
+2% increased Attack Critical Strike Chance per 200 Accuracy Rating
+2% increased Effect of Shrine Buffs on you for each 5% of Life Reserved
+2% increased Energy Shield per 10 Strength
+2% increased Evasion Rating per 10 Intelligence
+2% increased Evasion Rating per 500 Maximum Mana
+2% increased Life Recovery Rate per 10 Strength on Allocated Passives in Radius
+2% increased Mana Recovery Rate per 10 Intelligence on Allocated Passives in Radius
+2% increased Mana Reservation Efficiency of Skills per 250 total Attributes
+2% increased Melee Physical Damage per 10 Dexterity
+2% increased Minion Attack Speed per 50 Dexterity
+2% increased Minion Movement Speed per 50 Dexterity
+2% increased Movement Speed per 10 Dexterity on Allocated Passives in Radius
+2% increased Physical Damage Over Time per 10 Dexterity
+2% increased Spell Critical Strike Chance per 100 Player Maximum Life
+2% increased Spell Damage per 100 Player Maximum Life
+2% reduced Life Recovery Rate per 10 Strength on Unallocated Passives in Radius
+2% reduced Mana Recovery Rate per 10 Intelligence on Unallocated Passives in Radius
+2% reduced Movement Speed per 10 Dexterity on Unallocated Passives in Radius
+20% chance for Poisons inflicted with this Weapon to deal 300% more Damage
+20% chance to Freeze Enemies for 1 second when they Hit you
+20% chance to Trigger Level 16 Molten Burst on Melee Hit
+20% chance to Trigger Level 20 Shade Form when you Use a Socketed Skill
+20% chance to Trigger Level 20 Summon Spectral Wolf on Critical Strike with this Weapon
+20% chance to Trigger Level 20 Summon Volatile Anomaly on Kill
+20% chance to Trigger Level 20 Tentacle Whip on Kill
+20% chance to Trigger Level 25 Summon Spectral Wolf on Critical Strike with this Weapon
+20% chance to Trigger Socketed Spell on Kill, with a 0.5 second Cooldown
+20% chance when you Kill a Magic Monster to gain its Modifiers for 60 seconds
+20% increased Elemental Damage with Hits and Ailments for
+20% increased Evasion Rating per 500 Maximum Mana
+20% increased Main Hand Critical Strike Chance per
+20% less Effect of Curses from Socketed Hex Skills
+200 Lightning Damage taken per second per Power Charge if
+25% chance that if you would gain Power Charges, you instead gain up to
+25% chance to Trigger Level 10 Summon Raging Spirit on Kill
+25% chance to Trigger Level 20 Animate Weapon on Kill
+25% chance to Trigger a Socketed Spell when you Attack with a Bow, with a 0.3 second Cooldown
+25% chance to create Profane Ground on Critical
+3% increased Defences from Equipped Shield per 10 Devotion
+3% increased Effect of non-Damaging Ailments on Enemies per 10 Devotion
+3% increased Life Recovery Rate per 10 Strength on Allocated Passives in Radius
+3% increased Mana Cost Efficiency per 10 Devotion
+3% increased Mana Recovery Rate per 10 Intelligence on Allocated Passives in Radius
+3% increased Mana Reservation Efficiency of Skills per 250 total Attributes
+3% increased Movement Speed per 10 Dexterity on Allocated Passives in Radius
+3% increased Spell Critical Strike Chance per 100 Player Maximum Life
+3% increased Spell Damage per 100 Player Maximum Life
+3% increased Totem Life per 10 Strength Allocated in Radius
+3% of their Life as Physical Damage
+30% chance to Trigger Socketed Spells when you Spend at least 100 Mana on an
+30% chance to Trigger a Socketed Lightning Spell on Hit, with a 0.25 second Cooldown
+30% increased Movement Speed for 9 seconds on Throwing a Trap
+300 Lightning Damage taken per second per Power Charge if
+33% chance to Blind Enemies within 1.2 metres when gaining Her Blessing
+4 seconds while wielding an Axe
+4% increased Area Damage per 10 Devotion
+4% increased Brand Damage per 10 Devotion
+4% increased Elemental Damage per 10 Devotion
+4% increased Totem Damage per 10 Devotion
+4% reduced Duration of Curses on you per 10 Devotion
+4% reduced Elemental Ailment Duration on you per 10 Devotion
+40% increased Main Hand Critical Strike Chance per
+400 Lightning Damage taken per second per Power Charge if
+5 Cinderflame, applying -25% to Fire Resistance
+5% chance to Gain Unholy Might for 4 seconds on Melee Kill
+5% chance to deal Triple Damage while you have at least 400 Strength
+5% chance to gain Chaotic Might for 10 seconds on Kill
+5% chance to grant Chaotic Might to Enemies within 2 metres on Kill
+5% chance to grant Onslaught to Enemies within 2 metres on Kill
+5% chance to grant a Frenzy Charge to Allies within 4 metres on Hit
+5% chance to grant an Endurance Charge to Allies within 4 metres on Hit
+5% increased Chaos Damage per 10 Intelligence from Allocated Passives in Radius
+5% increased Critical Strike Chance per 25 Intelligence
+5% increased Spell Critical Strike Chance per 100 Player Maximum Life
+5% increased Spell Damage per 100 Player Maximum Life
+5% less Damage taken per 5 Rage, up to a maximum of 30%
+50% chance for Impales on Enemies you Kill to Reflect Damage to Enemies within 2.2 metres
+50% chance to Trigger Socketed Spells when you Spend at least 100 Mana on an
+50% chance to Trigger a Socketed Lightning Spell on Hit, with a 0.25 second Cooldown
+6% increased Spell Damage per 5% Chance to Block Attack Damage
+8% increased Effect of Arcane Surge on you per
+8% increased Spell Damage per 5% Chance to Block Attack Damage
+Accuracy Rating while wielding a Sword
+Adds 0 to 3 Lightning Damage to Attacks per 10 Intelligence
+Adds 1 maximum Lightning Damage to Attacks per 1 Dexterity Allocated in Radius
+Adds 1 to (24-35) Lightning Damage to Spells per 10 Intelligence
+Adds 1 to (32-53) Lightning Damage to Spells per 10 Intelligence
+Adds 1 to 10 Lightning Damage to Attacks with this Weapon per 10 Dexterity
+Adds 1 to 10 Lightning Damage to Attacks with this Weapon per 10 Intelligence
+Adds 1 to 12 Lightning Damage to Attacks with this Weapon per 10 Dexterity
+Adds 1 to 12 Lightning Damage to Attacks with this Weapon per 10 Intelligence
+Adds 1 to 2 Cold Damage to Attacks per 10 Dexterity
+Adds 1 to 2 Fire Damage to Attacks per 10 Strength
+Adds 1 to 3 Lightning Damage to Attacks with this Weapon per 10 Intelligence
+Adds 1 to 3 Physical Damage to Attacks per 25 Dexterity
+Adds 1 to 3 Physical Damage to Attacks per 25 Strength
+Adds 1 to 5 Lightning Damage to Attacks with this Weapon per 10 Intelligence
+Adds 1 to 6 Lightning Damage to Attacks with this Weapon per 10 Intelligence
+Adds 1 to 80 Chaos Damage to Attacks per 80 Strength
+Adds 1 to Maximum Life per 3 Intelligence Allocated in Radius
+Adds 2 to 4 Fire Damage to Attacks with this Weapon per 10 Strength
+Adds 2 to 5 Fire Damage to Attacks for every 1% your Light Radius is above base value
+Adds 3 to 5 Physical Damage to Attacks with this Weapon per 3 Player Levels
+Adds 4 to 7 Fire Damage to Attacks with this Weapon per 10 Strength
+Allies Regenerate 400 Life per second for the Poison's duration if within 3 metres
+Allies within 3 metres have +1 Fortification
+Allies within 3 metres have +10 Fortification
+Allies within 3 metres have +50% to Critical Strike Multiplier
+Allies within 3 metres have 30% increased Item Rarity
+Allies within 3.5 metres Recover 1% of your Maximum Life when you Die
+Allies within 3.5 metres Recover 2% of your Maximum Life when you Die
+Allies within 5 metres gain 1% of Life Regenerated per second
+Allies within 5 metres gain 2% of Life Regenerated per second
+Allies within 5 metres gain 4% of Life Regenerated per second
+Allies within 5 metres gain 40% increased Mana Regeneration Rate
+Allies within 5 metres gain 80% increased Mana Regeneration Rate
+Allies within 6 metres have (2-4)% increased Cast Speed per 100 Intelligence you have
+Allies within 6 metres have (4-6)% increased Defences per 100 Strength you have
+Allies within 6 metres have +(6-8)% to Critical Strike Multiplier per 100 Dexterity you have
+Allies within 6 metres have 1% Chance to Block Attack Damage per 100 Strength you have
+Allies within 7.5 metres gain 18% increased Damage
+Animated and Manifested Minions' Melee Strikes deal Splash
+Attack deals 30% increased Damage
+Attack skills can have 1 additional Totem Summoned at a time
+Attacks against you always Hit
+Attacks cannot Hit you
+Attacks with this Weapon deal 80 to 120 added Chaos Damage against
+Auras from Chaos Skills at (10-15)% of their value, up to a maximum of 150%
+Auras from Cold Skills at (10-15)% of their value, up to a maximum of 150%
+Auras from Fire Skills at (10-15)% of their value, up to a maximum of 150%
+Auras from Lightning Skills at (10-15)% of their value, up to a maximum of 150%
+Auras from Physical Skills at (10-15)% of their value, up to a maximum of 150%
+Bathed in the blood of (100-8000) sacrificed in the name of Doryani
+Bathed in the blood of (100-8000) sacrificed in the name of Mazcotl
+Bathed in the blood of (100-8000) sacrificed in the name of Xibaqua
+Bathed in the blood of (100-8000) sacrificed in the name of Zerphi
+Binding (100-8000) souls to phylacteries to sustain Zorath
+Bleeding Enemies you Kill Explode, dealing 5% of
+Blinding a non-Blinded Pinnacle Atlas Boss with this Weapon will
+Can Consume 4 Uncorrupted Support Gems
+Can be Allflame Crafted as if Rare
+Cannot gain Intangibility
+Cannot have Minions other than Animated Weapons
+Cannot have Minions other than Holy Armaments
+Cannot have Minions other than Living Lightning
+Cannot have Minions other than Raised Spectres
+Cannot have Minions other than Raised Spiders
+Cannot have Minions other than Raised Zombies
+Cannot have Minions other than Sentinels of Absolution
+Cannot have Minions other than Sentinels of Dominance
+Cannot have Minions other than Sentinels of Purity
+Cannot have Minions other than Summoned Golems
+Cannot have Minions other than Summoned Holy Relics
+Cannot have Minions other than Summoned Phantasms
+Cannot have Minions other than Summoned Raging Spirits
+Cannot have Minions other than Summoned Reapers
+Cannot have Minions other than Summoned Skeletons
+Cannot have Minions other than Summoned Spectral Wolves
+Carved to glorify (2000-10000) new faithful converted by High Templar Avarius
+Carved to glorify (2000-10000) new faithful converted by High Templar Dominus
+Carved to glorify (2000-10000) new faithful converted by High Templar Maxarius
+Carved to glorify (2000-10000) new faithful converted by High Templar Venarius
+Celestial Footprints
+Channelling Skills deal 4% increased Damage per 10 Devotion
+Chaos Skills inflict up to 15 Withered Debuffs on Hit for (5-7) seconds
+Chill Enemy for 1 second when Hit, reducing their Action Speed by 30%
+Cold-only Splash Damage to surrounding targets
+Commanded leadership over (10000-18000) warriors under Akoya
+Commanded leadership over (10000-18000) warriors under Kaom
+Commanded leadership over (10000-18000) warriors under Kiloava
+Commanded leadership over (10000-18000) warriors under Rakiata
+Commissioned (2000-160000) coins to commemorate Cadiro
+Commissioned (2000-160000) coins to commemorate Caspiro
+Commissioned (2000-160000) coins to commemorate Chitus
+Commissioned (2000-160000) coins to commemorate Victario
+Consumes Socketed Uncorrupted Support Gems when they reach Maximum Level
+Converted to Cold Damage
+Cost every third time you Pay it
+Crafted: true
+Crucible Passive Skill Tree is removed if this Modifier is removed
+Damage of Hits against you is Lucky
+Damage taken from Blocked Hits cannot bypass Energy Shield
+Damage taken from Unblocked hits always bypasses Energy Shield
+Damage to Surrounding Targets
+Damage to surrounding targets
+Deals 450 Chaos Damage per second to Enemies within 3 metres
+Deals 50 Chaos Damage per second to Enemies within 3 metres
+Debilitate Enemies within 3 metres for 2 Seconds when Effect ends
+Denoted service of (500-8000) dekhara in the akhara of Asenath
+Denoted service of (500-8000) dekhara in the akhara of Balbala
+Denoted service of (500-8000) dekhara in the akhara of Deshret
+Denoted service of (500-8000) dekhara in the akhara of Nasima
+Does not delay Inherent Loss of Rage
+Duelist: +2 to Melee Strike Range
+Duelist: 1% of Attack Damage Leeched as Life
+Eater of Worlds Item
+Effects of Profane Ground you create Linger for 4 seconds
+Endurance, Frenzy and Power Charges as you
+Enemies Cursed by you take 25% increased Damage if 75% of Curse Duration expired
+Enemies Cursed by you take 35% increased Damage if 75% of Curse Duration expired
+Enemies Killed near corpses affected by your Curses explode, dealing
+Enemies affected by at least 5 Poisons
+Enemies killed explode dealing 10% of their Life as Fire Damage
+Enemies near corpses affected by your Curses are Blinded
+Enemies take 4% increased Elemental Damage from your Hits for
+Enemies within 3 metres are Crushed while you have at least 25 Rage
+Enemies within 3 metres have 50% increased Fire and Cold Resistances
+Enemies within 3.5 metres are Hindered, with 25% reduced Movement Speed
+Enemies within 6 metres Convert 25% of their Physical Damage to Fire
+Enemies within 6 metres grant 25% increased Flask Charges
+Enemies within 6 metres have -10% to all Resistances
+Enemies within 6 metres have 10% reduced Stun and Block Recovery
+Enemies within 7.5 metres have 18% increased Effect of Curses on them
+Enemies you Kill during Effect have a (20-30)% chance to Explode, dealing a tenth of their maximum Life as Damage of a Random Element
+Enemy Monsters within 3 metres have at least 8% of Life Reserved
+Enemy for 4 seconds, dealing 8% of the Killed Enemy's Life as Fire Damage per second
+Enemy within 2 metres, up to a maximum of +1 metre
+Energy Shield: 64
+Every 5 seconds, gain one of the following for 5 seconds:
+Every sixth time you cast each Spell, All Hits are Critically Strikes
+Fire, Cold, or Lightning Resistance, up to a maximum of 450%
+Flasks gain 3 Charges every 3 seconds while they are inactive
+For each Charge removed this way, that Attack gains +2% to Damage over time Multiplier
+For each corpse within 6 metres, 1% increased Movement Speed
+For each corpse within 6 metres, Regenerate 0.25% Life per second, up to 3%
+For each corpse within 6 metres, Regenerate 8 Life per second
+Gain (10-15) Rage after Spending a total of 200 Mana
+Gain (20-40)% of Physical Damage as Extra Cold Damage if you've
+Gain (20-40)% of Physical Damage as Extra Fire Damage if you've
+Gain (20-40)% of Physical Damage as Extra Lightning Damage if you've
+Gain (40-75)% of Physical Damage as Extra Chaos Damage if you've
+Gain (7-10) Rage after Spending a total of 200 Mana
+Gain +2% to Critical Strike Chance for 2 seconds after Spending a total of 800 Mana
+Gain 1 Remembrance when you spend a total of 200 Energy
+Gain 1% of Cold Damage as Extra Fire Damage per 1% Chill Effect on Enemy
+Gain 1% of Lightning Damage as Extra Cold Damage per 2% Shock Effect on Enemy
+Gain 2% of Life per Enemy Hit with Attacks for 5 seconds
+Gain 40% increased Area of Effect for 2 seconds after Spending a total of 800 Mana
+Gain 5% of Life per Enemy Killed for 5 seconds
+Gain Unholy Might on Block for 10 seconds
+Gain a random Shrine Buff for 15 seconds when you Blind a
+Ghastly Eye Jewel affecting you, up to a maximum of +30%
+Golems Summoned in the past 8 seconds deal (100-125)% increased Damage
+Golems Summoned in the past 8 seconds deal (35-45)% increased Damage
+Gore Footprints
+Grants Call of Steel
+Grants Immunity to Ignite for 4 seconds if used while Ignited
+Grants Level 1 Blood Sacrament
+Grants Level 1 Icestorm
+Grants Level 1 Petrification Statue
+Grants Level 15 Blood Offering
+Grants Level 15 Envy
+Grants Level 20 Approaching Flames
+Grants Level 20 Aspect of the Avian
+Grants Level 20 Aspect of the Cat
+Grants Level 20 Aspect of the Crab
+Grants Level 20 Aspect of the Spider
+Grants Level 20 Brandsurge
+Grants Level 20 Death Wish
+Grants Level 20 Doryani's Touch
+Grants Level 20 Gluttony of Elements
+Grants Level 20 Illusory Warp
+Grants Level 20 Queen's Demand
+Grants Level 20 Savage Barnacle
+Grants Level 20 Shaper's Despair, which will be used by Shaper Memory
+Grants Level 20 Shaper's Devastation, which will be used by Shaper Memory
+Grants Level 20 Shaper's Ire, which will be used by Shaper Memory
+Grants Level 20 Summon Bestial Rhoa
+Grants Level 20 Summon Bestial Snake
+Grants Level 20 Summon Bestial Ursa
+Grants Level 20 Summon Doedre's Effigy Skill
+Grants Level 20 Summon Shaper Memory
+Grants Level 20 Thirst for Blood
+Grants Level 20 Unhinge
+Grants Level 20 Witchhunter's Pyre
+Grants Level 22 Blight
+Grants Level 22 Wintertide Brand
+Grants Level 25 Blight
+Grants Level 25 Wintertide Brand
+Grants Level 30 Herald of the Hive
+Grants Level 30 Purity of Fire
+Grants Level 30 Purity of Ice
+Grants Level 30 Purity of Lightning
+Grants Level 30 Will of the Lords
+Grants Summon Greater Harbinger of Storms
+Grants Summon Harbinger of Storms
+Grows four random Passive Skills when Anointed
+Hammer Physical Damage Converted to Cold Damage
+Has Alt Variant Three: true
+Has Alt Variant Two: true
+Has Alt Variant: true
+Has a Crucible Passive Skill Tree
+Has a Crucible Passive Skill Tree with only Support Passive Skills
+Has a Two Handed Sword Crucible Passive Skill Tree
+Has not Consumed any Gems
+Hexes from Socketed Skills can apply 5 additional Curses
+Historic
+Hypnotic Eye Jewel affecting you, up to a maximum of 40%
+If you Consumed a corpse Recently, you and Allies within 5 metres Regenerate 5% of Life per second
+If you have Blocked Recently, you and Allies within 5 metres Regenerate 5% of Life per second
+If you've Warcried Recently, you and Allies within 6 metres have 20% increased Attack, Cast and Movement Speed
+Immortal Ambition
+Increases and Reductions to Chaos Damage also apply to Effect of
+Increases and Reductions to Cold Damage also apply to Effect of
+Increases and Reductions to Effect of Flasks applied to you
+Increases and Reductions to Fire Damage also apply to Effect of
+Increases and Reductions to Lightning Damage also apply to Effect of
+Increases and Reductions to Physical Damage also apply to Effect of
+Inflict (2-3) additional Poisons on the same Target
+Inflict Decay on Enemies you Curse with Hex Skills, dealing 700 Chaos Damage per Second for 8 Seconds
+Inflict Fire Exposure on Hit against Enemies with
+Inflict Socketed Hexes on Enemies that trigger your Traps
+Inflict an additional Poison on the same Target when
+Inner Conviction
+Item Class: Jewels
+Item Level: 82
+Life Flasks gain (0-3) Charges every 3 seconds
+Life that would be lost by taking Damage is instead Reserved
+Limited to: 1
+Limited to: 1 Historic
+Limited to: 1 Survival
+Limited to: 2
+Limited to: 3
+Linked Targets always count as in range of Non-Curse Auras from your Skills
+Lose (10-15)% of Energy Shield when you deal a Critical Strike
+Lose (10-15)% of Life when you deal a Critical Strike
+Lose all Divine Charges when you gain Divinity
+Lose all Endurance Charges on use
+Maelström Staff
+Mana Flask Effects are not removed when Unreserved Mana is Filled
+Mana Flask Effects do not Queue
+Mana Flasks gain (0-3) Charges every 3 seconds
+Marauder: 1% of Life Regenerated per second
+Marauder: Melee Skills have 15% increased Area of Effect
+Marauder: Melee Skills have 25% increased Area of Effect
+Maximum number of Holy Armaments is Doubled
+Maximum number of Living Lightning is Doubled
+Maximum number of Raised Spectres is Doubled
+Maximum number of Raised Spiders is Doubled
+Maximum number of Raised Zombies is Doubled
+Maximum number of Sentinels of Absolution is Doubled
+Maximum number of Sentinels of Dominance is Doubled
+Maximum number of Sentinels of Purity is Doubled
+Maximum number of Summoned Golems is Doubled
+Maximum number of Summoned Holy Relics is Doubled
+Maximum number of Summoned Phantasms is Doubled
+Maximum number of Summoned Raging Spirits is Doubled
+Maximum number of Summoned Reapers is Doubled
+Maximum number of Summoned Skeletons is Doubled
+Maximum number of Summoned Spectral Wolves is Doubled
+Melee Hits count as Rampage Kills
+Melee Weapon Damage Penetrates 1% Elemental Resistances per Mana Burn, up to a maximum of 200%
+Melee Weapon Hits Inflict (2-3) Withered Debuffs for 2 seconds
+Mercury Footprints
+Minion Spells Triggered by this Item have a 0.25 second Cooldown with 5 Uses
+Minions Convert 2% of their Maximum Life to Maximum Energy Shield per 1% Chaos Resistance they have
+Minions count as having the same number of
+Minions deal 1% increased Damage per 10 Dexterity
+Minions deal 1% increased Damage per 5 Dexterity
+Minions deal 2% increased Damage per 5 Dexterity
+Minions have +(-17-17)% to Chaos Resistance
+Minions have +6% to Damage over Time Multiplier per
+Minions have +60 to Accuracy Rating per 10 Devotion
+Minions' Base Attack Critical Strike Chance is equal to the Critical
+Mirrored
+Modifiers to number of Projectiles instead apply
+Multiplier while wielding a Dagger
+Murderous Eye Jewel affecting you, up to a maximum of +100%
+Murderous Eye Jewel affecting you, up to a maximum of 200%
+Necrotic Footprints
+Non-Aura Hexes expire upon reaching 200% of base Effect
+Non-Curse Auras from your Skills only apply to you and Linked Targets
+Non-Spectre Minions' Base Attack time is equal to
+Notable Passive Skills in Radius are Transformed to
+Offering Skills Triggered this way also affect you
+On Killing a Poisoned Enemy, Enemies within 3 metres are Poisoned, and you and
+On non-channelling Attack, set a Life Flask with greater than 50% of maximum Charges remaining to 50%
+One modifier from Consumed Jewels will be retained
+Only affects Passives in Large Ring
+Only affects Passives in Massive Ring
+Only affects Passives in Medium Ring
+Only affects Passives in Small Ring
+Only affects Passives in Very Large Ring
+Passage
+Passive Skills grown are influenced by Oils used when Anointing
+Passive Skills in Radius can be Allocated without being connected to your tree
+Passives affected are Conquered by the Abyssal
+Passives granting Cold Resistance or all Elemental Resistances in Radius
+Passives granting Fire Resistance or all Elemental Resistances in Radius
+Passives granting Lightning Resistance or all Elemental Resistances in Radius
+Passives in radius are Conquered by the Eternal Empire
+Passives in radius are Conquered by the Kalguur
+Passives in radius are Conquered by the Karui
+Passives in radius are Conquered by the Maraketh
+Passives in radius are Conquered by the Templars
+Passives in radius are Conquered by the Vaal
+Penetrate 1% Elemental Resistances per 15 Omniscience
+Physical Damage per 10 Strength
+Players have +12% to all Elemental Resistances for each Empty White Socket
+Players have +18% to all Elemental Resistances for each Empty White Socket
+Players have +225 to Accuracy Rating for each Empty Green Socket on any Equipped Item
+Players have +40 to maximum Life for each Empty Red Socket on any Equipped Item
+Players have +40 to maximum Mana for each Empty Blue Socket on any Equipped Item
+Poison you inflict with Travel Skills is Reflected to you if you
+Primordial
+Projectiles from Attacks have 100% chance to Maim on Hit while you have a Bestial Minion
+Projectiles from Attacks have 100% chance to Poison on Hit while you have a Bestial Minion
+Projectiles from Attacks have 100% chance to inflict Bleeding on Hit while you have a Bestial Minion
+Projectiles from Attacks have 20% chance to Maim on Hit while you have a Bestial Minion
+Projectiles from Attacks have 20% chance to Poison on Hit while you have a Bestial Minion
+Projectiles from Attacks have 20% chance to inflict Bleeding on Hit while you have a Bestial Minion
+Projectiles have 4% chance to be able to Chain when colliding with terrain per
+Radius: Large
+Radius: Medium
+Radius: Small
+Radius: Variable
+Raised Spectres have a Base Duration of 20 seconds
+Ranger: 20% increased Flask Charges gained
+Ranger: 7% increased Movement Speed
+Rarity: Unique
+Recover (100-200) Life when you Suppress Spell Damage
+Recover 4% of Life per Endurance Charge on use
+Regenerate (6-8) Life over 1 second for each Spell you Cast
+Regenerate 0.4% of Energy Shield per Second for
+Regenerate 0.6 Mana per Second per 10 Devotion
+Regenerate 1 Rage per second for every 100 Life Recovery per second from Regeneration
+Regenerate 1 Rage per second for every 200 Life Recovery per second from Regeneration
+Regenerate 1 Rage per second for every 300 Life Recovery per second from Regeneration
+Regenerate 1% of Life per second per 500 Player Maximum Energy Shield
+Regenerate 100 Life per second if you have at least 1000 Maximum Energy Shield
+Regenerate 120 Energy Shield per second while a Rare or Unique Enemy is within 6 metres
+Regenerate 150 Life per second if you have at least 1500 Maximum Energy Shield
+Regenerate 2% of Life per second with at least 400 Strength
+Regenerate 20% of Energy Shield per second if you've dealt a Critical Strike with this weapon Recently
+Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is within 6 metres
+Regenerate 50 Energy Shield per Second per Poison on you, up to 400 per second
+Regenerate 50 Life per second if you have at least 500 Maximum Energy Shield
+Regenerate 80 Energy Shield per Second per Poison on you, up to 400 per second
+Remembrancing (100-8000) songworthy deeds by the line of Medved
+Remembrancing (100-8000) songworthy deeds by the line of Uhtred
+Remembrancing (100-8000) songworthy deeds by the line of Vorana
+Removed life is Regenerated as Energy Shield over 2 seconds
+Removes all Burning when used
+Removes all but one Life on use
+Scion: +25 to All Attributes
+Scion: 30% increased Damage
+Searching Eye Jewel affecting you, up to a maximum of 20%
+Searing Exarch Item
+Selected Alt Variant Three: 9
+Selected Alt Variant Two: 1
+Selected Alt Variant Two: 3
+Selected Alt Variant Two: 6
+Selected Alt Variant: 1
+Selected Alt Variant: 2
+Selected Alt Variant: 5
+Selected Alt Variant: 6
+Shadow: +0.5% to Critical Strike Chance
+Shadow: 12% increased Attack and Cast Speed
+Shared Suffering
+Shield with no Shaper Memory Summoned
+Shock Enemies within 3 metres for 4 Seconds when you Focus
+Shock nearby Enemies for (2-4) Seconds when you Focus
+Shocked Enemies you Kill Explode, dealing (5-10)% of
+Shocked Enemies you Kill Explode, dealing 5% of
+Shrapnel Ballista has +1 to maximum number of Summoned Totems per 200 Strength
+Siege Ballista has +1 to maximum number of Summoned Totems per 200 Dexterity
+Siren Worm Bait
+Skills Fire 3 additional Projectiles for 4 seconds after
+Socketed Gems are Supported by Level 1 Arrow Nova Support
+Socketed Gems are Supported by Level 10 Knockback Support
+Socketed Gems are Supported by Level 11 Trap Support
+Socketed Gems are Supported by Level 12 Faster Attacks Support
+Socketed Gems are Supported by Level 15 Trap Support
+Socketed Gems are Supported by Level 18 Added Lightning Damage Support
+Socketed Gems are Supported by Level 18 Blind Support
+Socketed Gems are Supported by Level 18 Faster Attacks Support
+Socketed Gems are Supported by Level 18 Faster Casting Support
+Socketed Gems are Supported by Level 18 Ice Bite Support
+Socketed Gems are Supported by Level 18 Innervate Support
+Socketed Gems are Supported by Level 18 Melee Physical Damage Support
+Socketed Gems are Supported by Level 18 Unleash Support
+Socketed Gems are Supported by Level 20 Cast on Death Support
+Socketed Gems are Supported by Level 20 Concentrated Effect Support
+Socketed Gems are Supported by Level 20 Greater Volley Support
+Socketed Gems are Supported by Level 20 Ignite Proliferation Support
+Socketed Gems are Supported by Level 20 Vile Toxins Support
+Socketed Gems are Supported by Level 22 Blasphemy Support
+Socketed Gems are Supported by Level 25 Divine Blessing Support
+Socketed Gems are Supported by Level 29 Added Cold Damage Support
+Socketed Gems are Supported by Level 30 Added Lightning Damage Support
+Socketed Gems are Supported by Level 30 Blind Support
+Socketed Gems are Supported by Level 30 Cold to Fire Support
+Socketed Gems are Supported by Level 30 Faster Attacks Support
+Socketed Gems are Supported by Level 30 Infernal Legion Support
+Socketed Gems are Supported by Level 30 Melee Physical Damage Support
+Socketed Gems are Supported by Level 30 Rage Support
+Socketed Gems are Supported by Level 5 Concentrated Effect Support
+Socketed Gems are Supported by Level 5 Elemental Proliferation Support
+Socketed Gems are Supported by Level 6 Blind Support
+Socketed Gems have 20% reduced Mana Reservation Efficiency
+Socketed Gems have no Reservation
+Socketed Hex Curse Skills are Triggered by Doedre's Effigy when Summoned
+Socketed Lightning Spells deal 100% increased Spell Damage if Triggered
+Socketed Lightning Spells have no Cost if Triggered
+Socketed Rare Abyssal Jewels will be Consumed
+Sockets: G
+Sockets: R-R-R-R-R-R
+Sockets: W
+Sockets: W-W-W-W-W-W
+Spectres do not travel between Areas
+Speed while wielding a Claw
+Spells cause you to gain Energy Shield equal to their Upfront
+Spells which have gained Intensity Recently gain 1 Intensity every 0.5 Seconds
+Spells which have gained Intensity Recently lose 1 Intensity every 0.5 Seconds
+Stationary Enemies within 6 metres gain a Grasping Vine every 0.5 seconds
+Strength's Damage Bonus instead grants 3% increased Melee
+Strike Chance of your Main Hand Weapon
+Strike if Intelligence is your highest Attribute
+Subjugating (100-8000) souls in the thrall of Amanamu
+Subjugating (100-8000) souls in the thrall of Kurgal
+Subjugating (100-8000) souls in the thrall of Tecrod
+Subjugating (100-8000) souls in the thrall of Ulaman
+Suffix: None
+Summon Skeletons cannot Summon more than 1 Skeleton Warrior
+Summoned Raging Spirits' Melee Strikes deal Fire-only Splash
+Summoned Skeleton Warriors and Soldiers deal Triple Damage with this
+Summoned Skeleton Warriors are Permanent and Follow you
+Supreme Decadence
+Survival
+Templar: +4% Chance to Block Attack and Spell Damage
+Templar: Damage Penetrates 5% Elemental Resistances
+That Which Was Taken
+Thaumaturgical Lure
+These effects do not apply to Reservation, Duration or Channelling Spells
+This Jewel's Socket has 25% increased effect per Allocated Passive Skill between
+This item can be anointed by Cassia
+Totems Reflect 100% of their maximum Life as Fire Damage to Enemies within 1.8 metres when Hit
+Totems Reflect 25% of their maximum Life as Fire Damage to Enemies within 1.8 metres when Hit
+Trigger Level 1 Gore Shockwave on Melee Hit if you have at least 150 Strength
+Trigger Level 15 Feast of Flesh every 5 seconds
+Trigger Level 20 Bone Offering, Flesh Offering, Spirit Offering every 5 seconds in sequence
+Trigger Level 20 Goreblossom after spending (10-20)% of your Maximum Life on Spells
+Trigger Level 20 Summon Void Spawn every 4 seconds
+Trigger Level 20 Tawhoa's Chosen when you Attack with
+Trigger Level 20 Unseen Strike every 0.5 seconds while Phasing
+Trigger Level 5 Gore Shockwave on Melee Hit if you have at least 150 Strength
+Trigger Socketed Minion Spells on Kill with this Weapon
+Trigger Socketed Spells when you Focus
+Trigger a Socketed Bow Skill when you Cast a Spell while
+Trigger a Socketed Lightning Spell on Hit, with a 0.25 second Cooldown
+Trigger a Socketed Spell when a Hit from this
+Upfront Cost to Use or Trigger a Skill, with a 0.1 second Cooldown
+Utility Flasks gain (0-3) Charges every 3 seconds
+Utility Flasks gain 2 Charges every 3 seconds
+Warcries grant Arcane Surge to you and Allies, with 10% increased effect per 5 power, up to 50%
+Weapon Freezes a Target, with a 0.25 second Cooldown
+Weapon if you've Hit with this Weapon Recently
+When Hit during effect, 25% of Life loss from Damage taken occurs over 4 seconds instead
+When a Minion within 4 metres dies, gain Rotten Bulwark equal to (7-9)% of its maximum Life
+When you Attack, take (15-20)% of Life as Physical Damage for
+When you Cast a Spell, Sacrifice all Mana to gain Added Maximum Lightning Damage
+While on Low Life, Life Flasks gain (3-6) Charges every 3 seconds
+While your Passive Skill Tree connects to a class' starting location, you gain:
+Witch: 0.5% of Mana Regenerated per second
+Witch: 20% increased Skill Effect Duration
+With 4 Notables Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 seconds
+With 40 Intelligence in Radius, 20% of Glacial Cascade Physical Damage
+With 5 Corrupted Items Equipped: 50% of Chaos Damage taken does not bypass Energy Shield, and 50% of Physical Damage taken bypasses Energy Shield
+With a Ghastly Eye Jewel Socketed, Minions have 25% chance to gain Unholy Might on Hit with Spells
+With at least 1000 Strength, (1.5-2)% of Damage dealt by your Raised Zombies is Leeched to you as Life
+With at least 1000 Strength, 20% of Damage dealt by your Raised Zombies is Leeched to you as Life
+With at least 40 Dexterity in Radius, Animate Weapon can Animate up to 12 Ranged Weapons
+With at least 40 Dexterity in Radius, Animate Weapon can Animate up to 20 Ranged Weapons
+With at least 40 Dexterity in Radius, Animate Weapon can Animate up to 4 Ranged Weapons
+With at least 40 Dexterity in Radius, Barrage fires an additional 2 projectiles simultaneously on the first and final attacks
+With at least 40 Dexterity in Radius, Barrage fires an additional 6 projectiles simultaneously on the first and final attacks
+With at least 40 Dexterity in Radius, Dual Strike Hits Intimidate Enemies for
+With at least 40 Dexterity in Radius, Dual Strike deals Off Hand Splash Damage
+With at least 40 Dexterity in Radius, Dual Strike deals Splash Damage
+With at least 40 Dexterity in Radius, Dual Strike has (10-15)% increased Attack
+With at least 40 Dexterity in Radius, Dual Strike has (20-30)% increased
+With at least 40 Dexterity in Radius, Dual Strike has +(20-30)% to Critical Strike
+With at least 40 Dexterity in Radius, Dual Strike has a 20% chance
+With at least 40 Dexterity in Radius, Ethereal Knives fires 10 additional Projectiles
+With at least 40 Dexterity in Radius, Ethereal Knives fires 5 additional Projectiles
+With at least 40 Dexterity in Radius, Frost Blades has 25% increased Projectile Speed
+With at least 40 Dexterity in Radius, Galvanic Arrow deals 50% increased Area Damage
+With at least 40 Dexterity in Radius, Galvanic Arrow has 25% increased Area of Effect
+With at least 40 Dexterity in Radius, Ice Shot Pierces 3 additional Targets
+With at least 40 Dexterity in Radius, Ice Shot Pierces 5 additional Targets
+With at least 40 Dexterity in Radius, Ice Shot has 25% increased Area of Effect
+With at least 40 Dexterity in Radius, Melee Damage
+With at least 40 Dexterity in Radius, Viper Strike deals 2% increased Damage with Hits and Poison for each Poison on the Enemy
+With at least 40 Dexterity in Radius, Viper Strike has a 10% chance per Poison on Enemy to grant Unholy Might for 4 seconds on Hit
+With at least 40 Dexterity in Radius, each Spectral Throw Projectile gains 4% increased Damage each time it Hits
+With at least 40 Dexterity in Radius, each Spectral Throw Projectile gains 5% increased Damage each time it Hits
+With at least 40 Intelligence in Radius, 10% of Damage taken Recouped as Mana if you've Warcried Recently
+With at least 40 Intelligence in Radius, 2 additional Spark Projectiles
+With at least 40 Intelligence in Radius, 25% increased Freezing Pulse Damage if
+With at least 40 Intelligence in Radius, Blight has 50% increased Hinder Duration
+With at least 40 Intelligence in Radius, Cold Snap grants Power Charges instead of Frenzy Charges when Enemies die in its Area
+With at least 40 Intelligence in Radius, Cold Snap's Cooldown can be bypassed by Power Charges instead of Frenzy Charges
+With at least 40 Intelligence in Radius, Discharge Cooldown is 250 ms
+With at least 40 Intelligence in Radius, Discharge deals 60% less Damage
+With at least 40 Intelligence in Radius, Discharge has 60% less Area of Effect
+With at least 40 Intelligence in Radius, Fireball Projectiles gain Area as they travel farther, up to 50% increased Area of Effect
+With at least 40 Intelligence in Radius, Fireball has +(30-50)% chance to inflict scorch
+With at least 40 Intelligence in Radius, Freezing Pulse fires 2 additional Projectiles
+With at least 40 Intelligence in Radius, Frostbolt Projectiles gain 40% increased Projectile Speed per second
+With at least 40 Intelligence in Radius, Frostbolt fires 2 additional Projectiles
+With at least 40 Intelligence in Radius, Projectiles gain radius as they travel farther, up to a maximum of +0.4 metres to radius
+With at least 40 Intelligence in Radius, Raised
+With at least 40 Intelligence in Radius, Raised Spectres have a 50% chance to gain Soul Eater for 20 seconds on Kill
+With at least 40 Intelligence in Radius, Raised Zombies' Slam
+With at least 40 Intelligence in Radius, Rolling Magma
+With at least 40 Intelligence in Radius, Rolling Magma deals 40% more Damage per Chain
+With at least 40 Intelligence in Radius, Rolling Magma deals 50% less Damage
+With at least 40 Intelligence in Radius, Summon Skeletons can Summon up to 15 Skeleton Mages
+With at least 40 Intelligence in Radius, Summon Skeletons can Summon up to 3 Skeleton Mages
+With at least 40 Intelligence in Radius, Summon Skeletons can Summon up to 5 Skeleton Mages
+With at least 40 Strength in Radius, +20% to Rarity of Items dropped by Enemies Shattered by Glacial Hammer
+With at least 40 Strength in Radius, 25% of Glacial
+With at least 40 Strength in Radius, Attacks Exerted by Infernal Cry deal (40-60)% more Damage with Ignite
+With at least 40 Strength in Radius, Cleave has +0.1 metres to Radius per
+With at least 40 Strength in Radius, Glacial Hammer deals
+With at least 40 Strength in Radius, Ground Slam
+With at least 40 Strength in Radius, Ground Slam has a 25% chance
+With at least 40 Strength in Radius, Ground Slam has a 35% chance
+With at least 40 Strength in Radius, Heavy Strike has a
+With at least 40 Strength in Radius, Hits with Vigilant Strike Fortify you and Allies within a 10 metre base radius for 12 seconds
+With at least 40 Strength in Radius, Hits with Vigilant Strike Fortify you and Allies within a 10 metre base radius for 3 seconds
+With at least 40 Strength in Radius, Hits with Vigilant Strike Fortify you and Allies within a 10 metre base radius for 8 seconds
+With at least 40 Strength in Radius, Molten Strike Projectiles Chain +1 time
+With at least 40 Strength in Radius, Molten Strike fires 2 additional Projectiles
+With at least 40 Strength in Radius, Molten Strike fires 50% less Projectiles
+With at least 40 Strength in Radius, Molten Strike has 25% increased Area of Effect
+Writhing Worms are destroyed when Hit
+You and Allies within 6 metres have 16 to 144 added Lightning Damage per Blue Socket
+You and Allies within 6 metres have 47 to 61 added Chaos Damage per White Socket
+You and Allies within 6 metres have 56 to 88 added Cold Damage per Green Socket
+You and Allies within 6 metres have 64 to 96 added Fire Damage per Red Socket
+You and Allies within 7.5 metres gain 15% increased Damage
+You and Allies within 7.5 metres gain 50% increased Damage
+You cannot Cast Socketed Hex Curse Skills
+You gain Divinity for 10 seconds on reaching maximum Divine Charges
+You grant (4-6) Frenzy Charges to Allies within 5 metres on Death
+You have Consecrated Ground around you while
+You take 450 Chaos Damage per second for 0 seconds on Kill
+You take 450 Chaos Damage per second for 3 seconds on Kill
+Your Blessing Skills are Disabled
+Your Curses have 25% increased Effect if 50% of Curse Duration expired
+Your Damage with Hits is Lucky
+Your Hits are always Critical Strikes
+Your Lucky or Unlucky effects use the best or
+Zombies' Slam Attack has 100% increased Cooldown Recovery Rate
+]],
+]], [[
+]],[[
+]],}
+a Non-Vaal Slam or Strike Skill near an Enemy
+also applies to Effect of Arcane Surge on you at (200-250)% of their value
+also grant Chance to Block Attack Damage at 35% of its value
+also grant Chance to Block Attack Damage at 50% of its value
+also grant Chance to Block Spell Damage at 35% of its value
+also grant Chance to Block Spell Damage at 50% of its value
+also grant Chance to Suppress Spell Damage at 35% of its value
+also grant Chance to Suppress Spell Damage at 50% of its value
+also grant Chance to Suppress Spell Damage at 70% of its value
+also grant an equal chance to gain a Frenzy Charge on Kill
+also grant an equal chance to gain a Power Charge on Kill
+also grant an equal chance to gain an Endurance Charge on Kill
+become usable for every 100 life removed this way
+dealt by Frost Blades Penetrates 15% Cold Resistance
+each Warcry Exerting the Attack
+each Withered you have inflicted on them
+each type of Elemental Ailment on Enemy
+equal to 25% of Sacrificed Mana for 4 seconds
+equal to 50% of Sacrificed Mana for 4 seconds
+every 10 Intelligence on Allocated Passives in Radius
+has 10% increased Area of Effect per Chain
+has a 20% increased angle
+has a 35% increased angle
+has a 50% increased angle
+have fewer than 5 Poisons on you
+instead grant: 10% increased Mana Cost of Skills and 20% increased Spell Damage
+instead grant: Minions have 25% reduced Movement Speed
+instead grant: Minions take 20% increased Damage
+it and your Class' starting location
+non-Blinded Rare or Unique Enemy
+of your Traps are Triggered by an Enemy
+on any Equipped Item
+removed by Filling Unreserved Life
+stationary if Strength is your highest Attribute
+steal a Modifier for this item (1 Modifier remaining)
+steal a Modifier for this item (2 Modifiers remaining)
+the Attack time of your Main Hand Weapon
+their Life as Lightning Damage which cannot Shock
+their Maximum Life as Physical Damage
+to deal Double Damage with the Main-Hand Weapon
+to grant an Endurance Charge when you Stun an Enemy
+to surrounding targets
+to surrounding targets while wielding a Mace
+to the number of targets Projectiles Split towards
+until you take no Damage to Life for 2 seconds
+used a Ruby Flask Recently
+used a Sapphire Flask Recently
+used a Topaz Flask Recently
+used an Amethyst Flask Recently
+when you inflict Poison with this weapon
+wielding a Bow, with a 1 second Cooldown
+worst from three rolls instead of two
+you consume a total of 12 Steel Shards
+you consume a total of 8 Steel Shards
+you inflict Poison with this weapon
+you've Shattered an Enemy Recently
+your Skills have dealt a Critical Strike Recently
+your maximum number of Crab Barriers
+your maximum number of Power Charges
+}

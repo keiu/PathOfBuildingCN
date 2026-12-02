@@ -1,0 +1,303 @@
+NOTE: Calculation uses new Weighted Avg formula for critical hits
+NOTE: Calculation uses a Weighted Avg formula
+ has no base cooldown or cooldown override
+Using Main Hand Accuracy due to Mastery: 
+ and non-bypassed Energy Shield
+Assuming 'non-Poisoned' Enemy
+Assuming perfect focus Re-Use
+Life before Chaos Inoculation
+No Saviour active skill found
+Party Member Chaos Resistance
+Source skill has no mana cost
+Uptime Scaled Exerted Attacks
+ Mirages to finish Attacking
+Average Rallying Cry Damage:
+Bifurcated Crit Damage Bonus
+Contribution from Main Hand:
+Contribution from Non-crits:
+Maximum hit damage breakdown
+Party Member Fire Resistance
+Warcries have infinite power
+inflict x additional poisons
+Assuming every attack kills
+Avg Fist Of War Boosted AoE
+Contribution from Off Hand:
+Critical Strike Bifurcates:
+Doom Blast triggering Hex: 
+Effective Accuracy vs Enemy
+Max Fist of War Boosted AoE
+Runegraft of the Spellbound
+Summon Sentinel of Radiance
+The Saviour Mirage Warriors
+Total damage from the enemy
+Total leeched per instance:
+ Max Resistance Conversion
+Crit Chance is Unexciting:
+Total Allied Energy shield
+Effective DoT Multiplier:
+Minion Attacks always hit
+On Kill Monster Explosion
+Total Energy Shield Degen
+physical damage reduction
+ from parent main weapon
+Approximate hit chance: 
+Contribution from Crits:
+Cryogenesis Added Damage
+Effective Recharge rate:
+Foulborn Kitava's Thirst
+Max Autoexertion Support
+Non-Crit Dmg Derivation:
+Resulting ailment effect
+Sacred Wisps cast chance
+foulborn kitava's thirst
+replica gifts from above
+ Mirage Warriors using 
+ Regeneration Recovers 
+ conversion Omniscience
+Crit confirmation roll:
+Effective DPS modifier:
+Used by Tawhoa's Chosen
+cast on critical strike
+replica eternity shroud
+shroud of the lightless
+ ES to Life Conversion
+ Mirage Archers using 
+ Resistance Conversion
+ and E is the exponent
+ summoned per trigger)
+Damage from Non-crits:
+Elemental Aegis charge
+General's Cry Cooldown
+Life Recoup Conversion
+Life Regen to ES Regen
+Max Echoes of Creation
+Tawhoa's Chosen using 
+Total Stone Golem Life
+cast when damage taken
+cast while channelling
+replica lioneye's paws
+ Melding of the Flesh
+ has no base cooldown
+Accuracy Hit Chance: 
+Avg Seismic Exert AoE
+Cast While Channeling
+Crit Chance is Lucky:
+Effective resistance:
+Effective source rate
+Life to Energy Shield
+Mana to Energy Shield
+Max Seismic Exert AoE
+Total Void Spawn Life
+Total life protected:
+Your Chaos Resistance
+fixed deadzone radius
+jorrhast's blacksteel
+svalinn cast on block
+the rippling thoughts
+ Sacred Wisps using 
+ instead applies to 
+Crit Dmg Derivation:
+Enemy Block Chance: 
+Sentinel of Radiance
+Spellblade Main Hand
+Used by Sacred Wisps
+Your Fire Resistance
+can be overridden in
+the surging thoughts
+ Triggered on Death
+'s attack Trigger: 
+Average Ignite DPS:
+Secondary duration:
+Shared Aegis charge
+Shared Guard charge
+Spellblade Off Hand
+Summon Sacred Wisps
+flames of judgement
+maloney's mechanism
+uul-netol's embrace
+ GC Mirages using 
+ of its max damage
+Absorption Charges
+Affliction Charges
+Consecrated Ground
+Damage from Crits:
+Maddening Presence
+Nearest Totem Life
+Rate per instance:
+Tertiary duration:
+Total Spectre Life
+cast on melee kill
+cast on ward break
+mark of the shaper
+storm of judgement
+vixen's entrapment
+wing of the wyvern
+ * PvP multiplier
+ cost efficiency)
+ from main weapon
+Ailment Threshold
+Evasion to Armour
+Frost Shield Life
+Malignant Madness
+Primary duration:
+Sacrifice Support
+Summon Void Spawn
+Totems Summoned: 
+base outer radius
+cameria's avarice
+cast when stunned
+ghostly artillery
+manaforged arrows
+mark of the elder
+moonbender's wing
+the covetous dark
+Combined chance:
+Covered in Frost
+Max Skill Effect
+Placement speed:
+Sacrificial Zeal
+Shapers Presence
+Stalking Pustule
+Taken As Percent
+Total Bleed DPS:
+Total Life Degen
+Total Mana Degen
+battlemage's cry
+global modifiers
+law of the wilds
+the hidden blade
+ average damage
+Blood Sacrament
+Chilled by Hits
+Combined total:
+Dmg Derivation:
+DoT Multiplier:
+Enemy evasion: 
+Exerted Attacks
+Gain frequency:
+Hallowing Flame
+Overkill damage
+Spirit Infusion
+Tawhoa's Chosen
+Triggered skill
+You can't deal 
+arakaali's fang
+asenath's chant
+cospri's malice
+falling crystal
+initial portion
+kitava's thirst
+ngamahu's flame
+overridden from
+prismatic burst
+rigwald's crest
+seize the flesh
+seven teachings
+temporal mirage
+totem placement
+ (approximate)
+ Regeneration:
+Covered in Ash
+Gore Shockwave
+Life to Armour
+Mana to Armour
+Queen's Demand
+Recharge rate:
+Shocked Ground
+Throwing rate:
+Throwing time:
+Unaffected by 
+Uptime Scaled 
+Used by mirage
+arcanist brand
+avenging flame
+intuitive link
+lioneye's paws
+tempest shield
+the cauteriser
+void shockwave
+ Damage Taken
+Both weapons:
+Cannot pierce
+Chilling Area
+Custom source
+Enemy level: 
+Party Member 
+Storm Cascade
+Totem level: 
+Trigger rate:
+Wild Savagery
+bursting toad
+call the pyre
+cast on death
+socket colour
+trap throwing
+trigger craft
+'s Trigger: 
+Cannot chain
+Cannot split
+Hybrid Flask
+Icicle Burst
+Molten Burst
+Passive Tree
+Repeat Count
+Shock Ground
+call to arms
+full unleash
+kinetic flux
+ Resistance
+All targets
+Cannot fork
+Maximum of:
+Multiplier:
+Stone Golem
+Void Spawns
+attack rate
+hex on trap
+mark on hit
+mine laying
+DPS Range:
+Doom Blast
+Final Type
+Life Flask
+Mana Flask
+Skill Name
+doom blast
+poet's pen
+ missing)
+ monster)
+Base Type
+Bone Nova
+Gem Index
+Main Hand
+Slot Name
+cast rate
+ Support
+ Trigger
+Off Hand
+Weapon 3
+ (Swap)
+ Effect
+ damage
+ speed)
+Graft 1
+Graft 2
+Total: 
+ Limit
+ Regen
+ cost)
+ stack
+Base: 
+Totem 
+s for 
+ Swap
+ and 
+Max: 
+Min: 
+Your 
+ Cry
+ DPS
+ To 
+ to 
+n 
+x 

@@ -1,0 +1,69 @@
+ 1|A sip of poison each day keeps the shadow of death at bay.
+ 2|A wooden construct, mute and blind.
+ 3|All are invited to his feast, one way or another.
+ 4|An arcane pattern, secrets bound. Blind truth splinters with lies abound.
+ 5|Balance is good in all things, but especially in the realm of magic.
+ 6|Burn the spirit to vitalise the flesh.
+ 7|But fear the wrath of shackled mind.
+ 8|Chill them to the bone, that they might never know warmth again.
+ 9|Embrace the forbidden. Let dark energies envelop you.
+10|Embrace the pain, drink it in.
+11|Even in death, they have their uses. They just need a little encouragement.
+12|Even within the realm of torture, there are subtle intricacies.
+13|Fear not the warrior that has practiced ten thousand techniques once.
+14|Fear the warrior that has practiced one technique ten thousand times.
+15|Follow me, and I will show you strength!
+16|Give up everything in pursuit of greatness - even life itself.
+17|Great tacticians learn that consistency often trumps potential.
+18|Hear these words but once and they will echo in your nightmares forever.
+19|I give you everything, my pets. My trust, my strength, my safety. Do not disappoint me.
+20|I will wear your ghost, and you will die twice: against me, and for me.
+21|Invite the enemy when you are strong, evade them when you are weak;
+22|Know when you'll be hit, and you'll barely feel it.
+23|Lay open your veins, and draw power from your own spilled life.
+24|Layer only your most vital areas, child. We have less steel,
+25|Legend tells of bows so powerful that only giants could draw them back.
+26|Legend tells of incantations so powerful that only giants could recite them.
+27|Let none tell you otherwise.
+28|Let the whistling of arrows and stones be your music.
+29|Light and unadorned, like wind on water, you will be.
+30|Look your foe in the eyes before you pierce him. Delight in his fear.
+31|My ancestral pact was sealed. Forevermore, I would gain sustenance
+32|My blade sings so sweetly, your body cannot help but weep.
+33|My faith is my shield.
+34|Never start the war... but be sure to end it.
+35|No force wasted, no time wasted.
+36|Punish your enemies with the excessive cruelty of a tyrant,
+37|Put your faith in intellect rather than mysticism.
+38|Sacrifice your foes upon the pyre of your supremacy.
+39|Some tasks are too important to entrust to others.
+40|Stand your ground, child, keep your senses.
+41|Surround yourself with the dead,
+42|Tainted blood is a gift that must be shared.
+43|Tear my flesh and splinter my bones. You will never break my spirit.
+44|The pain is fleeting, but victory is forever.
+45|To avert a mystical assault, you must be absolutely still.
+46|To know yourself is to understand existence - and understanding brings control.
+47|To master the arena, you must be prepared for anything.
+48|To me, brave companions! Feel my radiance flow through you!
+49|To win, all you must do is outlast.
+50|Utter trust in your defence unleashes ultimate potential.
+51|What need have I for defence when my enemies
+52|When winning is all that matters, you'll use everything at your disposal.
+53|Where you step, the sky darkens.
+54|While the mind endures, so too will the body.
+55|Why should I dodge blows that I do not fear?
+56|You are not a vanishing spark, but a patient ember waiting to seed a great fire.
+57|You are the heart of the empire, shining bright so that all are lifted up by your light.
+58|You can feel the fungus growing in your skull,
+59|Your enemies will know your agony tenfold.
+60|Your foes will beg not for their pitiful lives, but for a quick, merciful death.
+61|\"In my dreams I see a great warrior, his skin scorched black, his fists aflame.\"
+62|\"The mastodons of yore were each born with two weapons greater than any sword. So, too, were you.\" - Maraketh Proverb
+63|are reduced to ash and splinters?
+64|bringing not pain, but religious ecstasy.
+65|but we are willing to bleed, and that is why we will be victorious.
+66|only from the ravaged flesh of my enemies.
+67|so that you may avoid joining them.
+68|strike with the coming of the storm.
+69|then move on without a second thought.

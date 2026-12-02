@@ -76,21 +76,48 @@ function SkillListClass:SkillListControl(anchor, rect, skillsTab)
 	return self
 end
 
+-- 简中汉化：技能组标签由多个宝石名拼接，整行查词无法命中；逐段翻译并保留分隔符。
+local function tr(s)
+	if _G.I18n and I18n.T then
+		return I18n.T(s)
+	end
+	return s
+end
+
+local function translateGroupLabel(label)
+	if type(label) ~= "string" then
+		return label
+	end
+	return (label:gsub("([^,]+)", function(part)
+		local lead = part:match("^%s*") or ""
+		local trail = part:match("%s*$") or ""
+		local core = part:sub(#lead + 1, #part - #trail)
+		local whole = tr(core)
+		if whole ~= core then
+			return lead .. whole .. trail
+		end
+		local open = core:sub(1, 1) == "<" and "<" or ""
+		local close = core:sub(-1) == ">" and ">" or ""
+		local body = core:sub(#open + 1, #core - #close)
+		return lead .. open .. tr(body) .. close .. trail
+	end))
+end
+
 function SkillListClass:GetRowValue(column, index, socketGroup)
 	if column == 1 then
-		local label = socketGroup.displayLabel or "?"
+		local label = translateGroupLabel(socketGroup.displayLabel or "?")
 		local currentMainSkill = self.skillsTab.build.mainSocketGroup == index
 		local disabled = not socketGroup.enabled or not socketGroup.slotEnabled
 		if disabled then
 			local colour = currentMainSkill and "" or "^x7F7F7F"
-			label = colour .. label .. " (Disabled)"
+			label = colour .. label .. " " .. tr("(Disabled)")
 		end
 		if currentMainSkill then 
-			local activeLabel = disabled and " (Forced Active)" or " (Active)"
+			local activeLabel = disabled and tr("(Forced Active)") or tr("(Active)")
 			label = label .. colorCodes.RELIC .. activeLabel
 		end
 		if socketGroup.includeInFullDPS then 
-			label = label .. colorCodes.CUSTOM .. " (FullDPS)"
+			label = label .. colorCodes.CUSTOM .. " " .. tr("(FullDPS)")
 		end
 		
 		if not socketGroup.source then
@@ -265,3 +292,5 @@ function SkillListClass:GetRowIcon(column, index, socketGroup)
 		return slot_map[slot] and slot_map[slot].icon
 	end
 end
+
+-- POB_ZH_SYNC: SKILL_LIST_DONE

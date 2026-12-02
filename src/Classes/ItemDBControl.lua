@@ -9,6 +9,18 @@ local t_insert = table.insert
 local m_max = math.max
 local m_floor = math.floor
 
+-- 中文搜索：过滤逻辑拿的是英文源数据，而译文只在绘制层生成。
+-- 查询含非 ASCII 字符时，把原文的译文一并作为匹配目标。
+local function dbMatches(text, searchStr, useChinese)
+	if not text then return false end
+	if useChinese then
+		-- 中文查询交给 I18n：原文/译文一起比较，并忽略逗号全半角、空格差异
+		return I18n.MatchChineseSearch(text, searchStr)
+	end
+	local pattern = searchStr:gsub("[%-%.%+%[%]%$%^%%%?%*]", "%%%0")
+	local err, match = PCall(string.matchOrPattern, text:lower(), pattern)
+	return not err and match or false
+end
 
 ---@class ItemDBControl: ListControl
 local ItemDBClass = newClass("ItemDBControl", "ListControl")
@@ -96,7 +108,7 @@ function ItemDBClass:LoadLeaguesAndTypes()
 	self.leaguesAndTypesLoaded = true
 end
 
-function ItemDBClass:DoesItemMatchFilters(item)
+function ItemDBClass:DoesItemMatchFilters(item, nameOnly, ignoreObtainable)
 	if self.controls.slot.selIndex > 1 then
 		local primarySlot = item:GetPrimarySlot()
 		if primarySlot ~= self.slotList[self.controls.slot.selIndex] and primarySlot:gsub(" %d","") ~= self.slotList[self.controls.slot.selIndex] then
@@ -127,7 +139,10 @@ function ItemDBClass:DoesItemMatchFilters(item)
 			return false
 		end
 	end
-	if self.dbType == "UNIQUE" and self.controls.obtainable.selIndex ~= 2 then
+	-- 中文名称反查命中时忽略默认的「Obtainable」过滤（例如 Mageblood 是 No longer obtainable），
+	-- 但用户主动选择其他获取来源选项时仍然生效。
+	if self.dbType == "UNIQUE" and self.controls.obtainable.selIndex ~= 2
+		and not (ignoreObtainable and self.controls.obtainable.selIndex == 1) then
 		local source = item.source or ""
 		local obtainable = not (source == "No longer obtainable" or (item.league and item.league == "Race Events"))
 		if (self.controls.obtainable.selIndex == 1 and not obtainable) or (self.controls.obtainable.selIndex == 3 and obtainable) then
@@ -152,35 +167,40 @@ function ItemDBClass:DoesItemMatchFilters(item)
 			return false
 		end
 	end
-	local searchStr = self.controls.search.buf:lower():gsub("[%-%.%+%[%]%$%^%%%?%*]", "%%%0")
+	-- 中文查询保留原始标点，由 I18n.MatchChineseSearch 统一归一化；
+	-- 英文查询继续走原来的模式转义逻辑。
+	local searchStr = self.controls.search.buf:lower()
+	local useChinese = I18n.HasNonASCII(searchStr)
 	if searchStr:match("%S") then
 		local found = false
 		local mode = self.controls.searchMode.selIndex
 		if mode == 1 or mode == 2 then
 			-- check if any explicit mods have a mutated line
-			local searchName = item.name:lower()
+			-- 保留原始大小写：I18n 词典 key 是原文，过早 lower 会导致中文译文查不到
+			local searchName = item.name
 			for _, modLine in ipairs(item.explicitModLines) do
 				if modLine.newModId then
 					searchName = "foulborn " .. searchName
 					break
 				end
 			end
-			local err, match = PCall(string.matchOrPattern, searchName, searchStr)
-			if not err and match then
+			if dbMatches(searchName, searchStr, useChinese) then
 				found = true
 			end
 		end
+		if nameOnly then
+			-- 搜索词匹配已由调用方完成（中文名称反查），这里只做其他下拉框过滤
+			return true
+		end
 		if mode == 1 or mode == 3 then
 			for _, line in pairs(item.enchantModLines) do
-				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
-				if not err and match then
+				if dbMatches(line.line, searchStr, useChinese) then
 					found = true
 					break
 				end
 			end
 			for _, line in pairs(item.implicitModLines) do
-				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
-				if not err and match then
+				if dbMatches(line.line, searchStr, useChinese) then
 					found = true
 					break
 				end
@@ -188,12 +208,11 @@ function ItemDBClass:DoesItemMatchFilters(item)
 			for _, line in pairs(item.explicitModLines) do
 				-- Include the other side of Foulborn transformations in modifier searches.
 				local newMod = line.newModId and (data.itemMods.ItemExclusive[line.newModId] or data.itemMods.Foulborn[line.newModId])
-				local searchLine = line.line:lower()
+				local searchLine = line.line
 				if newMod then
-					searchLine = searchLine .. table.concat(newMod, " "):lower()
+					searchLine = searchLine .. " " .. table.concat(newMod, " ")
 				end
-				local err, match = PCall(string.matchOrPattern, searchLine, searchStr)
-				if not err and match then
+				if dbMatches(searchLine, searchStr, useChinese) then
 					found = true
 					break
 				end
@@ -201,8 +220,7 @@ function ItemDBClass:DoesItemMatchFilters(item)
 			if not found then
 				searchStr = searchStr:gsub(" ","")
 				for i, mod in ipairs(item.baseModList) do
-					local err, match = PCall(string.matchOrPattern, mod.name:lower(), searchStr)
-					if not err and match then
+					if dbMatches(mod.name, searchStr, useChinese) then
 						found = true
 						break
 					end
@@ -250,8 +268,44 @@ end
 
 function ItemDBClass:ListBuilder()
 	local list = { }
+	-- 中文查询：先把查询词在词典里反查成英文原名，再用英文原名过滤 item.name。
+	-- 「法师」会反查到 Mageblood；而 Battlemage（战斗法师）这类词缀 key 不会
+	-- 出现在任何 item.name 里，自然不会混入结果。名称命中不受「获取」过滤
+	-- 影响（Mageblood 源数据是 No longer obtainable）。
+	-- 没有任何名称命中时退回原来的「名称 + 词缀」过滤，中文词缀搜索仍可用。
+	local nameHits
+	local searchStr = self.controls.search.buf:lower()
+	-- searchMode: 1=任意位置, 2=仅名称, 3=仅词缀。仅词缀模式不查名称。
+	if I18n.HasNonASCII(searchStr) and searchStr:match("%S") and self.controls.searchMode.selIndex <= 2 then
+		local enNames = I18n.ReverseLookupEnglishNames(searchStr)
+		if #enNames > 0 then
+			local hits = { }
+			for id, item in pairs(self.db.list) do
+				local nameNorm = I18n.NormalizeSearchText(item.name)
+				for _, en in ipairs(enNames) do
+					if nameNorm:find(en, 1, true) then
+						hits[id] = true
+						break
+					end
+				end
+			end
+			if next(hits) then
+				nameHits = hits
+			end
+		end
+		if launch.devMode then
+			ConPrintf("[ZH SEARCH] q='%s' mode=%d enNames=%d nameHits=%s",
+				searchStr, self.controls.searchMode.selIndex, #enNames,
+				nameHits and "yes" or "no")
+		end
+	end
 	for id, item in pairs(self.db.list) do
-		if self:DoesItemMatchFilters(item) then
+		if nameHits then
+			-- 名称反查只替代搜索词匹配，槽位/类型/联盟/需求/获取来源等下拉框照常过滤
+			if nameHits[id] and self:DoesItemMatchFilters(item, true, true) then
+				t_insert(list, item)
+			end
+		elseif self:DoesItemMatchFilters(item) then
 			t_insert(list, item)
 		end
 	end

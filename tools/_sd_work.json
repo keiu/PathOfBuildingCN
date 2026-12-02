@@ -1,0 +1,450 @@
+[
+ {
+  "src": "+(3-4)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
+  "key": "+{0}% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
+  "cn": "",
+  "nph": 1,
+  "cur": "格挡攻击伤害如果你被 Damaged 通过一个击中最近的几率为+(3-4)%"
+ },
+ {
+  "src": "+(3-4)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
+  "key": "+{0}% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
+  "cn": "",
+  "nph": 1,
+  "cur": "格挡法术伤害如果你被 Damaged 通过一个击中最近的几率为+(3-4)%"
+ },
+ {
+  "src": "+10 to Devotion",
+  "key": "+{0} to Devotion",
+  "cn": "",
+  "nph": 1,
+  "cur": "+10 to Devotion"
+ },
+ {
+  "src": "+5 to Devotion",
+  "key": "+{0} to Devotion",
+  "cn": "",
+  "nph": 1,
+  "cur": "+5 to Devotion"
+ },
+ {
+  "src": "1 Rage Regenerated for every 25 Mana Regeneration per Second",
+  "key": "{0} Rage Regenerated for every {1} Mana Regeneration per Second",
+  "cn": "每秒 {1} 的魔力再生使你每秒再生 {0} 怒火",
+  "nph": 2,
+  "cur": "1 Rage Regenerated for every 25 Mana Regeneration per Second"
+ },
+ {
+  "src": "10% chance for Ward to be Restored when you Use a Flask",
+  "key": "{0}% chance for Ward to be Restored when you Use a Flask",
+  "cn": "使用药剂时有 {0}% 的几率恢复结界",
+  "nph": 1,
+  "cur": "当你使用一个药剂时，10% 几率持续结界到被 Restored"
+ },
+ {
+  "src": "12% increased effect of Non-Curse Auras from your skills while your Ward is Broken",
+  "key": "{0}% increased effect of Non-Curse Auras from your skills while your Ward is Broken",
+  "cn": "结界破碎时，你的非诅咒光环技能效果提高 {0}%",
+  "nph": 1,
+  "cur": "效果的非-诅咒光环从你的技能当你的结界为 Broken提高12%"
+ },
+ {
+  "src": "15% faster Restoration of Ward",
+  "key": "{0}% faster Restoration of Ward",
+  "cn": "结界复原速度加快 {0}%",
+  "nph": 1,
+  "cur": "15% 更快 Restoration 的结界"
+ },
+ {
+  "src": "2% additional Physical Damage Reduction for every 3% Life Recovery per second from Leech",
+  "key": "{0}% additional Physical Damage Reduction for every {1}% Life Recovery per second from Leech",
+  "cn": "每有 {1}% 来自偷取的每秒生命回复，获得 {0}% 额外物理伤害减免",
+  "nph": 2,
+  "cur": "2% additional Physical Damage Reduction for every 3% Life Recovery per second from Leech"
+ },
+ {
+  "src": "2% additional Physical Damage Reduction if you weren't Damaged by a Hit Recently",
+  "key": "{0}% additional Physical Damage Reduction if you weren't Damaged by a Hit Recently",
+  "cn": "若你近期内没被击中后受到伤害，则获得 {0}% 物理伤害减免",
+  "nph": 1,
+  "cur": "如果你 weren't Damaged 通过一个击中最近，2% 额外物理伤害降低"
+ },
+ {
+  "src": "20% faster Restoration of Ward",
+  "key": "{0}% faster Restoration of Ward",
+  "cn": "结界复原速度加快 {0}%",
+  "nph": 1,
+  "cur": "20% 更快 Restoration 的结界"
+ },
+ {
+  "src": "25% chance to gain Alchemist's Genius when you use a Flask",
+  "key": "{0}% chance to gain Alchemist's Genius when you use a Flask",
+  "cn": "你使用药剂时有 {0}% 的几率获得炼金奇才效果",
+  "nph": 1,
+  "cur": "获得 Alchemist的Genius 当你使用一个药剂的几率为25%"
+ },
+ {
+  "src": "25% more Melee Critical Strike Chance while Blinded",
+  "key": "{0}% more Melee Critical Strike Chance while Blinded",
+  "cn": "近战暴击率在被致盲时总增 {0}%",
+  "nph": 1,
+  "cur": "25% more Melee Critical Strike Chance while Blinded"
+ },
+ {
+  "src": "3% more Spell Damage per Power Charge",
+  "key": "{0}% more Spell Damage per Power Charge",
+  "cn": "每个暴击球使法术伤害总增 {0}%",
+  "nph": 1,
+  "cur": "3% more Spell Damage per Power Charge"
+ },
+ {
+  "src": "30% increased Armour while you have Unbroken Ward",
+  "key": "{0}% increased Armour while you have Unbroken Ward",
+  "cn": "拥有未破碎的结界时，护甲提高 {0}%",
+  "nph": 1,
+  "cur": "护甲当你拥有 Unbroken 结界提高30%"
+ },
+ {
+  "src": "30% increased Damage while you have Unbroken Ward",
+  "key": "{0}% increased Damage while you have Unbroken Ward",
+  "cn": "拥有未破碎的结界时，伤害提高 {0}%",
+  "nph": 1,
+  "cur": "伤害当你拥有 Unbroken 结界提高30%"
+ },
+ {
+  "src": "30% increased Evasion Rating while you have Unbroken Ward",
+  "key": "{0}% increased Evasion Rating while you have Unbroken Ward",
+  "cn": "拥有未破碎的结界时，闪避值提高 {0}%",
+  "nph": 1,
+  "cur": "闪避值当你拥有 Unbroken 结界提高30%"
+ },
+ {
+  "src": "40% less Ward",
+  "key": "{0}% less Ward",
+  "cn": "结界总降 {0}%",
+  "nph": 1,
+  "cur": "40% less Ward"
+ },
+ {
+  "src": "50% less Cold Resistance",
+  "key": "{0}% less Cold Resistance",
+  "cn": "冰霜抗性总降 {0}%",
+  "nph": 1,
+  "cur": "50% less Cold Resistance"
+ },
+ {
+  "src": "50% less Lightning Resistance",
+  "key": "{0}% less Lightning Resistance",
+  "cn": "闪电抗性总降 {0}%",
+  "nph": 1,
+  "cur": "50% less Lightning Resistance"
+ },
+ {
+  "src": "50% less recovery from Recoup",
+  "key": "{0}% less recovery from Recoup",
+  "cn": "",
+  "nph": 1,
+  "cur": "50% less recovery from Recoup"
+ },
+ {
+  "src": "50% of Cold and Lightning Damage taken as Fire Damage",
+  "key": "{0}% of Cold and Lightning Damage taken as Fire Damage",
+  "cn": "受到冰霜和闪电伤害的 {0}% 视作火焰伤害",
+  "nph": 1,
+  "cur": "50% of Cold and Lightning Damage taken as Fire Damage"
+ },
+ {
+  "src": "50% of Elemental Damage taken as Chaos Damage",
+  "key": "{0}% of Elemental Damage taken as Chaos Damage",
+  "cn": "受到元素伤害的 {0}% 视作混沌伤害",
+  "nph": 1,
+  "cur": "50% of Elemental Damage taken as Chaos Damage"
+ },
+ {
+  "src": "80% of Maximum Mana is Converted to twice that much Armour",
+  "key": "{0}% of Maximum Mana is Converted to twice that much Armour",
+  "cn": "魔力上限的 {0}% 转化为双倍的护甲",
+  "nph": 1,
+  "cur": "80% of Maximum Mana is Converted to twice that much Armour"
+ },
+ {
+  "src": "All Damage taken bypasses Energy Shield",
+  "key": "All Damage taken bypasses Energy Shield",
+  "cn": "受到的所有伤害都穿透能量护盾",
+  "nph": 0,
+  "cur": "All Damage taken bypasses Energy Shield"
+ },
+ {
+  "src": "Armour applies to Fire, Cold and Lightning Damage taken from Hits instead of Physical Damage",
+  "key": "Armour applies to Fire, Cold and Lightning Damage taken from Hits instead of Physical Damage",
+  "cn": "",
+  "nph": 0,
+  "cur": "Armour applies to Fire, Cold and Lightning Damage taken from Hits instead of Physical Damage"
+ },
+ {
+  "src": "Attack Skills cost Life instead of Mana",
+  "key": "Attack Skills cost Life instead of Mana",
+  "cn": "",
+  "nph": 0,
+  "cur": "Attack Skills cost Life instead of Mana"
+ },
+ {
+  "src": "Attacks gain 1% more damage for each 2% of your Maximum Life they cost if Life Cost is not higher than the maximum you could spend",
+  "key": "Attacks gain {0}% more damage for each {1}% of your Maximum Life they cost if Life Cost is not higher than the maximum you could spend",
+  "cn": "",
+  "nph": 2,
+  "cur": "Attacks gain 1% more damage for each 2% of your Maximum Life they cost if Life Cost is not higher than the maximum you could spend"
+ },
+ {
+  "src": "Can't use Helmets",
+  "key": "Can't use Helmets",
+  "cn": "无法使用头部装备",
+  "nph": 0,
+  "cur": "Can't use Helmets"
+ },
+ {
+  "src": "Cannot Recharge or Regenerate Energy Shield",
+  "key": "Cannot Recharge or Regenerate Energy Shield",
+  "cn": "能量护盾不能充能或再生",
+  "nph": 0,
+  "cur": "Cannot Recharge or Regenerate Energy Shield"
+ },
+ {
+  "src": "Cannot recover Mana",
+  "key": "Cannot recover Mana",
+  "cn": "",
+  "nph": 0,
+  "cur": "Cannot recover Mana"
+ },
+ {
+  "src": "Chance to Evade Hits is based off of 200% of your Ward instead of your Evasion Rating",
+  "key": "Chance to Evade Hits is based off of {0}% of your Ward instead of your Evasion Rating",
+  "cn": "闪避击中的几率基于你结界的 {0}%，而非闪避值",
+  "nph": 1,
+  "cur": "Chance to Evade Hits is based off of 200% of your Ward instead of your Evasion Rating"
+ },
+ {
+  "src": "Damage Penetrates 8% Elemental Resistances while your Ward is Broken",
+  "key": "Damage Penetrates {0}% Elemental Resistances while your Ward is Broken",
+  "cn": "结界破碎时，伤害穿透 {0}% 元素抗性",
+  "nph": 1,
+  "cur": "当你的结界为 Broken时，伤害穿透 8% 元素抗性"
+ },
+ {
+  "src": "Does not delay Inherent Loss of Rage",
+  "key": "Does not delay Inherent Loss of Rage",
+  "cn": "不会延迟怒火本身的消逝",
+  "nph": 0,
+  "cur": "Does not delay Inherent Loss of Rage"
+ },
+ {
+  "src": "Enemies Hitting you have 10% chance to gain an Endurance,",
+  "key": "Enemies Hitting you have {0}% chance to gain an Endurance,",
+  "cn": "",
+  "nph": 1,
+  "cur": "Enemies Hitting you have 10% chance to gain an Endurance, "
+ },
+ {
+  "src": "Enemies' Damage with Critical Strikes against you is Lucky",
+  "key": "Enemies' Damage with Critical Strikes against you is Lucky",
+  "cn": "敌人对你造成的暴击伤害特别幸运",
+  "nph": 0,
+  "cur": "Enemies' Damage with Critical Strikes against you is Lucky"
+ },
+ {
+  "src": "Energy Shield starts at zero",
+  "key": "Energy Shield starts at zero",
+  "cn": "能量护盾开始为零",
+  "nph": 0,
+  "cur": "Energy Shield starts at zero"
+ },
+ {
+  "src": "Flasks Gain 4 Charges per empty Flask Slot every 5 seconds",
+  "key": "Flasks Gain {0} Charges per empty Flask Slot every {1} seconds",
+  "cn": "每有一个空药水栏都每隔 {1} 秒获得 {0} 次药剂充能",
+  "nph": 2,
+  "cur": "Flasks Gain 4 Charges per empty Flask Slot every 5 seconds"
+ },
+ {
+  "src": "Frenzy or Power Charge",
+  "key": "Frenzy or Power Charge",
+  "cn": "狂怒球或暴击球",
+  "nph": 0,
+  "cur": "Frenzy or Power Charge"
+ },
+ {
+  "src": "Gain Power Charges instead of Frenzy Charges",
+  "key": "Gain Power Charges instead of Frenzy Charges",
+  "cn": "获得暴击球来取代狂怒球",
+  "nph": 0,
+  "cur": "Gain Power Charges instead of Frenzy Charges"
+ },
+ {
+  "src": "Gain no inherent bonuses from Attributes",
+  "key": "Gain no inherent bonuses from Attributes",
+  "cn": "无法获得属性加成",
+  "nph": 0,
+  "cur": "Gain no inherent bonuses from Attributes"
+ },
+ {
+  "src": "Ignore Attribute Requirements",
+  "key": "Ignore Attribute Requirements",
+  "cn": "无视属性需求",
+  "nph": 0,
+  "cur": "Ignore Attribute Requirements"
+ },
+ {
+  "src": "Increases and reductions to Maximum Life also apply to Maximum Rage at 20% Value",
+  "key": "Increases and reductions to Maximum Life also apply to Maximum Rage at {0}% Value",
+  "cn": "",
+  "nph": 1,
+  "cur": "Increases and reductions to Maximum Life also apply to Maximum Rage at 20% Value"
+ },
+ {
+  "src": "Insufficient Mana doesn't prevent your Spells",
+  "key": "Insufficient Mana doesn't prevent your Spells",
+  "cn": "",
+  "nph": 0,
+  "cur": "Insufficient Mana doesn't prevent your Spells"
+ },
+ {
+  "src": "Iron Flasks applied to you have 20% increased Effect",
+  "key": "Iron Flasks applied to you have {0}% increased Effect",
+  "cn": "",
+  "nph": 1,
+  "cur": "Iron 药剂施加的到你的效果提高20%"
+ },
+ {
+  "src": "Life Leech effects Recover Energy Shield instead while on Full Life",
+  "key": "Life Leech effects Recover Energy Shield instead while on Full Life",
+  "cn": "满血时生命偷取改为回复能量护盾",
+  "nph": 0,
+  "cur": "Life Leech effects Recover Energy Shield instead while on Full Life"
+ },
+ {
+  "src": "Life Recoup also recovers Mana",
+  "key": "Life Recoup also recovers Mana",
+  "cn": "",
+  "nph": 0,
+  "cur": "Life Recoup also recovers Mana"
+ },
+ {
+  "src": "Life Recovery from Flasks also applies to Energy Shield",
+  "key": "Life Recovery from Flasks also applies to Energy Shield",
+  "cn": "从药剂获得的生命回复同样作用于能量护盾",
+  "nph": 0,
+  "cur": "Life Recovery from Flasks also applies to Energy Shield"
+ },
+ {
+  "src": "Life Recovery from Non-Instant Leech is not applied",
+  "key": "Life Recovery from Non-Instant Leech is not applied",
+  "cn": "非立即偷取的生命回复无法生效",
+  "nph": 0,
+  "cur": "Life Recovery from Non-Instant Leech is not applied"
+ },
+ {
+  "src": "Maximum number of raised Spectres, Skeletons and Zombies is 1",
+  "key": "Maximum number of raised Spectres, Skeletons and Zombies is {0}",
+  "cn": "",
+  "nph": 1,
+  "cur": "Maximum number of raised Spectres, Skeletons and Zombies is 1"
+ },
+ {
+  "src": "Minions Impale on Hit",
+  "key": "Minions Impale on Hit",
+  "cn": "",
+  "nph": 0,
+  "cur": "Minions Impale on Hit"
+ },
+ {
+  "src": "Minions deal 10% more Damage while you have a Skeleton",
+  "key": "Minions deal {0}% more Damage while you have a Skeleton",
+  "cn": "",
+  "nph": 1,
+  "cur": "Minions deal 10% more Damage while you have a Skeleton"
+ },
+ {
+  "src": "Minions gain 10% of Non-Chaos Damage as extra Chaos Damage while you have a Spectre",
+  "key": "Minions gain {0}% of Non-Chaos Damage as extra Chaos Damage while you have a Spectre",
+  "cn": "",
+  "nph": 1,
+  "cur": "Minions gain 10% of Non-Chaos Damage as extra Chaos Damage while you have a Spectre"
+ },
+ {
+  "src": "Minions take 10% less Damage while you have a Zombie",
+  "key": "Minions take {0}% less Damage while you have a Zombie",
+  "cn": "",
+  "nph": 1,
+  "cur": "Minions take 10% less Damage while you have a Zombie"
+ },
+ {
+  "src": "Nearby Allies and Enemies Share Charges with you",
+  "key": "Nearby Allies and Enemies Share Charges with you",
+  "cn": "周围的友军和敌人跟你共享能量球",
+  "nph": 0,
+  "cur": "Nearby Allies and Enemies Share Charges with you"
+ },
+ {
+  "src": "Physical Damage Reduction from Hits is based off of 200% of your Ward instead of your Armour",
+  "key": "Physical Damage Reduction from Hits is based off of {0}% of your Ward instead of your Armour",
+  "cn": "来自击中的物理伤害减免基于你结界的 {0}%，而非护甲",
+  "nph": 1,
+  "cur": "Physical Damage Reduction from Hits is based off of 200% of your Ward instead of your Armour"
+ },
+ {
+  "src": "Projectiles have 5 metres maximum Direct Flight",
+  "key": "Projectiles have {0} metres maximum Direct Flight",
+  "cn": "",
+  "nph": 1,
+  "cur": "投射物拥有 5 米最大 Direct 飞行"
+ },
+ {
+  "src": "Remove a random Damaging Ailment when Ward is Restored",
+  "key": "Remove a random Damaging Ailment when Ward is Restored",
+  "cn": "结界恢复时，随机移除一个伤害性异常状态",
+  "nph": 0,
+  "cur": "当结界为 Restored时，移除一个随机造成伤害的异常状态"
+ },
+ {
+  "src": "Skills Cost +3 Rage",
+  "key": "Skills Cost +{0} Rage",
+  "cn": "",
+  "nph": 1,
+  "cur": "Skills Cost +3 Rage"
+ },
+ {
+  "src": "Take 15% more damage from Non-Critical Strikes",
+  "key": "Take {0}% more damage from Non-Critical Strikes",
+  "cn": "",
+  "nph": 1,
+  "cur": "Take 15% more damage from Non-Critical Strikes"
+ },
+ {
+  "src": "Take 30% less damage from Critical Strikes",
+  "key": "Take {0}% less damage from Critical Strikes",
+  "cn": "",
+  "nph": 1,
+  "cur": "Take 30% less damage from Critical Strikes"
+ },
+ {
+  "src": "Ward has a 60% chance to not Break",
+  "key": "Ward has a {0}% chance to not Break",
+  "cn": "结界有 {0}% 的几率不破碎",
+  "nph": 1,
+  "cur": "Ward has a 60% chance to not Break"
+ },
+ {
+  "src": "While you have Unbroken Ward, your next non-channelling Attack you Use yourself breaks your Ward to gain Added Cold Damage equal to 15% of Ward",
+  "key": "While you have Unbroken Ward, your next non-channelling Attack you Use yourself breaks your Ward to gain Added Cold Damage equal to {0}% of Ward",
+  "cn": "",
+  "nph": 1,
+  "cur": "While you 具有 Unbroken 结界, your next non-channelling 攻击 you Use yourself breaks your 结界 to gain Added 冰霜 伤害 equal to 15% 的 结界"
+ },
+ {
+  "src": "Your Damage with Critical Strikes is Lucky",
+  "key": "Your Damage with Critical Strikes is Lucky",
+  "cn": "暴击伤害特别幸运",
+  "nph": 0,
+  "cur": "Your Damage with Critical Strikes is Lucky"
+ }
+]

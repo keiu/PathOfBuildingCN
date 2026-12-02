@@ -1,0 +1,2063 @@
+{
+ "dn": [
+  {
+   "src": "Add Accuracy",
+   "cur": "Add Accuracy",
+   "cn": ""
+  },
+  {
+   "src": "Add Ailment Duration",
+   "cur": "Add Ailment Duration",
+   "cn": ""
+  },
+  {
+   "src": "Add Ailment Effect",
+   "cur": "Add Ailment Effect",
+   "cn": ""
+  },
+  {
+   "src": "Add Alchemists Genius",
+   "cur": "Add Alchemists Genius",
+   "cn": ""
+  },
+  {
+   "src": "Add Armour",
+   "cur": "Add Armour",
+   "cn": ""
+  },
+  {
+   "src": "Add Aura Effect",
+   "cur": "Add Aura Effect",
+   "cn": ""
+  },
+  {
+   "src": "Add Blind",
+   "cur": "Add Blind",
+   "cn": ""
+  },
+  {
+   "src": "Add Burning Damage",
+   "cur": "Add Burning Damage",
+   "cn": ""
+  },
+  {
+   "src": "Add Cold Resistance",
+   "cur": "Add Cold Resistance",
+   "cn": ""
+  },
+  {
+   "src": "Add Damage From Crits",
+   "cur": "Add Damage From Crits",
+   "cn": ""
+  },
+  {
+   "src": "Add Dexterity",
+   "cur": "Add Dexterity",
+   "cn": ""
+  },
+  {
+   "src": "Add Double Damage",
+   "cur": "Add Double Damage",
+   "cn": ""
+  },
+  {
+   "src": "Add Elemental Damage",
+   "cur": "Add Elemental Damage",
+   "cn": ""
+  },
+  {
+   "src": "Add Endurance Charge On Kill",
+   "cur": "Add Endurance Charge On Kill",
+   "cn": ""
+  },
+  {
+   "src": "Add Evasion",
+   "cur": "Add Evasion",
+   "cn": ""
+  },
+  {
+   "src": "Add Faster Ignite",
+   "cur": "Add Faster Ignite",
+   "cn": ""
+  },
+  {
+   "src": "Add Faster Poison",
+   "cur": "Add Faster Poison",
+   "cn": ""
+  },
+  {
+   "src": "Add Fire Resistance",
+   "cur": "Add Fire Resistance",
+   "cn": ""
+  },
+  {
+   "src": "Add Flask Charges",
+   "cur": "Add Flask Charges",
+   "cn": ""
+  },
+  {
+   "src": "Add Fortify Effect",
+   "cur": "Add Fortify Effect",
+   "cn": ""
+  },
+  {
+   "src": "Add Frenzy Charge On Kill",
+   "cur": "Add Frenzy Charge On Kill",
+   "cn": ""
+  },
+  {
+   "src": "Add Global Crit Chance",
+   "cur": "Add Global Crit Chance",
+   "cn": ""
+  },
+  {
+   "src": "Add Intimidate",
+   "cur": "Add Intimidate",
+   "cn": ""
+  },
+  {
+   "src": "Add Leech",
+   "cur": "Add Leech",
+   "cn": ""
+  },
+  {
+   "src": "Add Life",
+   "cur": "Add Life",
+   "cn": ""
+  },
+  {
+   "src": "Add Life Regen",
+   "cur": "Add Life Regen",
+   "cn": ""
+  },
+  {
+   "src": "Add Melee Crit Chance",
+   "cur": "Add Melee Crit Chance",
+   "cn": ""
+  },
+  {
+   "src": "Add Melee Crit Multi",
+   "cur": "Add Melee Crit Multi",
+   "cn": ""
+  },
+  {
+   "src": "Add Melee Damage",
+   "cur": "Add Melee Damage",
+   "cn": ""
+  },
+  {
+   "src": "Add Minion Damage",
+   "cur": "Add Minion Damage",
+   "cn": ""
+  },
+  {
+   "src": "Add Minion Movement Speed",
+   "cur": "Add Minion Movement Speed",
+   "cn": ""
+  },
+  {
+   "src": "Add Movement Speed",
+   "cur": "Add Movement Speed",
+   "cn": ""
+  },
+  {
+   "src": "Add Onslaught",
+   "cur": "Add Onslaught",
+   "cn": ""
+  },
+  {
+   "src": "Add Percent Dexterity",
+   "cur": "Add Percent Dexterity",
+   "cn": ""
+  },
+  {
+   "src": "Add Percent Strength",
+   "cur": "Add Percent Strength",
+   "cn": ""
+  },
+  {
+   "src": "Add Physical Added As Cold",
+   "cur": "Add Physical Added As Cold",
+   "cn": ""
+  },
+  {
+   "src": "Add Physical Added As Fire",
+   "cur": "Add Physical Added As Fire",
+   "cn": ""
+  },
+  {
+   "src": "Add Physical Damage",
+   "cur": "Add Physical Damage",
+   "cn": ""
+  },
+  {
+   "src": "Add Poison Damage",
+   "cur": "Add Poison Damage",
+   "cn": ""
+  },
+  {
+   "src": "Add Projectile Damage",
+   "cur": "Add Projectile Damage",
+   "cn": ""
+  },
+  {
+   "src": "Add Rage On Melee Hit",
+   "cur": "Add Rage On Melee Hit",
+   "cn": ""
+  },
+  {
+   "src": "Add Reduced Stun Threshold",
+   "cur": "Add Reduced Stun Threshold",
+   "cn": ""
+  },
+  {
+   "src": "Add Speed",
+   "cur": "Add Speed",
+   "cn": ""
+  },
+  {
+   "src": "Add Strength",
+   "cur": "Add Strength",
+   "cn": ""
+  },
+  {
+   "src": "Add Stun Avoid",
+   "cur": "Add Stun Avoid",
+   "cn": ""
+  },
+  {
+   "src": "Add Stun Duration",
+   "cur": "Add Stun Duration",
+   "cn": ""
+  },
+  {
+   "src": "Add Totem Damage",
+   "cur": "Add Totem Damage",
+   "cn": ""
+  },
+  {
+   "src": "Add Totem Placement Speed",
+   "cur": "Add Totem Placement Speed",
+   "cn": ""
+  },
+  {
+   "src": "Add Warcry Buff Effect",
+   "cur": "Add Warcry Buff Effect",
+   "cn": ""
+  },
+  {
+   "src": "Ancient Hex",
+   "cur": "Ancient Hex",
+   "cn": ""
+  },
+  {
+   "src": "Area Of Effect",
+   "cur": "Area Of Effect",
+   "cn": ""
+  },
+  {
+   "src": "Attack Block",
+   "cur": "Attack Block",
+   "cn": ""
+  },
+  {
+   "src": "Attack Dodge",
+   "cur": "Attack Dodge",
+   "cn": ""
+  },
+  {
+   "src": "Attributes",
+   "cur": "Attributes",
+   "cn": "属性"
+  },
+  {
+   "src": "Automaton Studies",
+   "cur": "Automaton Studies",
+   "cn": ""
+  },
+  {
+   "src": "Avoid Elemental Ailments",
+   "cur": "Avoid Elemental Ailments",
+   "cn": ""
+  },
+  {
+   "src": "Axiom Warden",
+   "cur": "Axiom Warden",
+   "cn": ""
+  },
+  {
+   "src": "Baleful Augmentation",
+   "cur": "Baleful Augmentation",
+   "cn": ""
+  },
+  {
+   "src": "Black Scythe Training",
+   "cur": "黑 Scythe Training",
+   "cn": "黑镰训练"
+  },
+  {
+   "src": "Blood-Quenched Bulwark",
+   "cur": "Blood-Quenched Bulwark",
+   "cn": ""
+  },
+  {
+   "src": "Bloody Flowers' Rebellion",
+   "cur": "Bloody Flowers' Rebellion",
+   "cn": ""
+  },
+  {
+   "src": "Bloody Savagery",
+   "cur": "Bloody Savagery",
+   "cn": ""
+  },
+  {
+   "src": "Brutal Execution",
+   "cur": "Brutal Execution",
+   "cn": ""
+  },
+  {
+   "src": "Calming Devotion",
+   "cur": "Calming Devotion",
+   "cn": ""
+  },
+  {
+   "src": "Celestial Mathematics",
+   "cur": "Celestial Mathematics",
+   "cn": "星体算术"
+  },
+  {
+   "src": "Chainbreaker",
+   "cur": "Chainbreaker",
+   "cn": "破枷除锁"
+  },
+  {
+   "src": "Chance To Freeze",
+   "cur": "Chance To Freeze",
+   "cn": ""
+  },
+  {
+   "src": "Chance To Ignite",
+   "cur": "Chance To Ignite",
+   "cn": ""
+  },
+  {
+   "src": "Chance To Shock",
+   "cur": "Chance To Shock",
+   "cn": ""
+  },
+  {
+   "src": "Chitus' Heart",
+   "cur": "Chitus' Heart",
+   "cn": ""
+  },
+  {
+   "src": "City Walls",
+   "cur": "City Walls",
+   "cn": ""
+  },
+  {
+   "src": "Cleansing Runes",
+   "cur": "Cleansing Runes",
+   "cn": ""
+  },
+  {
+   "src": "Cloistered",
+   "cur": "Cloistered",
+   "cn": ""
+  },
+  {
+   "src": "Cold Ailment Effect",
+   "cur": "Cold Ailment Effect",
+   "cn": "冰霜异常状态效果"
+  },
+  {
+   "src": "Cold and Lightning Resistance",
+   "cur": "Cold and Lightning Resistance",
+   "cn": ""
+  },
+  {
+   "src": "Commanding Presence",
+   "cur": "Commanding Presence",
+   "cn": ""
+  },
+  {
+   "src": "Construct Studies",
+   "cur": "Construct Studies",
+   "cn": ""
+  },
+  {
+   "src": "Crematorium Worker",
+   "cur": "Crematorium Worker",
+   "cn": ""
+  },
+  {
+   "src": "Crown of Kalguur",
+   "cur": "Crown of Kalguur",
+   "cn": ""
+  },
+  {
+   "src": "Cult of Chaos",
+   "cur": "Cult of Chaos",
+   "cn": ""
+  },
+  {
+   "src": "Cult of Fire",
+   "cur": "Cult of Fire",
+   "cn": ""
+  },
+  {
+   "src": "Cult of Ice",
+   "cur": "Cult of Ice",
+   "cn": ""
+  },
+  {
+   "src": "Cult of Lightning",
+   "cur": "Cult of Lightning",
+   "cn": ""
+  },
+  {
+   "src": "Dance with Death",
+   "cur": "Dance with Death",
+   "cn": "与亡共舞"
+  },
+  {
+   "src": "Dex",
+   "cur": "Dex",
+   "cn": ""
+  },
+  {
+   "src": "Dialla's Wit",
+   "cur": "Dialla's Wit",
+   "cn": ""
+  },
+  {
+   "src": "Discerning Taste",
+   "cur": "Discerning Taste",
+   "cn": ""
+  },
+  {
+   "src": "Divine Flesh",
+   "cur": "神圣的 Flesh",
+   "cn": "神圣血肉"
+  },
+  {
+   "src": "Elemental Resistance",
+   "cur": "Elemental Resistance",
+   "cn": "元素抗性"
+  },
+  {
+   "src": "Elusive Ward",
+   "cur": "Elusive Ward",
+   "cn": ""
+  },
+  {
+   "src": "Enduring Faith",
+   "cur": "Enduring Faith",
+   "cn": ""
+  },
+  {
+   "src": "Enduring Sigil",
+   "cur": "Enduring Sigil",
+   "cn": ""
+  },
+  {
+   "src": "Energy Flow Studies",
+   "cur": "Energy Flow Studies",
+   "cn": ""
+  },
+  {
+   "src": "Energy Shield Regeneration",
+   "cur": "Energy Shield Regeneration",
+   "cn": ""
+  },
+  {
+   "src": "Ephemeral Bolts",
+   "cur": "Ephemeral Bolts",
+   "cn": ""
+  },
+  {
+   "src": "Etched Runes",
+   "cur": "Etched Runes",
+   "cn": ""
+  },
+  {
+   "src": "Eternal Adaptiveness",
+   "cur": "Eternal Adaptiveness",
+   "cn": ""
+  },
+  {
+   "src": "Eternal Bloodlust",
+   "cur": "Eternal Bloodlust",
+   "cn": ""
+  },
+  {
+   "src": "Eternal Dominance",
+   "cur": "Eternal Dominance",
+   "cn": ""
+  },
+  {
+   "src": "Eternal Exploitation",
+   "cur": "Eternal Exploitation",
+   "cn": ""
+  },
+  {
+   "src": "Eternal Fervour",
+   "cur": "Eternal Fervour",
+   "cn": ""
+  },
+  {
+   "src": "Eternal Fortitude",
+   "cur": "Eternal Fortitude",
+   "cn": ""
+  },
+  {
+   "src": "Eternal Resilience",
+   "cur": "Eternal Resilience",
+   "cn": ""
+  },
+  {
+   "src": "Eternal Separation",
+   "cur": "Eternal Separation",
+   "cn": ""
+  },
+  {
+   "src": "Eternal Subjugation",
+   "cur": "Eternal Subjugation",
+   "cn": ""
+  },
+  {
+   "src": "Evasion Rating",
+   "cur": "Evasion Rating",
+   "cn": "闪避值"
+  },
+  {
+   "src": "Exquisite Pain",
+   "cur": "Exquisite Pain",
+   "cn": ""
+  },
+  {
+   "src": "Fire and Cold Resistance",
+   "cur": "Fire and Cold Resistance",
+   "cn": ""
+  },
+  {
+   "src": "Fire and Lightning Resistance",
+   "cur": "Fire and Lightning Resistance",
+   "cn": ""
+  },
+  {
+   "src": "Flawless Execution",
+   "cur": "Flawless Execution",
+   "cn": ""
+  },
+  {
+   "src": "Flesh Worship",
+   "cur": "Flesh Worship",
+   "cn": ""
+  },
+  {
+   "src": "Flesh to Flames",
+   "cur": "Flesh to Flames",
+   "cn": ""
+  },
+  {
+   "src": "Flesh to Frost",
+   "cur": "Flesh to Frost",
+   "cn": ""
+  },
+  {
+   "src": "Flesh to Lightning",
+   "cur": "Flesh to Lightning",
+   "cn": ""
+  },
+  {
+   "src": "Fortified Ward",
+   "cur": "Fortified Ward",
+   "cn": ""
+  },
+  {
+   "src": "Freeze Avoidance",
+   "cur": "Freeze Avoidance",
+   "cn": ""
+  },
+  {
+   "src": "Frenzied Faith",
+   "cur": "Frenzied Faith",
+   "cn": ""
+  },
+  {
+   "src": "Frenzying Sigil",
+   "cur": "Frenzying Sigil",
+   "cn": ""
+  },
+  {
+   "src": "Freshly Brewed",
+   "cur": "Freshly Brewed",
+   "cn": ""
+  },
+  {
+   "src": "From Below",
+   "cur": "From Below",
+   "cn": ""
+  },
+  {
+   "src": "Gemling Ambush",
+   "cur": "Gemling Ambush",
+   "cn": ""
+  },
+  {
+   "src": "Gemling Inquisition",
+   "cur": "Gemling Inquisition",
+   "cn": ""
+  },
+  {
+   "src": "Gemling Training",
+   "cur": "Gemling Training",
+   "cn": ""
+  },
+  {
+   "src": "Geofri's End",
+   "cur": "Geofri's End",
+   "cn": ""
+  },
+  {
+   "src": "Gleaming Legion",
+   "cur": "Gleaming Legion",
+   "cn": ""
+  },
+  {
+   "src": "Grip of Kalguur",
+   "cur": "Grip of Kalguur",
+   "cn": ""
+  },
+  {
+   "src": "Guile Faith",
+   "cur": "Guile Faith",
+   "cn": ""
+  },
+  {
+   "src": "Heated Devotion",
+   "cur": "Heated Devotion",
+   "cn": ""
+  },
+  {
+   "src": "Hierarchy",
+   "cur": "Hierarchy",
+   "cn": ""
+  },
+  {
+   "src": "Hinder Chance",
+   "cur": "Hinder Chance",
+   "cn": ""
+  },
+  {
+   "src": "Immortal Ambition",
+   "cur": "Immortal Ambition",
+   "cn": "不朽野望"
+  },
+  {
+   "src": "Inner Conviction",
+   "cur": "Inner Conviction",
+   "cn": "内在信念"
+  },
+  {
+   "src": "Intolerance of Sin",
+   "cur": "Intolerance of Sin",
+   "cn": ""
+  },
+  {
+   "src": "Jungle Paths",
+   "cur": "Jungle Paths",
+   "cn": ""
+  },
+  {
+   "src": "Laureate",
+   "cur": "Laureate",
+   "cn": ""
+  },
+  {
+   "src": "Legacy of the Vaal",
+   "cur": "Legacy of the Vaal",
+   "cn": ""
+  },
+  {
+   "src": "Lioneye's Focus",
+   "cur": "Lioneye's Focus",
+   "cn": ""
+  },
+  {
+   "src": "Mage's Ward",
+   "cur": "Mage's Ward",
+   "cn": ""
+  },
+  {
+   "src": "Magic Faith",
+   "cur": "Magic Faith",
+   "cn": ""
+  },
+  {
+   "src": "Mana ",
+   "cur": "Mana ",
+   "cn": ""
+  },
+  {
+   "src": "Mana Recoup",
+   "cur": "Mana Recoup",
+   "cn": "魔力吸纳"
+  },
+  {
+   "src": "Martyr's Might",
+   "cur": "Martyr's Might",
+   "cn": ""
+  },
+  {
+   "src": "Might of the Vaal",
+   "cur": "Might of the Vaal",
+   "cn": ""
+  },
+  {
+   "src": "Minion Blind Chance",
+   "cur": "Minion Blind Chance",
+   "cn": ""
+  },
+  {
+   "src": "Minion Hinder Chance",
+   "cur": "Minion Hinder Chance",
+   "cn": ""
+  },
+  {
+   "src": "Minion Taunt Chance",
+   "cur": "Minion Taunt Chance",
+   "cn": ""
+  },
+  {
+   "src": "Night of a Thousand Ribbons",
+   "cur": "Night of a Thousand Ribbons",
+   "cn": ""
+  },
+  {
+   "src": "Notable 1",
+   "cur": "Notable 1",
+   "cn": ""
+  },
+  {
+   "src": "Notable 10",
+   "cur": "Notable 10",
+   "cn": ""
+  },
+  {
+   "src": "Notable 11",
+   "cur": "Notable 11",
+   "cn": ""
+  },
+  {
+   "src": "Notable 12",
+   "cur": "Notable 12",
+   "cn": ""
+  },
+  {
+   "src": "Notable 13",
+   "cur": "Notable 13",
+   "cn": ""
+  },
+  {
+   "src": "Notable 14",
+   "cur": "Notable 14",
+   "cn": ""
+  },
+  {
+   "src": "Notable 15",
+   "cur": "Notable 15",
+   "cn": ""
+  },
+  {
+   "src": "Notable 16",
+   "cur": "Notable 16",
+   "cn": ""
+  },
+  {
+   "src": "Notable 17",
+   "cur": "Notable 17",
+   "cn": ""
+  },
+  {
+   "src": "Notable 18",
+   "cur": "Notable 18",
+   "cn": ""
+  },
+  {
+   "src": "Notable 19",
+   "cur": "Notable 19",
+   "cn": ""
+  },
+  {
+   "src": "Notable 2",
+   "cur": "Notable 2",
+   "cn": ""
+  },
+  {
+   "src": "Notable 20",
+   "cur": "Notable 20",
+   "cn": ""
+  },
+  {
+   "src": "Notable 21",
+   "cur": "Notable 21",
+   "cn": ""
+  },
+  {
+   "src": "Notable 22",
+   "cur": "Notable 22",
+   "cn": ""
+  },
+  {
+   "src": "Notable 23",
+   "cur": "Notable 23",
+   "cn": ""
+  },
+  {
+   "src": "Notable 24",
+   "cur": "Notable 24",
+   "cn": ""
+  },
+  {
+   "src": "Notable 25",
+   "cur": "Notable 25",
+   "cn": ""
+  },
+  {
+   "src": "Notable 26",
+   "cur": "Notable 26",
+   "cn": ""
+  },
+  {
+   "src": "Notable 27",
+   "cur": "Notable 27",
+   "cn": ""
+  },
+  {
+   "src": "Notable 28",
+   "cur": "Notable 28",
+   "cn": ""
+  },
+  {
+   "src": "Notable 29",
+   "cur": "Notable 29",
+   "cn": ""
+  },
+  {
+   "src": "Notable 3",
+   "cur": "Notable 3",
+   "cn": ""
+  },
+  {
+   "src": "Notable 30",
+   "cur": "Notable 30",
+   "cn": ""
+  },
+  {
+   "src": "Notable 31",
+   "cur": "Notable 31",
+   "cn": ""
+  },
+  {
+   "src": "Notable 32",
+   "cur": "Notable 32",
+   "cn": ""
+  },
+  {
+   "src": "Notable 33",
+   "cur": "Notable 33",
+   "cn": ""
+  },
+  {
+   "src": "Notable 34",
+   "cur": "Notable 34",
+   "cn": ""
+  },
+  {
+   "src": "Notable 35",
+   "cur": "Notable 35",
+   "cn": ""
+  },
+  {
+   "src": "Notable 36",
+   "cur": "Notable 36",
+   "cn": ""
+  },
+  {
+   "src": "Notable 37",
+   "cur": "Notable 37",
+   "cn": ""
+  },
+  {
+   "src": "Notable 38",
+   "cur": "Notable 38",
+   "cn": ""
+  },
+  {
+   "src": "Notable 39",
+   "cur": "Notable 39",
+   "cn": ""
+  },
+  {
+   "src": "Notable 4",
+   "cur": "Notable 4",
+   "cn": ""
+  },
+  {
+   "src": "Notable 40",
+   "cur": "Notable 40",
+   "cn": ""
+  },
+  {
+   "src": "Notable 41",
+   "cur": "Notable 41",
+   "cn": ""
+  },
+  {
+   "src": "Notable 42",
+   "cur": "Notable 42",
+   "cn": ""
+  },
+  {
+   "src": "Notable 43",
+   "cur": "Notable 43",
+   "cn": ""
+  },
+  {
+   "src": "Notable 44",
+   "cur": "Notable 44",
+   "cn": ""
+  },
+  {
+   "src": "Notable 45",
+   "cur": "Notable 45",
+   "cn": ""
+  },
+  {
+   "src": "Notable 46",
+   "cur": "Notable 46",
+   "cn": ""
+  },
+  {
+   "src": "Notable 47",
+   "cur": "Notable 47",
+   "cn": ""
+  },
+  {
+   "src": "Notable 48",
+   "cur": "Notable 48",
+   "cn": ""
+  },
+  {
+   "src": "Notable 49",
+   "cur": "Notable 49",
+   "cn": ""
+  },
+  {
+   "src": "Notable 5",
+   "cur": "Notable 5",
+   "cn": ""
+  },
+  {
+   "src": "Notable 50",
+   "cur": "Notable 50",
+   "cn": ""
+  },
+  {
+   "src": "Notable 51",
+   "cur": "Notable 51",
+   "cn": ""
+  },
+  {
+   "src": "Notable 52",
+   "cur": "Notable 52",
+   "cn": ""
+  },
+  {
+   "src": "Notable 53",
+   "cur": "Notable 53",
+   "cn": ""
+  },
+  {
+   "src": "Notable 54",
+   "cur": "Notable 54",
+   "cn": ""
+  },
+  {
+   "src": "Notable 55",
+   "cur": "Notable 55",
+   "cn": ""
+  },
+  {
+   "src": "Notable 56",
+   "cur": "Notable 56",
+   "cn": ""
+  },
+  {
+   "src": "Notable 57",
+   "cur": "Notable 57",
+   "cn": ""
+  },
+  {
+   "src": "Notable 58",
+   "cur": "Notable 58",
+   "cn": ""
+  },
+  {
+   "src": "Notable 59",
+   "cur": "Notable 59",
+   "cn": ""
+  },
+  {
+   "src": "Notable 6",
+   "cur": "Notable 6",
+   "cn": ""
+  },
+  {
+   "src": "Notable 60",
+   "cur": "Notable 60",
+   "cn": ""
+  },
+  {
+   "src": "Notable 61",
+   "cur": "Notable 61",
+   "cn": ""
+  },
+  {
+   "src": "Notable 62",
+   "cur": "Notable 62",
+   "cn": ""
+  },
+  {
+   "src": "Notable 63",
+   "cur": "Notable 63",
+   "cn": ""
+  },
+  {
+   "src": "Notable 64",
+   "cur": "Notable 64",
+   "cn": ""
+  },
+  {
+   "src": "Notable 65",
+   "cur": "Notable 65",
+   "cn": ""
+  },
+  {
+   "src": "Notable 66",
+   "cur": "Notable 66",
+   "cn": ""
+  },
+  {
+   "src": "Notable 67",
+   "cur": "Notable 67",
+   "cn": ""
+  },
+  {
+   "src": "Notable 68",
+   "cur": "Notable 68",
+   "cn": ""
+  },
+  {
+   "src": "Notable 69",
+   "cur": "Notable 69",
+   "cn": ""
+  },
+  {
+   "src": "Notable 7",
+   "cur": "Notable 7",
+   "cn": ""
+  },
+  {
+   "src": "Notable 70",
+   "cur": "Notable 70",
+   "cn": ""
+  },
+  {
+   "src": "Notable 71",
+   "cur": "Notable 71",
+   "cn": ""
+  },
+  {
+   "src": "Notable 72",
+   "cur": "Notable 72",
+   "cn": ""
+  },
+  {
+   "src": "Notable 73",
+   "cur": "Notable 73",
+   "cn": ""
+  },
+  {
+   "src": "Notable 74",
+   "cur": "Notable 74",
+   "cn": ""
+  },
+  {
+   "src": "Notable 75",
+   "cur": "Notable 75",
+   "cn": ""
+  },
+  {
+   "src": "Notable 8",
+   "cur": "Notable 8",
+   "cn": ""
+  },
+  {
+   "src": "Notable 9",
+   "cur": "Notable 9",
+   "cn": ""
+  },
+  {
+   "src": "Overwhelming Hate",
+   "cur": "Overwhelming Hate",
+   "cn": ""
+  },
+  {
+   "src": "Persisting Drive",
+   "cur": "Persisting Drive",
+   "cn": ""
+  },
+  {
+   "src": "Pooled Resources",
+   "cur": "Pooled Resources",
+   "cn": ""
+  },
+  {
+   "src": "Power of Purpose",
+   "cur": "Power of Purpose",
+   "cn": "决心之力"
+  },
+  {
+   "src": "Powerful Faith",
+   "cur": "Powerful Faith",
+   "cn": ""
+  },
+  {
+   "src": "Powering Sigil",
+   "cur": "Powering Sigil",
+   "cn": ""
+  },
+  {
+   "src": "Price of Glory",
+   "cur": "Price of Glory",
+   "cn": ""
+  },
+  {
+   "src": "Projectile Speed",
+   "cur": "Projectile Speed",
+   "cn": " Projectile Damage\",投射物速度，投射物伤害"
+  },
+  {
+   "src": "Pure Faith",
+   "cur": "Pure Faith",
+   "cn": ""
+  },
+  {
+   "src": "Purity Rebel",
+   "cur": "Purity Rebel",
+   "cn": ""
+  },
+  {
+   "src": "Reconstructed Essence",
+   "cur": "Reconstructed Essence",
+   "cn": ""
+  },
+  {
+   "src": "Regenerative Runes",
+   "cur": "Regenerative Runes",
+   "cn": ""
+  },
+  {
+   "src": "Resolute Faith",
+   "cur": "Resolute Faith",
+   "cn": ""
+  },
+  {
+   "src": "Revitalising Darkness",
+   "cur": "Revitalising Darkness",
+   "cn": ""
+  },
+  {
+   "src": "Revitalising Flames",
+   "cur": "Revitalising Flames",
+   "cn": ""
+  },
+  {
+   "src": "Revitalising Frost",
+   "cur": "Revitalising Frost",
+   "cn": ""
+  },
+  {
+   "src": "Revitalising Lightning",
+   "cur": "Revitalising Lightning",
+   "cn": ""
+  },
+  {
+   "src": "Revitalising Winds",
+   "cur": "Revitalising Winds",
+   "cn": ""
+  },
+  {
+   "src": "Rigwald's Might",
+   "cur": "Rigwald's Might",
+   "cn": ""
+  },
+  {
+   "src": "Rites of Lunaris",
+   "cur": "Rites of Lunaris",
+   "cn": ""
+  },
+  {
+   "src": "Rites of Solaris",
+   "cur": "Rites of Solaris",
+   "cn": ""
+  },
+  {
+   "src": "Ritual of Flesh",
+   "cur": "Ritual of Flesh",
+   "cn": ""
+  },
+  {
+   "src": "Ritual of Immolation",
+   "cur": "Ritual of Immolation",
+   "cn": ""
+  },
+  {
+   "src": "Ritual of Memory",
+   "cur": "Ritual of Memory",
+   "cn": ""
+  },
+  {
+   "src": "Ritual of Might",
+   "cur": "Ritual of Might",
+   "cn": ""
+  },
+  {
+   "src": "Ritual of Shadows",
+   "cur": "Ritual of Shadows",
+   "cn": ""
+  },
+  {
+   "src": "Ritual of Stillness",
+   "cur": "Ritual of Stillness",
+   "cn": ""
+  },
+  {
+   "src": "Ritual of Thunder",
+   "cur": "Ritual of Thunder",
+   "cn": ""
+  },
+  {
+   "src": "Robust Diet",
+   "cur": "Robust Diet",
+   "cn": ""
+  },
+  {
+   "src": "Rural Life",
+   "cur": "Rural Life",
+   "cn": ""
+  },
+  {
+   "src": "Sanguine Bargain",
+   "cur": "Sanguine Bargain",
+   "cn": ""
+  },
+  {
+   "src": "Sceptre Pinnacle",
+   "cur": "Sceptre Pinnacle",
+   "cn": ""
+  },
+  {
+   "src": "Second Sight",
+   "cur": "Second Sight",
+   "cn": "慧眼"
+  },
+  {
+   "src": "Secret Tunnels",
+   "cur": "Secret Tunnels",
+   "cn": ""
+  },
+  {
+   "src": "Shadowy Streets",
+   "cur": "Shadowy Streets",
+   "cn": ""
+  },
+  {
+   "src": "Shattered Piercing ",
+   "cur": "Shattered Piercing ",
+   "cn": ""
+  },
+  {
+   "src": "Slum Lord",
+   "cur": "Slum Lord",
+   "cn": ""
+  },
+  {
+   "src": "Smite the Heretical",
+   "cur": "Smite the Heretical",
+   "cn": ""
+  },
+  {
+   "src": "Smite the Ignorant",
+   "cur": "Smite the Ignorant",
+   "cn": ""
+  },
+  {
+   "src": "Smite the Wicked",
+   "cur": "Smite the Wicked",
+   "cn": ""
+  },
+  {
+   "src": "Soul Worship",
+   "cur": "Soul Worship",
+   "cn": ""
+  },
+  {
+   "src": "Spell Dodge",
+   "cur": "Spell Dodge",
+   "cn": ""
+  },
+  {
+   "src": "Spiteful Allies",
+   "cur": "Spiteful Allies",
+   "cn": ""
+  },
+  {
+   "src": "Starborn Birth",
+   "cur": "Starborn Birth",
+   "cn": ""
+  },
+  {
+   "src": "Starlight Swig",
+   "cur": "Starlight Swig",
+   "cn": ""
+  },
+  {
+   "src": "Starsoaked Time",
+   "cur": "Starsoaked Time",
+   "cn": ""
+  },
+  {
+   "src": "Street Urchin",
+   "cur": "Street Urchin",
+   "cn": ""
+  },
+  {
+   "src": "Strength of Blood",
+   "cur": "Strength of Blood",
+   "cn": "鲜血之力"
+  },
+  {
+   "src": "Stride of Kalguur",
+   "cur": "Stride of Kalguur",
+   "cn": ""
+  },
+  {
+   "src": "Superiority",
+   "cur": "Superiority",
+   "cn": ""
+  },
+  {
+   "src": "Supreme Decadence",
+   "cur": "Supreme Decadence",
+   "cn": "无上衰败"
+  },
+  {
+   "src": "Supreme Grandstanding",
+   "cur": "Supreme Grandstanding",
+   "cn": "无上之秀"
+  },
+  {
+   "src": "Supreme Ostentation",
+   "cur": "Supreme Ostentation",
+   "cn": "无上宣示"
+  },
+  {
+   "src": "Taunt Chance",
+   "cur": "Taunt Chance",
+   "cn": ""
+  },
+  {
+   "src": "Tempered by War",
+   "cur": "Tempered by War",
+   "cn": "战争锤炼"
+  },
+  {
+   "src": "Temple Paths",
+   "cur": "Temple Paths",
+   "cn": ""
+  },
+  {
+   "src": "Thaumaturgical Aptitude",
+   "cur": "Thaumaturgical Aptitude",
+   "cn": ""
+  },
+  {
+   "src": "Thaumaturgical Protection",
+   "cur": "Thaumaturgical Protection",
+   "cn": ""
+  },
+  {
+   "src": "The Loyal Few",
+   "cur": "The Loyal Few",
+   "cn": ""
+  },
+  {
+   "src": "The Traitor",
+   "cur": "The Traitor",
+   "cn": "叛徒"
+  },
+  {
+   "src": "The Unbreaking Circle",
+   "cur": "Unbreaking 圆环",
+   "cn": "永不破灭之环"
+  },
+  {
+   "src": "Thoughts and Prayers",
+   "cur": "Thoughts and Prayers",
+   "cn": ""
+  },
+  {
+   "src": "Thundrous Devotion",
+   "cur": "Thundrous Devotion",
+   "cn": ""
+  },
+  {
+   "src": "Transcendence",
+   "cur": "Transcendence",
+   "cn": "超然飞升"
+  },
+  {
+   "src": "Vengeful Runes",
+   "cur": "Vengeful Runes",
+   "cn": ""
+  },
+  {
+   "src": "Virtue Gem Surgery",
+   "cur": "Virtue Gem Surgery",
+   "cn": ""
+  },
+  {
+   "src": "Voll's Coup",
+   "cur": "Voll's Coup",
+   "cn": ""
+  },
+  {
+   "src": "War Games",
+   "cur": "War Games",
+   "cn": ""
+  },
+  {
+   "src": "Warding Flasks",
+   "cur": "Warding Flasks",
+   "cn": ""
+  },
+  {
+   "src": "Warrior's Ward",
+   "cur": "Warrior's Ward",
+   "cn": ""
+  },
+  {
+   "src": "Weighted Exchange",
+   "cur": "Weighted Exchange",
+   "cn": ""
+  },
+  {
+   "src": "With Eyes Open",
+   "cur": "With Eyes Open",
+   "cn": ""
+  },
+  {
+   "src": "Zealot",
+   "cur": "Zealot",
+   "cn": ""
+  }
+ ],
+ "sd": [
+  {
+   "src": "+(3-4)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
+   "cur": "格挡攻击伤害如果你被 Damaged 通过一个击中最近的几率为+(3-4)%",
+   "cn": ""
+  },
+  {
+   "src": "+(3-4)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
+   "cur": "格挡法术伤害如果你被 Damaged 通过一个击中最近的几率为+(3-4)%",
+   "cn": ""
+  },
+  {
+   "src": "+10 to Devotion",
+   "cur": "+10 to Devotion",
+   "cn": ""
+  },
+  {
+   "src": "+5 to Devotion",
+   "cur": "+5 to Devotion",
+   "cn": ""
+  },
+  {
+   "src": "1 Rage Regenerated for every 25 Mana Regeneration per Second",
+   "cur": "1 Rage Regenerated for every 25 Mana Regeneration per Second",
+   "cn": "每秒 {1} 的魔力再生使你每秒再生 {0} 怒火"
+  },
+  {
+   "src": "10% chance for Ward to be Restored when you Use a Flask",
+   "cur": "当你使用一个药剂时，10% 几率持续结界到被 Restored",
+   "cn": "使用药剂时有 {0}% 的几率恢复结界"
+  },
+  {
+   "src": "12% increased effect of Non-Curse Auras from your skills while your Ward is Broken",
+   "cur": "效果的非-诅咒光环从你的技能当你的结界为 Broken提高12%",
+   "cn": "结界破碎时，你的非诅咒光环技能效果提高 {0}%"
+  },
+  {
+   "src": "15% faster Restoration of Ward",
+   "cur": "15% 更快 Restoration 的结界",
+   "cn": "结界复原速度加快 {0}%"
+  },
+  {
+   "src": "2% additional Physical Damage Reduction for every 3% Life Recovery per second from Leech",
+   "cur": "2% additional Physical Damage Reduction for every 3% Life Recovery per second from Leech",
+   "cn": "每有 {1}% 来自偷取的每秒生命回复，获得 {0}% 额外物理伤害减免"
+  },
+  {
+   "src": "2% additional Physical Damage Reduction if you weren't Damaged by a Hit Recently",
+   "cur": "如果你 weren't Damaged 通过一个击中最近，2% 额外物理伤害降低",
+   "cn": "若你近期内没被击中后受到伤害，则获得 {0}% 物理伤害减免"
+  },
+  {
+   "src": "20% faster Restoration of Ward",
+   "cur": "20% 更快 Restoration 的结界",
+   "cn": "结界复原速度加快 {0}%"
+  },
+  {
+   "src": "25% chance to gain Alchemist's Genius when you use a Flask",
+   "cur": "获得 Alchemist的Genius 当你使用一个药剂的几率为25%",
+   "cn": "你使用药剂时有 {0}% 的几率获得炼金奇才效果"
+  },
+  {
+   "src": "25% more Melee Critical Strike Chance while Blinded",
+   "cur": "25% more Melee Critical Strike Chance while Blinded",
+   "cn": "近战暴击率在被致盲时总增 {0}%"
+  },
+  {
+   "src": "3% more Spell Damage per Power Charge",
+   "cur": "3% more Spell Damage per Power Charge",
+   "cn": "每个暴击球使法术伤害总增 {0}%"
+  },
+  {
+   "src": "30% increased Armour while you have Unbroken Ward",
+   "cur": "护甲当你拥有 Unbroken 结界提高30%",
+   "cn": "拥有未破碎的结界时，护甲提高 {0}%"
+  },
+  {
+   "src": "30% increased Damage while you have Unbroken Ward",
+   "cur": "伤害当你拥有 Unbroken 结界提高30%",
+   "cn": "拥有未破碎的结界时，伤害提高 {0}%"
+  },
+  {
+   "src": "30% increased Evasion Rating while you have Unbroken Ward",
+   "cur": "闪避值当你拥有 Unbroken 结界提高30%",
+   "cn": "拥有未破碎的结界时，闪避值提高 {0}%"
+  },
+  {
+   "src": "40% less Ward",
+   "cur": "40% less Ward",
+   "cn": "结界总降 {0}%"
+  },
+  {
+   "src": "50% less Cold Resistance",
+   "cur": "50% less Cold Resistance",
+   "cn": "冰霜抗性总降 {0}%"
+  },
+  {
+   "src": "50% less Lightning Resistance",
+   "cur": "50% less Lightning Resistance",
+   "cn": "闪电抗性总降 {0}%"
+  },
+  {
+   "src": "50% less recovery from Recoup",
+   "cur": "50% less recovery from Recoup",
+   "cn": ""
+  },
+  {
+   "src": "50% of Cold and Lightning Damage taken as Fire Damage",
+   "cur": "50% of Cold and Lightning Damage taken as Fire Damage",
+   "cn": "受到冰霜和闪电伤害的 {0}% 视作火焰伤害"
+  },
+  {
+   "src": "50% of Elemental Damage taken as Chaos Damage",
+   "cur": "50% of Elemental Damage taken as Chaos Damage",
+   "cn": "受到元素伤害的 {0}% 视作混沌伤害"
+  },
+  {
+   "src": "80% of Maximum Mana is Converted to twice that much Armour",
+   "cur": "80% of Maximum Mana is Converted to twice that much Armour",
+   "cn": "魔力上限的 {0}% 转化为双倍的护甲"
+  },
+  {
+   "src": "All Damage taken bypasses Energy Shield",
+   "cur": "All Damage taken bypasses Energy Shield",
+   "cn": "受到的所有伤害都穿透能量护盾"
+  },
+  {
+   "src": "Armour applies to Fire, Cold and Lightning Damage taken from Hits instead of Physical Damage",
+   "cur": "Armour applies to Fire, Cold and Lightning Damage taken from Hits instead of Physical Damage",
+   "cn": ""
+  },
+  {
+   "src": "Attack Skills cost Life instead of Mana",
+   "cur": "Attack Skills cost Life instead of Mana",
+   "cn": ""
+  },
+  {
+   "src": "Attacks gain 1% more damage for each 2% of your Maximum Life they cost if Life Cost is not higher than the maximum you could spend",
+   "cur": "Attacks gain 1% more damage for each 2% of your Maximum Life they cost if Life Cost is not higher than the maximum you could spend",
+   "cn": ""
+  },
+  {
+   "src": "Can't use Helmets",
+   "cur": "Can't use Helmets",
+   "cn": "无法使用头部装备"
+  },
+  {
+   "src": "Cannot Recharge or Regenerate Energy Shield",
+   "cur": "Cannot Recharge or Regenerate Energy Shield",
+   "cn": "能量护盾不能充能或再生"
+  },
+  {
+   "src": "Cannot recover Mana",
+   "cur": "Cannot recover Mana",
+   "cn": ""
+  },
+  {
+   "src": "Chance to Evade Hits is based off of 200% of your Ward instead of your Evasion Rating",
+   "cur": "Chance to Evade Hits is based off of 200% of your Ward instead of your Evasion Rating",
+   "cn": "闪避击中的几率基于你结界的 {0}%，而非闪避值"
+  },
+  {
+   "src": "Damage Penetrates 8% Elemental Resistances while your Ward is Broken",
+   "cur": "当你的结界为 Broken时，伤害穿透 8% 元素抗性",
+   "cn": "结界破碎时，伤害穿透 {0}% 元素抗性"
+  },
+  {
+   "src": "Does not delay Inherent Loss of Rage",
+   "cur": "Does not delay Inherent Loss of Rage",
+   "cn": "不会延迟怒火本身的消逝"
+  },
+  {
+   "src": "Enemies Hitting you have 10% chance to gain an Endurance, ",
+   "cur": "Enemies Hitting you have 10% chance to gain an Endurance, ",
+   "cn": ""
+  },
+  {
+   "src": "Enemies' Damage with Critical Strikes against you is Lucky",
+   "cur": "Enemies' Damage with Critical Strikes against you is Lucky",
+   "cn": "敌人对你造成的暴击伤害特别幸运"
+  },
+  {
+   "src": "Energy Shield starts at zero",
+   "cur": "Energy Shield starts at zero",
+   "cn": "能量护盾开始为零"
+  },
+  {
+   "src": "Flasks Gain 4 Charges per empty Flask Slot every 5 seconds",
+   "cur": "Flasks Gain 4 Charges per empty Flask Slot every 5 seconds",
+   "cn": "每有一个空药水栏都每隔 {1} 秒获得 {0} 次药剂充能"
+  },
+  {
+   "src": "Frenzy or Power Charge",
+   "cur": "Frenzy or Power Charge",
+   "cn": "狂怒球或暴击球"
+  },
+  {
+   "src": "Gain Power Charges instead of Frenzy Charges",
+   "cur": "Gain Power Charges instead of Frenzy Charges",
+   "cn": "获得暴击球来取代狂怒球"
+  },
+  {
+   "src": "Gain no inherent bonuses from Attributes",
+   "cur": "Gain no inherent bonuses from Attributes",
+   "cn": "无法获得属性加成"
+  },
+  {
+   "src": "Ignore Attribute Requirements",
+   "cur": "Ignore Attribute Requirements",
+   "cn": "无视属性需求"
+  },
+  {
+   "src": "Increases and reductions to Maximum Life also apply to Maximum Rage at 20% Value",
+   "cur": "Increases and reductions to Maximum Life also apply to Maximum Rage at 20% Value",
+   "cn": ""
+  },
+  {
+   "src": "Insufficient Mana doesn't prevent your Spells",
+   "cur": "Insufficient Mana doesn't prevent your Spells",
+   "cn": ""
+  },
+  {
+   "src": "Iron Flasks applied to you have 20% increased Effect",
+   "cur": "Iron 药剂施加的到你的效果提高20%",
+   "cn": ""
+  },
+  {
+   "src": "Life Leech effects Recover Energy Shield instead while on Full Life",
+   "cur": "Life Leech effects Recover Energy Shield instead while on Full Life",
+   "cn": "满血时生命偷取改为回复能量护盾"
+  },
+  {
+   "src": "Life Recoup also recovers Mana",
+   "cur": "Life Recoup also recovers Mana",
+   "cn": ""
+  },
+  {
+   "src": "Life Recovery from Flasks also applies to Energy Shield",
+   "cur": "Life Recovery from Flasks also applies to Energy Shield",
+   "cn": "从药剂获得的生命回复同样作用于能量护盾"
+  },
+  {
+   "src": "Life Recovery from Non-Instant Leech is not applied",
+   "cur": "Life Recovery from Non-Instant Leech is not applied",
+   "cn": "非立即偷取的生命回复无法生效"
+  },
+  {
+   "src": "Maximum number of raised Spectres, Skeletons and Zombies is 1",
+   "cur": "Maximum number of raised Spectres, Skeletons and Zombies is 1",
+   "cn": ""
+  },
+  {
+   "src": "Minions Impale on Hit",
+   "cur": "Minions Impale on Hit",
+   "cn": ""
+  },
+  {
+   "src": "Minions deal 10% more Damage while you have a Skeleton",
+   "cur": "Minions deal 10% more Damage while you have a Skeleton",
+   "cn": ""
+  },
+  {
+   "src": "Minions gain 10% of Non-Chaos Damage as extra Chaos Damage while you have a Spectre",
+   "cur": "Minions gain 10% of Non-Chaos Damage as extra Chaos Damage while you have a Spectre",
+   "cn": ""
+  },
+  {
+   "src": "Minions take 10% less Damage while you have a Zombie",
+   "cur": "Minions take 10% less Damage while you have a Zombie",
+   "cn": ""
+  },
+  {
+   "src": "Nearby Allies and Enemies Share Charges with you",
+   "cur": "Nearby Allies and Enemies Share Charges with you",
+   "cn": "周围的友军和敌人跟你共享能量球"
+  },
+  {
+   "src": "Physical Damage Reduction from Hits is based off of 200% of your Ward instead of your Armour",
+   "cur": "Physical Damage Reduction from Hits is based off of 200% of your Ward instead of your Armour",
+   "cn": "来自击中的物理伤害减免基于你结界的 {0}%，而非护甲"
+  },
+  {
+   "src": "Projectiles have 5 metres maximum Direct Flight",
+   "cur": "投射物拥有 5 米最大 Direct 飞行",
+   "cn": ""
+  },
+  {
+   "src": "Remove a random Damaging Ailment when Ward is Restored",
+   "cur": "当结界为 Restored时，移除一个随机造成伤害的异常状态",
+   "cn": "结界恢复时，随机移除一个伤害性异常状态"
+  },
+  {
+   "src": "Skills Cost +3 Rage",
+   "cur": "Skills Cost +3 Rage",
+   "cn": ""
+  },
+  {
+   "src": "Take 15% more damage from Non-Critical Strikes",
+   "cur": "Take 15% more damage from Non-Critical Strikes",
+   "cn": ""
+  },
+  {
+   "src": "Take 30% less damage from Critical Strikes",
+   "cur": "Take 30% less damage from Critical Strikes",
+   "cn": ""
+  },
+  {
+   "src": "Ward has a 60% chance to not Break",
+   "cur": "Ward has a 60% chance to not Break",
+   "cn": "结界有 {0}% 的几率不破碎"
+  },
+  {
+   "src": "While you have Unbroken Ward, your next non-channelling Attack you Use yourself breaks your Ward to gain Added Cold Damage equal to 15% of Ward",
+   "cur": "While you 具有 Unbroken 结界, your next non-channelling 攻击 you Use yourself breaks your 结界 to gain Added 冰霜 伤害 equal to 15% 的 结界",
+   "cn": ""
+  },
+  {
+   "src": "Your Damage with Critical Strikes is Lucky",
+   "cur": "Your Damage with Critical Strikes is Lucky",
+   "cn": "暴击伤害特别幸运"
+  }
+ ],
+ "abyss": [
+  {
+   "src": "Added Minion Chaos Damage",
+   "cur": "Added Minion Chaos Damage",
+   "cn": ""
+  },
+  {
+   "src": "Added Minion Cold Damage",
+   "cur": "Added Minion Cold Damage",
+   "cn": ""
+  },
+  {
+   "src": "Added Minion Fire Damage",
+   "cur": "Added Minion Fire Damage",
+   "cn": ""
+  },
+  {
+   "src": "Added Minion Lightning Damage",
+   "cur": "Added Minion Lightning Damage",
+   "cn": ""
+  },
+  {
+   "src": "Added Minion Physical Damage",
+   "cur": "Added Minion Physical Damage",
+   "cn": ""
+  },
+  {
+   "src": "All Attributes",
+   "cur": "All Attributes",
+   "cn": "所有属性"
+  },
+  {
+   "src": "Attack Block if Hit Recently",
+   "cur": "Attack Block if Hit Recently",
+   "cn": ""
+  },
+  {
+   "src": "Attack Speed if Crit Recently",
+   "cur": "Attack Speed if Crit Recently",
+   "cn": ""
+  },
+  {
+   "src": "Bleed Avoid",
+   "cur": "Bleed Avoid",
+   "cn": ""
+  },
+  {
+   "src": "Blind chance with Attacks",
+   "cur": "Blind chance with Attacks",
+   "cn": ""
+  },
+  {
+   "src": "Cast Speed if Crit Recently",
+   "cur": "Cast Speed if Crit Recently",
+   "cn": ""
+  },
+  {
+   "src": "Cast Speed if a Minion was Killed Recently",
+   "cur": "Cast Speed if a Minion was Killed Recently",
+   "cn": ""
+  },
+  {
+   "src": "Cold Ailment Effect",
+   "cur": "Cold Ailment Effect",
+   "cn": "冰霜异常状态效果"
+  },
+  {
+   "src": "Critical Strike Chance if Not Crit Recently",
+   "cur": "Critical Strike Chance if Not Crit Recently",
+   "cn": ""
+  },
+  {
+   "src": "Critical Strike Multiplier if Killed Recently",
+   "cur": "Critical Strike Multiplier if Killed Recently",
+   "cn": ""
+  },
+  {
+   "src": "Damage Recoup as Mana",
+   "cur": "Damage Recoup as Mana",
+   "cn": ""
+  },
+  {
+   "src": "Damage if Killed Recently",
+   "cur": "Damage if Killed Recently",
+   "cn": ""
+  },
+  {
+   "src": "Damage over Time Taken by Maimed Enemies",
+   "cur": "Damage over Time Taken by Maimed Enemies",
+   "cn": ""
+  },
+  {
+   "src": "Damage over Time while Dual Wielding",
+   "cur": "Damage over Time while Dual Wielding",
+   "cn": ""
+  },
+  {
+   "src": "Damage over Time while Holding a Shield",
+   "cur": "Damage over Time while Holding a Shield",
+   "cn": ""
+  },
+  {
+   "src": "Damage over Time with a Two Handed Weapon",
+   "cur": "Damage over Time with a Two Handed Weapon",
+   "cn": ""
+  },
+  {
+   "src": "Elemental Penetration if Not Killed Recently",
+   "cur": "Elemental Penetration if Not Killed Recently",
+   "cn": ""
+  },
+  {
+   "src": "Energy Shield Regeneration",
+   "cur": "Energy Shield Regeneration",
+   "cn": ""
+  },
+  {
+   "src": "Evasion Rating while Moving",
+   "cur": "Evasion Rating while Moving",
+   "cn": ""
+  },
+  {
+   "src": "Freeze Avoid",
+   "cur": "Freeze Avoid",
+   "cn": ""
+  },
+  {
+   "src": "Hinder chance with Spells",
+   "cur": "Hinder chance with Spells",
+   "cn": ""
+  },
+  {
+   "src": "Ignite Avoid",
+   "cur": "Ignite Avoid",
+   "cn": ""
+  },
+  {
+   "src": "Life Regeneration while Moving",
+   "cur": "Life Regeneration while Moving",
+   "cn": ""
+  },
+  {
+   "src": "Mana Regeneration while Moving",
+   "cur": "Mana Regeneration while Moving",
+   "cn": ""
+  },
+  {
+   "src": "Minion Attack and Cast Speed if Killed Recently",
+   "cur": "Minion Attack and Cast Speed if Killed Recently",
+   "cn": ""
+  },
+  {
+   "src": "Minion Blind Chance",
+   "cur": "Minion Blind Chance",
+   "cn": ""
+  },
+  {
+   "src": "Minion Chaos Resistance",
+   "cur": "Minion Chaos Resistance",
+   "cn": ""
+  },
+  {
+   "src": "Minion Damage if a Minion Skill was Used Recently",
+   "cur": "Minion Damage if a Minion Skill was Used Recently",
+   "cn": ""
+  },
+  {
+   "src": "Minion Elemental Resistances",
+   "cur": "Minion Elemental Resistances",
+   "cn": ""
+  },
+  {
+   "src": "Minion Hinder Chance",
+   "cur": "Minion Hinder Chance",
+   "cn": ""
+  },
+  {
+   "src": "Minion Life Leech",
+   "cur": "Minion Life Leech",
+   "cn": "召唤生物生命偷取"
+  },
+  {
+   "src": "Minion Movement Speed",
+   "cur": "Minion Movement Speed",
+   "cn": ""
+  },
+  {
+   "src": "Minion Poison Chance",
+   "cur": "Minion Poison Chance",
+   "cn": ""
+  },
+  {
+   "src": "Minion Taunt Chance",
+   "cur": "Minion Taunt Chance",
+   "cn": ""
+  },
+  {
+   "src": "Movement Speed if Not Hit Recently",
+   "cur": "Movement Speed if Not Hit Recently",
+   "cn": ""
+  },
+  {
+   "src": "Phasing on Kill",
+   "cur": "Phasing on Kill",
+   "cn": ""
+  },
+  {
+   "src": "Physical Damage Reduction if not Hit Recently",
+   "cur": "Physical Damage Reduction if not Hit Recently",
+   "cn": ""
+  },
+  {
+   "src": "Poison Avoid",
+   "cur": "Poison Avoid",
+   "cn": ""
+  },
+  {
+   "src": "Reduced Critical Strike Chance for Blinded Enemies",
+   "cur": "Reduced Critical Strike Chance for Blinded Enemies",
+   "cn": ""
+  },
+  {
+   "src": "Reduced Curse Effect on Consecrated Ground",
+   "cur": "Reduced Curse Effect on Consecrated Ground",
+   "cn": ""
+  },
+  {
+   "src": "Reduced Life Regeneration for Hindered Enemies",
+   "cur": "Reduced Life Regeneration for Hindered Enemies",
+   "cn": ""
+  },
+  {
+   "src": "Reduced Resistances for Withered Enemies",
+   "cur": "Reduced Resistances for Withered Enemies",
+   "cn": ""
+  },
+  {
+   "src": "Shock Avoid",
+   "cur": "Shock Avoid",
+   "cn": ""
+  },
+  {
+   "src": "Spell Block if Hit Recently",
+   "cur": "Spell Block if Hit Recently",
+   "cn": ""
+  },
+  {
+   "src": "Stun Avoid",
+   "cur": "Stun Avoid",
+   "cn": ""
+  },
+  {
+   "src": "Stun Duration against Intimidated Enemies",
+   "cur": "Stun Duration against Intimidated Enemies",
+   "cn": ""
+  },
+  {
+   "src": "Taunt chance with Attacks",
+   "cur": "Taunt chance with Attacks",
+   "cn": ""
+  }
+ ]
+}

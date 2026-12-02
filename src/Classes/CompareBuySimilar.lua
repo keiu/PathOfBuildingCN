@@ -23,12 +23,18 @@ end
 
 local M = {}
 
+-- 简中汉化：国服交易站。选「PC国服」时只把 host 换成国服，
+-- 赛季名沿用所选联赛（如 Covens，国服同样支持）；其余 realm 保持国际服原样。
+local CN_TRADE_HOST = "https://poe.game.qq.com/"
+local CN_REALM_DISPLAY = "PC国服"
+
 -- Realm display name to API id mapping
 local REALM_API_IDS = {
 	["PC"]   = "pc",
 	["PS4"]  = "sony",
 	["Xbox"] = "xbox",
 }
+local REALM_LIST = { "PC", CN_REALM_DISPLAY, "PS4", "Xbox" }
 
 -- Listed status display names and their API option values
 local LISTED_STATUS_OPTIONS = {
@@ -47,12 +53,14 @@ end
 local function buildURL(item, slotName, controls, modEntries, defenceEntries, isUnique)
 	-- Determine realm and league from the popup's dropdowns
 	local realmDisplayValue = controls.realmDrop and controls.realmDrop:GetSelValue() or "PC"
+	local isCN = (realmDisplayValue == CN_REALM_DISPLAY)
 	local realm = REALM_API_IDS[realmDisplayValue] or "pc"
 	local league = controls.leagueDrop and controls.leagueDrop:GetSelValue()
 	if not league or league == "" or league == "Loading..." then
 		league = "Standard"
 	end
-	local hostName = "https://www.pathofexile.com/"
+	-- 国服：仅换 host，赛季名沿用所选联赛；国际服：原样
+	local hostName = isCN and CN_TRADE_HOST or "https://www.pathofexile.com/"
 
 	-- Determine listed status from dropdown
 	local listedIndex = controls.listedDrop and controls.listedDrop.selIndex or 1
@@ -196,7 +204,8 @@ local function buildURL(item, slotName, controls, modEntries, defenceEntries, is
 	-- Build URL
 	local queryJson = dkjson.encode(queryTable)
 	local url = hostName .. "trade/search"
-	if realm and realm ~= "" and realm ~= "pc" then
+	-- 国服不加 realm 段，直接 /trade/search/3.30/<hash>
+	if not isCN and realm and realm ~= "" and realm ~= "pc" then
 		url = url .. "/" .. realm
 	end
 	local encodedLeague = league:gsub("[^%w%-%.%_%~]", function(c)
@@ -382,8 +391,9 @@ function M.openPopup(item, slotName, primaryBuild)
 
 	-- Realm dropdown
 	controls.realmLabel = new("LabelControl"):LabelControl({"TOPLEFT", nil, "TOPLEFT"}, {leftMargin, ctrlY, 0, 16}, "^7Realm:")
-	controls.realmDrop = new("DropDownControl"):DropDownControl({"LEFT", controls.realmLabel, "RIGHT"}, {4, 0, 80, 20}, {"PC", "PS4", "Xbox"}, function(index, value)
-		local realmApiId = REALM_API_IDS[value] or "pc"
+	controls.realmDrop = new("DropDownControl"):DropDownControl({"LEFT", controls.realmLabel, "RIGHT"}, {4, 0, 80, 20}, REALM_LIST, function(index, value)
+		-- 国服沿用国际服的联赛列表（赛季名一致，如 Covens）
+		local realmApiId = (value == CN_REALM_DISPLAY) and "pc" or (REALM_API_IDS[value] or "pc")
 		fetchLeaguesForRealm(realmApiId)
 		rebuildUrl()
 		M.lastRealmIdx = index
@@ -396,7 +406,8 @@ function M.openPopup(item, slotName, primaryBuild)
 	controls.leagueLabel = new("LabelControl"):LabelControl({"LEFT", controls.realmDrop, "RIGHT"}, {12, 0, 0, 16}, "^7League:")
 	controls.leagueDrop = new("DropDownControl"):DropDownControl({"LEFT", controls.leagueLabel, "RIGHT" }, { 4, 0, 160, 20 },
 		{ "Loading..." }, function(index, value)
-			local realmApiId = REALM_API_IDS[controls.realmDrop:GetSelValue()] or "pc"
+			local sel = controls.realmDrop:GetSelValue()
+			local realmApiId = (sel == CN_REALM_DISPLAY) and "pc" or (REALM_API_IDS[sel] or "pc")
 			M.lastLeagueByRealm = M.lastLeagueByRealm or {}
 			M.lastLeagueByRealm[realmApiId] = value
 			rebuildUrl()
@@ -414,7 +425,9 @@ function M.openPopup(item, slotName, primaryBuild)
 	controls.listedLabel = new("LabelControl"):LabelControl({"RIGHT", controls.listedDrop, "LEFT"}, {-4, 0, 0, 16}, "^7Listed:")
 
 	-- Fetch initial leagues for the selected realm
-	fetchLeaguesForRealm(REALM_API_IDS[controls.realmDrop:GetSelValue()] or "pc")
+	local initRealm = controls.realmDrop:GetSelValue()
+	local initRealmApiId = (initRealm == CN_REALM_DISPLAY) and "pc" or (REALM_API_IDS[initRealm] or "pc")
+	fetchLeaguesForRealm(initRealmApiId)
 	ctrlY = ctrlY + rowHeight + 4
 
 

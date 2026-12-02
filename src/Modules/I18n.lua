@@ -13,7 +13,9 @@
 --   4) 带缓存，绘制热路径无额外开销。
 --   5) 防重复 hook，F5 重载后不会嵌套包裹。
 --
--- 词典拆分：全部词条放在 src/Modules/I18n/*.lua，每个文件只 return 一张表。
+-- 词典拆分：全部词条按语言放在 src/Modules/I18n/<语言>/*.lua，每个文件只 return 一张表。
+-- 当前语言包为 zh_CN（简体中文）。新增语言时复制 zh_CN 目录为新语言目录，
+-- 再改下面的 LOCALE（或在载入本模块前设置 _G.I18N_LOCALE），核心逻辑无需改动。
 -- 本文件只保留核心逻辑与装载顺序，避免单个文件过大。新增词条请编辑对应的
 -- 分类模块（或运行 tools/ 下相应脚本），不要再把词条写回本文件。
 -- ---------------------------------------------------------------------------
@@ -27,49 +29,55 @@ I18n.stats = { hit = 0, miss = 0 }
 local dict = { }
 I18n.dict = dict
 
+-- 语言目录（zh_CN / zh_TW / ...）；缺省简体中文，可由启动前设置的全局变量覆盖。
+local LOCALE = _G.I18N_LOCALE or "zh_CN"
+local DICT_PREFIX = "Modules/I18n/" .. LOCALE .. "/"
+I18n.locale = LOCALE
+I18n.dictPrefix = DICT_PREFIX
+
 local DICT_MODULES = {
-	"Modules/I18n/Common",
-	"Modules/I18n/DisplayStats", -- 显示属性标签（tooltip 比较数值行）
-	"Modules/I18n/Tabs",
-	"Modules/I18n/Ascendancy_Class", -- 职业升华
-	"Modules/I18n/ConfigOptions",
-	"Modules/I18n/TabExtras",
-	"Modules/I18n/Gems",
-	"Modules/I18n/GemDescriptions", -- 技能宝石 description（整行，来自国服 poedb）
-	"Modules/I18n/CalcsLists", -- 计算页动态列表（BuffList/CombatList/CurseList）逐段词条
-	"Modules/I18n/CalcTips", -- 计算页 tooltip / 明细提示（计算模式、FormatModValue、Notes 列）
-	"Modules/I18n/StatDescriptions", -- skill_stat_descriptions
-	"Modules/I18n/ActiveSkillGemStatDescriptions", -- active_skill_gem_stat_descriptions
-	"Modules/I18n/AuraSkillStatDescriptions", -- aura_skill_stat_descriptions
-	"Modules/I18n/BannerAuraSkillStatDescriptions", -- banner_aura_skill_stat_descriptions
-	"Modules/I18n/BeamSkillStatDescriptions", -- beam_skill_stat_descriptions
-	"Modules/I18n/BuffSkillStatDescriptions", -- buff_skill_stat_descriptions
-	"Modules/I18n/BrandSkillStatDescriptions", -- brand_skill_stat_descriptions
-	"Modules/I18n/GemStatDescriptions", -- gem_stat_descriptions
-	"Modules/I18n/StatDescriptionsMain", -- stat_descriptions
-	"Modules/I18n/CurseSkillStatDescriptions", -- curse_skill_stat_descriptions
-	"Modules/I18n/DebuffSkillStatDescriptions", -- debuff_skill_stat_descriptions
-	"Modules/I18n/GraftStatDescriptions", -- graft_stat_descriptions
-	"Modules/I18n/MinionAttackSkillStatDescriptions", -- minion_attack_skill_stat_descriptions
-	"Modules/I18n/MinionSkillStatDescriptions", -- minion_skill_stat_descriptions
-	"Modules/I18n/MinionSpellDamageSkillStatDescriptions", -- minion_spell_damage_skill_stat_descriptions
-	"Modules/I18n/MinionSpellSkillStatDescriptions", -- minion_spell_skill_stat_descriptions
-	"Modules/I18n/MonsterStatDescriptions", -- monster_stat_descriptions
-	"Modules/I18n/OfferingSkillStatDescriptions", -- offering_skill_stat_descriptions
-	"Modules/I18n/SecondaryDebuffSkillStatDescriptions", -- secondary_debuff_skill_stat_descriptions
-	"Modules/I18n/SingleMinionSpellSkillStatDescriptions", -- single_minion_spell_skill_stat_descriptions
-	"Modules/I18n/TinctureStatDescriptions", -- tincture_stat_descriptions
-	"Modules/I18n/VariableDurationSkillStatDescriptions", -- variable_duration_skill_stat_descriptions
-	"Modules/I18n/recipe", -- tree.lua nodes.recipe（涂油配方）
-	"Modules/I18n/tree_stats", -- tree.lua nodes.stats（天赋节点属性）
-	"Modules/I18n/tree_reminder", -- tree.lua reminderText（天赋提示说明）
-	"Modules/I18n/tree_flavour", -- tree.lua nodes.flavourText（天赋节点风味文本）
-	"Modules/I18n/tree_names", -- tree.lua nodes.name（天赋节点名称）
-	"Modules/I18n/Bases", -- 装备基底
-	"Modules/I18n/Uniques", -- 传奇装备
-	"Modules/I18n/unique_mods", -- 传奇装备专属词缀（StatDescriptions 未覆盖的）
-	"Modules/I18n/flavour", -- 装备风味文本
-	"Modules/I18n/TimelessJewels", -- 军团/深渊珠宝节点名与描述（放末尾覆盖 StatDescriptions 的半翻译模板）
+	DICT_PREFIX .. "Common",
+	DICT_PREFIX .. "DisplayStats", -- 显示属性标签（tooltip 比较数值行）
+	DICT_PREFIX .. "Tabs",
+	DICT_PREFIX .. "Ascendancy_Class", -- 职业升华
+	DICT_PREFIX .. "ConfigOptions",
+	DICT_PREFIX .. "TabExtras",
+	DICT_PREFIX .. "Gems",
+	DICT_PREFIX .. "GemDescriptions", -- 技能宝石 description（整行，来自国服 poedb）
+	DICT_PREFIX .. "CalcsLists", -- 计算页动态列表（BuffList/CombatList/CurseList）逐段词条
+	DICT_PREFIX .. "CalcTips", -- 计算页 tooltip / 明细提示（计算模式、FormatModValue、Notes 列）
+	DICT_PREFIX .. "StatDescriptions", -- skill_stat_descriptions
+	DICT_PREFIX .. "ActiveSkillGemStatDescriptions", -- active_skill_gem_stat_descriptions
+	DICT_PREFIX .. "AuraSkillStatDescriptions", -- aura_skill_stat_descriptions
+	DICT_PREFIX .. "BannerAuraSkillStatDescriptions", -- banner_aura_skill_stat_descriptions
+	DICT_PREFIX .. "BeamSkillStatDescriptions", -- beam_skill_stat_descriptions
+	DICT_PREFIX .. "BuffSkillStatDescriptions", -- buff_skill_stat_descriptions
+	DICT_PREFIX .. "BrandSkillStatDescriptions", -- brand_skill_stat_descriptions
+	DICT_PREFIX .. "GemStatDescriptions", -- gem_stat_descriptions
+	DICT_PREFIX .. "StatDescriptionsMain", -- stat_descriptions
+	DICT_PREFIX .. "CurseSkillStatDescriptions", -- curse_skill_stat_descriptions
+	DICT_PREFIX .. "DebuffSkillStatDescriptions", -- debuff_skill_stat_descriptions
+	DICT_PREFIX .. "GraftStatDescriptions", -- graft_stat_descriptions
+	DICT_PREFIX .. "MinionAttackSkillStatDescriptions", -- minion_attack_skill_stat_descriptions
+	DICT_PREFIX .. "MinionSkillStatDescriptions", -- minion_skill_stat_descriptions
+	DICT_PREFIX .. "MinionSpellDamageSkillStatDescriptions", -- minion_spell_damage_skill_stat_descriptions
+	DICT_PREFIX .. "MinionSpellSkillStatDescriptions", -- minion_spell_skill_stat_descriptions
+	DICT_PREFIX .. "MonsterStatDescriptions", -- monster_stat_descriptions
+	DICT_PREFIX .. "OfferingSkillStatDescriptions", -- offering_skill_stat_descriptions
+	DICT_PREFIX .. "SecondaryDebuffSkillStatDescriptions", -- secondary_debuff_skill_stat_descriptions
+	DICT_PREFIX .. "SingleMinionSpellSkillStatDescriptions", -- single_minion_spell_skill_stat_descriptions
+	DICT_PREFIX .. "TinctureStatDescriptions", -- tincture_stat_descriptions
+	DICT_PREFIX .. "VariableDurationSkillStatDescriptions", -- variable_duration_skill_stat_descriptions
+	DICT_PREFIX .. "recipe", -- tree.lua nodes.recipe（涂油配方）
+	DICT_PREFIX .. "tree_stats", -- tree.lua nodes.stats（天赋节点属性）
+	DICT_PREFIX .. "tree_reminder", -- tree.lua reminderText（天赋提示说明）
+	DICT_PREFIX .. "tree_flavour", -- tree.lua nodes.flavourText（天赋节点风味文本）
+	DICT_PREFIX .. "tree_names", -- tree.lua nodes.name（天赋节点名称）
+	DICT_PREFIX .. "Bases", -- 装备基底
+	DICT_PREFIX .. "Uniques", -- 传奇装备
+	DICT_PREFIX .. "unique_mods", -- 传奇装备专属词缀（StatDescriptions 未覆盖的）
+	DICT_PREFIX .. "flavour", -- 装备风味文本
+	DICT_PREFIX .. "TimelessJewels", -- 军团/深渊珠宝节点名与描述（放末尾覆盖 StatDescriptions 的半翻译模板）
 }
 I18n.dictModules = DICT_MODULES
 

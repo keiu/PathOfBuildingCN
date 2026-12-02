@@ -9,6 +9,42 @@ local m_floor = math.floor
 local protected_replace = "*"
 local utf8 = require('lua-utf8')
 
+-- 引擎的 WM_CHAR 走 CP_ACP（中文系统为 GBK），而补丁字体按 Unicode 码位取字，
+-- 直接显示会把一个汉字拆成两个无效码位，渲染成 "??"。这里在输入处统一转 UTF-8；
+-- 已经是合法 UTF-8 的文本（粘贴/脚本 SetText）原样保留。
+local gbkToUtf8
+local function normalizeInput(text)
+	if type(text) ~= "string" then return text end
+	if not text:find("[\128-\255]") then return text end
+	if utf8.len(text) then return text end
+	if gbkToUtf8 == nil then
+		local ok, ffi = pcall(require, "ffi")
+		if not ok then
+			gbkToUtf8 = false
+			return text
+		end
+		ffi.cdef[[
+			int MultiByteToWideChar(unsigned int CodePage, unsigned long dwFlags, const char *lpMultiByteStr, int cbMultiByte, void *lpWideCharStr, int cchWideChar);
+			int WideCharToMultiByte(unsigned int CodePage, unsigned long dwFlags, const void *lpWideCharStr, int cchWideChar, char *lpMultiByteStr, int cbMultiByte, const char *lpDefaultChar, int *lpUsedDefaultChar);
+		]]
+		gbkToUtf8 = function(s)
+			local kern = ffi.C
+			local n = kern.MultiByteToWideChar(0, 0, s, #s, nil, 0)
+			if n <= 0 then return s end
+			local wide = ffi.new("uint16_t[?]", n)
+			if kern.MultiByteToWideChar(0, 0, s, #s, wide, n) <= 0 then return s end
+			local m = kern.WideCharToMultiByte(65001, 0, wide, n, nil, 0, nil, nil)
+			if m <= 0 then return s end
+			local out = ffi.new("char[?]", m)
+			if kern.WideCharToMultiByte(65001, 0, wide, n, out, m, nil, nil) <= 0 then return s end
+			return ffi.string(out, m)
+		end
+	end
+	if not gbkToUtf8 then return text end
+	local ok, converted = pcall(gbkToUtf8, text)
+	return ok and converted or text
+end
+
 local function lastLine(str)
 	local lastLineIndex = 1
 	while true do
@@ -143,7 +179,7 @@ function EditClass:GetSelText()
 end
 
 function EditClass:ReplaceSel(text)
-	text = text:gsub("\r","")
+	text = normalizeInput(text:gsub("\r",""))
 	if text:match(self.filterPattern) then
 		return
 	end
@@ -165,7 +201,7 @@ function EditClass:ReplaceSel(text)
 end
 
 function EditClass:Insert(text)
-	text = text:gsub("\r","")
+	text = normalizeInput(text:gsub("\r",""))
 	-- Remove any illegal chars from the "text" variable, to stop resulting in no text when an illegal character is found.
 	text = text:gsub(self.filterPattern,"")
 	if text == "" then
@@ -536,7 +572,9 @@ function EditClass:OnKeyDown(key, doubleClick)
 			if self.pasteFilter then
 				text = self.pasteFilter(text)
 			end
-			text = text:gsub("[\128-\255]","?")
+			-- 上游会把所有非 ASCII 字节替换成 "?"，导致粘贴中文变成 "???"。
+			-- 下方的 ReplaceSel/Insert 已调用 normalizeInput，可原样保留 UTF-8
+			-- 并把 CP_ACP（GBK）文本转成 UTF-8，这里不要再破坏粘贴内容。
 			if self.sel and self.sel ~= self.caret then
 				self:ReplaceSel(text)
 			else

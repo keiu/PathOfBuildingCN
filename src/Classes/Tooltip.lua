@@ -149,6 +149,10 @@ end
 
 function TooltipClass:AddLine(size, text, font, modLine, background)
 	if text then
+		-- 含换行的文本会被拆成单行分别绘制，整句词典 key 无法命中；先翻译整串。
+		if type(text) == "string" and text:find("\n", 1, true) and _G.I18n and I18n.T then
+			text = I18n.T(text)
+		end
 		local fontToUse
 		if main.showFlavourText then
 			fontToUse = font or "VAR"
@@ -685,3 +689,5 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 	end
 	return ttW, ttH
 end
+
+-- POB_ZH_SYNC: TOOLTIP_DONE

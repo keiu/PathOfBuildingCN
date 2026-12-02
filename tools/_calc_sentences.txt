@@ -1,0 +1,46 @@
+This is the average roll of an ignite affecting the enemy if you are constantly attacking
+This is the average roll of a Bleed affecting the enemy if you are constantly attacking
+, E is the exponent and P is the percentage of that type (ele or non ele)
+The trigger needs to be triggered for any skill to be triggered.
+POB only applies this modifier when ES > Total incoming damage.
+Reduction from Double/Triple Dipped attributes to Omniscience
+Chance to Defend from Spell Suppression: Average Calc
+This part of the hit drains the following resources:
+Chance to Defend from Spell Suppression: Max Calc
+Chance to Defend from Spell Suppression: Min Calc
+Total damage taken from the enemy after taken as
+Ratio of bleed stacks to maximum active bleeds:
+Such a hit would drain the following resources:
+Trauma per second before increased Attack Speed
+net projectile speed multiplier (scales range)
+Not enough Snipe stages to trigger this skill
+Shattershard uses duration as pseudo cooldown
+Attack Speed before increased Attack Speed
+Cast While Channeling had no base cooldown
+Cast on Melee Kill requires recent kills
+This skill is requires you to be phasing
+Attack Speed exceeds cap; Recalculating
+Assuming cast on every kill/attack/hit
+Call the Pyre requires Ignited enemies
+Maximum leech rate against one target:
+No active skill for Sacred Wisps found
+Effective life from Mind over Matter:
+No Tawhoa's Chosen active skill found
+Triggered by a Crit from The Saviour
+Triggered skill has no base cooldown
+No Mirage Archer active skill found
+Total damage taken after mitigation
+Uptime Scaled Exerted Attack Damage
+This skill requires reserving Mana
+Total Vaal Rejuvenation Totem Life
+Uptime Scaled Autoexertion Support
+festering resentment cast on block
+Maximum Sustainable Trauma Stacks
+Minimum Warcry Power from CryWolf
+rounded up to nearest server tick
+Average Intimidating Cry Damage:
+Uptime Scaled Echoes of Creation
+Use Offhand Weapon Attack Speed:
+net AoE multiplier (scales area)
+DPS reported assuming Self-Cast
+Total Sentinel of Radiance Life

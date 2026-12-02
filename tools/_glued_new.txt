@@ -1,0 +1,113 @@
+  1|+10% to all Elemental Resistances and maximum Elemental Resistances while affected by a Non-Vaal Guard Skill20% additional Physical Damage Reduction while affected by a Non-Vaal Guard Skill20% more Damage taken if a Non-Vaal Guard Buff was lost Recently
+  2|+4% to Critical Strike Multiplier for each Mine DetonatedRecently, up to 40%
+  3|-1 to maximum number of Summoned TotemsYou can have an additional Brand Attached to an Enemy
+  4|-10% to maximum Chance to Block Attack Damage-10% to maximum Chance to Block Spell Damage+2% Chance to Block Spell Damage for each 1% Overcapped Chance to Block Attack Damage
+  5|1.5% of Physical Damage prevented from Hits in the past10 seconds is Regenerated as Life per second
+  6|10% chance to gain Arcane Surge when you Kill an Enemy
+  7|10% increased Critical Strike Chance for each Mine DetonatedRecently, up to 100%
+  8|10% increased Effect of Arcane Surge on you per200 Mana spent Recently, up to 50%
+  9|10% increased Effect of your Marks per maximum Power Charge
+ 10|100% chance to Defend with 200% of ArmourMaximum Damage Reduction for any Damage Type is 50%
+ 11|100% increased Armour and Energy Shield from Equipped Body Armour if Equipped Helmet,Gloves and Boots all have Armour and Energy Shield
+ 12|100% more Elemental Damage while Unbound
+ 13|20% chance on Hit to remove all Impales from EnemyImpales removed this way multiply their Reflected Damage for this Hit by the number of Hits they have left
+ 14|20% increased Maximum total Life Recovery per second fromLeech if you've dealt a Critical Strike recently
+ 15|20% less Attack Damage taken if you haven't been Hit by an Attack Recently10% more chance to Evade Attacks if you have been Hit by an Attack Recently20% more Attack Damage taken if you have been Hit by an Attack Recently
+ 16|25% more Maximum Lightning Damage50% less Minimum Lightning DamageCannot deal non-Lightning Damage
+ 17|3% of Leech is Instant per maximum Power Charge
+ 18|30% increased Armour and Evasion Rating if your Main Hand Weaponhas a Red and Green Socket
+ 19|40% more Attack Damage if Accuracy Rating is higher than Maximum LifeNever deal Critical Strikes
+ 20|5% chance to Defend with 200% of Armour for eachtime you've been Hit by an Enemy Recently, up to 30%
+ 21|5% increased Poison Duration for each Poison you have inflicted Recently, upto a maximum of 100%
+ 22|50% less Flask Life Recovery rate
+ 23|50% less Life Regeneration Rate50% less maximum Total Life Recovery per Second from LeechEnergy Shield Recharge instead applies to Life
+ 24|50% of Physical, Cold and Lightning Damage Converted to Fire DamageDeal no Non-Fire Damage
+ 25|Attack Projectiles always inflict Bleeding and Maim, and Knock Back EnemiesProjectiles cannot Pierce, Fork or Chain
+ 26|Auras from your Skills can only affect youAura Skills have 1% more Aura Effect per 2% of maximum Mana they Reserve40% more Mana Reservation of Aura Skills
+ 27|Auras from your Skills grant 2% increased Attack and CastSpeed to you and Allies
+ 28|Auras from your Skills grant 3% increased Attack and CastSpeed to you and Allies
+ 29|Auras from your Skills have 8% increased Effect on you foreach Herald affecting you, up to a maximum of 40%
+ 30|Bleeding Enemies you Kill Explode, dealing 20% oftheir Maximum Life as Physical Damage
+ 31|Cannot Evade enemy AttacksCannot be Stunned
+ 32|Cannot Ignite, Chill, Freeze or ShockCritical Strikes inflict Scorch, Brittle and Sapped
+ 33|Cannot Recover Energy Shield to above Armour3% of Physical Damage prevented from Hits Recently is Regenerated as Energy Shield per second
+ 34|Cannot Recover Energy Shield to above Evasion RatingEvery 2 seconds, gain a Ghost Shroud, up to a maximum of 3When Hit, lose a Ghost Shroud to Recover Energy Shield equal to 3% of your Evasion Rating
+ 35|Chance to Block Attack Damage is doubledChance to Block Spell Damage is doubledYou take 65% of Damage from Blocked Hits
+ 36|Consecrated Ground you create also grants50% reduced duration of Damaging Ailments on you
+ 37|Consecrated Ground you create causes Life Regeneration toalso Recover Energy Shield for you and Allies
+ 38|Damage over Time Multiplier for Ailments is equal to Critical Strike MultiplierCritical Strikes do not deal extra DamageNon-Critical Strikes cannot inflict Ailments
+ 39|Damageable Minions deal 30% increased Damage for each second they have been alive,up to a maximum of 150%
+ 40|Damageable Minions take 5% increased Damage for each second they have been alive,up to a maximum of 50%
+ 41|Dexterity provides no inherent bonus to Evasion Rating+1% Chance to Suppress Spell Damage per 15 Dexterity
+ 42|Enemies Chilled by your Hits have Cold Damage taken increased by Chill EffectEnemies in your Chilling Areas have Cold Damage taken increased by Chill EffectCannot deal non-Cold Damage
+ 43|Enemies you Kill that are affected by Elemental Ailmentsgrant 100% increased Flask Charges
+ 44|Enemy Monsters within 6 metres have Fire Resistance againstDamage over Time is -20% while you are Stationary
+ 45|Energy Shield Recharge is not interrupted by Damage if Recharge began Recently40% less Energy Shield Recharge Rate
+ 46|Evasion Rating is Doubled against Projectile Attacks25% less Evasion Rating against Melee Attacks
+ 47|Every 10 seconds, gain 30% of Physical Damageas Extra Fire Damage for 4 seconds
+ 48|Every 10 seconds:Take 50% less Damage from Hits for 5 secondsTake 75% less Damage over Time for 5 seconds
+ 49|Every second, Consume a nearby Corpse to Recover 5% of Life and Mana10% more Damage taken if you haven't Consumed a Corpse Recently
+ 50|Flasks adjacent to active Tinctures gain 2 charges when you Hit anEnemy with a Melee Weapon, no more than once every second
+ 51|Flasks adjacent to active Tinctures gain 3 charges when you Hit anEnemy with a Melee Weapon, no more than once every second
+ 52|Flasks adjacent to applied Tincture have 10% increased Effect whenused if you've Hit an enemy with a Weapon Recently
+ 53|Flasks adjacent to applied Tincture have 30% increased Effect whenused if you've Hit an enemy with a Weapon Recently
+ 54|For each corpse within 6 metres, you and Allies within 6 metres Regenerate 5 Manaper second, up to 50 per second
+ 55|Gain 1 Gale Force when you use a Skill10% increased Effect of Tailwind on you per Gale Force
+ 56|Gain 1 Unbound Fury when you inflict an Elemental Ailment with a Hit on an Enemy, no more than once every 0.2 seconds for each type of AilmentCannot gain Unbound Fury while Unbound
+ 57|Gain 2 Grasping Vines each second while stationary2% chance to deal Double Damage per Grasping Vine1% less Damage taken per Grasping Vine
+ 58|Gain 3% of Missing Unreserved Life before being Hit by an Enemy Per Defiance
+ 59|Gain Defiance for 10 seconds on losing Life to an Enemy Hit, nomore than once every 0.3 seconds
+ 60|Grant bonuses to Non-Channelling Skills you use by consuming 3 Charges from a Flask ofeach of the following types, if possible:
+ 61|Grants maximum Energy Shield equal to 10% of your Reserved Mana toyou and Allies within 6 metres
+ 62|Hits that deal Elemental Damage remove Exposure to those Elements and inflict Exposure to other ElementsExposure inflicted this way applies -25% to Resistances
+ 63|If Amethyst Flask Charges are consumed, 47% of Physical Damage as Extra Chaos Damage
+ 64|If Bismuth Flask Charges are consumed, Penetrate 30% Elemental Resistances
+ 65|If Diamond Flask Charges are consumed, +100% to Critical Strike Multiplier
+ 66|If you've Impaled an Enemy Recently, youand Allies within 6 metres have +1000 to Armour
+ 67|If your Mercenary's Life is higher than your own, 20% of Damage from Hits istaken from your Mercenary's Life before you
+ 68|If your Mercenary's Life is lower than your own, 40% of Damage they take is Recouped as Life
+ 69|Increases and Reductions to Armour also apply to EnergyShield Recharge Rate at 20% of their value
+ 70|Increases and Reductions to Light Radius also apply to Effect ofyour Link Skill Buffs on your Mercenary at 50% of their value
+ 71|Inflict a Grasping Vine on Hit against Enemies with fewer than8 Grasping Vines during Effect of any Life Flask
+ 72|Intelligence provides no inherent bonus to Energy Shield2% reduced Duration of Elemental Ailments on you per 15 Intelligence
+ 73|Leech Energy Shield instead of LifeMaximum total Energy Shield Recovery per second from Leech is doubledCannot Recharge Energy Shield
+ 74|Life Flask Effects are not removed when Unreserved Life is FilledLife Flask Effects do not Queue
+ 75|Life Leech from Melee Damage is InstantCannot Recover Life other than from Leech
+ 76|Lose all Defiance when you reach 10 Defiance
+ 77|Lose all Rage on reaching Maximum Rage and gain Wild Savageryfor 1 second per 10 Rage lost this way
+ 78|Mark Skills Cost no Mana
+ 79|Modifiers to Chance to Suppress Spell Damage instead apply to Chance to Dodge Spell Hits at 50% of their valueMaximum Chance to Dodge Spell Hits is 75%
+ 80|Non-Unique Jewels cause Small and Notable Passive Skills in a Large Radius toalso grant +4 to Strength
+ 81|Other Aegis Skills are Disabled
+ 82|Projectile Barrages have no spread
+ 83|Projectiles deal 20% increased Damage with Hits and Ailments foreach remaining Chain, up to a maximum of 100%
+ 84|Projectiles deal 40% increased Damage with Hits to targets at the startof their movement, reducing to 0% as they travel farther
+ 85|Projectiles gain Damage as they travel farther, dealing upto 30% more Damage with Hits and Ailments
+ 86|Projectiles gain Damage as they travel farther, dealing upto 60% increased Damage with Hits to targets
+ 87|Recover 0.5% of Life per Poison affecting Enemies you Kill
+ 88|Regenerate 4% of Mana over 2 seconds when you Consume a corpse
+ 89|Regenerate 8% of Energy Shield over 2 seconds when you Consume a corpse
+ 90|Removes all Energy ShieldWhile not on Full Life, Sacrifice 20% of Mana per Second to Recover that much Life
+ 91|Removes all mana10% more maximum LifeSkills Cost Life instead of ManaSkills Reserve Life instead of Mana
+ 92|Skills that have dealt a Critical Strike in the past 8 seconds deal 40% more Elemental Damage with Hits and AilmentsYour Critical Strikes do not deal extra DamageAilments never count as being from Critical Strikes
+ 93|Spend Energy Shield before Mana for Skill Mana CostsEnergy Shield protects Mana instead of Life50% less Energy Shield Recharge Rate
+ 94|Take 50% less Damage over Time if you've started taking Damage over Time in the past second100% more Duration of Ailments on you
+ 95|Tinctures inflict Weeping Wounds instead of Mana BurnEffects that interact with Mana Burn interact with Weeping Wounds instead
+ 96|Trigger Level 30 Assassin's Mark on Attack Critical Strike againsta Rare or Unique Enemy and you have no Mark
+ 97|Triggers Level 20 Primal Aegis when AllocatedPrimal Aegis can take 75 Elemental Damage per Allocated Notable Passive Skill
+ 98|Unattached Brands gain 20% increased Brand Attachment Range persecond, up to a maximum of 100%
+ 99|When you Kill an Enemy Cursed with a Non-Aura Hex, become Immune toCurses for remaining Hex Duration
+100|When your Hits Impale Enemies, also Impale other Enemies near themInflict 5 additional Impales on Enemies you ImpaleFor 5 seconds after you Impale Enemies, they cannot be Impaled again, and Impales cannot be Called from them
+101|You and Allies within 6 metres deal 30% increased Damage
+102|You and Allies within 6 metres have +30% to Elemental Resistances
+103|You and nearby Allies deal 6 to 12 added Physical Damage foreach Impale on Enemy
+104|You can inflict Bleeding on an Enemy up to 8 timesYour Bleeding does not deal extra Damage while the Enemy is moving and cannot be Aggravated50% less Damage with Bleeding
+105|You can inflict an additional Ignite on each EnemyBase Ignite Duration is 1 second25% less Damage with IgniteCannot deal non-Fire Damage
+106|You can only have one Herald50% more Effect of Herald Buffs on you100% more Damage with Hits from Herald Skills50% more Damage Over Time with Herald SkillsMinions from Herald Skills deal 25% more DamageYour Aura Skills are Disabled
+107|You can't deal Damage with Skills yourself+1 to maximum number of Summoned Totems
+108|You count as Dual Wielding while you are Unencumbered40% more Attack Speed with Melee Skills while you are UnencumberedAdds 14 to 20 Attack Physical Damage to Melee Skills per 10 Dexterity while you are Unencumbered
+109|Your Hexes have infinite Duration20% less Effect of your Curses
+110|Your Hits always inflict Freeze, Shock and Ignite while Unbound
+111|Your Mercenary and their Minions deal 8% more Damage foreach Unique item they have equipped
+112|Your Warcries do not grant Buffs or Charges to You100% more Warcry Duration
+113|Your hits can't be EvadedNever deal Critical Strikes
