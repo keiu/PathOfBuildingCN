@@ -302,7 +302,7 @@ return {
 	["^7Movement Speed Modifier:"] = "^7移动速度修正：",
 	["Absolution: Count skill damage once"] = "Absolution：技能伤害只计算一次",
 	["Dom. Blow: Count skill damage once"] = "Dom. Blow：技能伤害只计算一次",
-	["Holy Strike: Count skill damage once"] = "Holy Strike：技能伤害只计算一次",
+	["Holy Strike: Count skill damage once"] = "神圣打击：技能伤害只计算一次",
 	["^8Version: 2.68.1"] = "^8版本：2.68.1",
 	["Enemy level: 84 ^8(can be overridden in the Configuration tab)"] = "敌人等级：84 ^8（可在配置页中覆盖）",
 	["Enemy evasion: 10143"] = "敌人闪避：10143",

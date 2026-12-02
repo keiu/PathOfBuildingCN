@@ -255,6 +255,12 @@ ENTRIES: dict[str, dict[str, str]] = {
     "StatDescriptionsMain.lua": {
         "Monsters gain {0:+d}% chance to deal Double Damage each time they are Revived":
             "每当怪物被复活时，它们就有 {0:+d}% 的几率获得双倍伤害",
+        # 腐化甲壳（Viscera）High：原为逐词机翻，按 poedb 中文语序钉住。
+        "Skills that Cost Life have {0}% chance to deal Double Damage":
+            "消耗生命的技能有 {0}% 的几率造成双倍伤害",
+        # 同模式机翻：Area Skills 在 cn/ 词典中统一为「范围技能」。
+        "Area Skills have {0}% chance to deal Double Damage":
+            "范围技能有 {0}% 的几率造成双倍伤害",
         # 用户人工提供的 4 条新机制词缀译名（原 add_manual_stat_translations.py）
         "Birthed an additional Foulborn Currency (level 75+)":
             "额外孕育一枚污秽通货（物品等级 75+）",
@@ -455,7 +461,11 @@ def process_file(path: Path, wanted: dict[str, str], write: bool) -> tuple[int, 
         key = lua_unescape(m.group(3))
         old = m.group(4)
         target = wanted.get(key)
-        new = normalize_entry_value(key, target) if target is not None else normalize_value(old)
+        if target is not None:
+            # 与文件中的原始转义串比较，避免含 \n / \t 的译文被误判为待修正。
+            new = lua_escape(normalize_entry_value(key, target))
+        else:
+            new = normalize_value(old)
         if new == old:
             if key in wanted:
                 seen.add(key)
@@ -465,7 +475,7 @@ def process_file(path: Path, wanted: dict[str, str], write: bool) -> tuple[int, 
             changes.append(f"{path.name}: 修正 [{key}]")
         else:
             changes.append(f"{path.name}: 术语规范化 [{key}] {old} -> {new}")
-        return m.group(1) + m.group(2) + lua_escape(new) + m.group(5)
+        return m.group(1) + m.group(2) + new + m.group(5)
 
     text = ENTRY_RE.sub(repl, text)
 
@@ -540,6 +550,96 @@ def main() -> int:
         print("  上述修正尚未写入；去掉 --check 执行应用。")
         return 1
     return 0
+
+
+# ---------------------------------------------------------------------------
+# 2026-12-02 漏译补译：按 cn 词典 / poedb 中文逐条钉住（含上下文人工译名）。
+# ---------------------------------------------------------------------------
+ENTRIES.setdefault('ConfigOptions.lua', {}).update({
+    '\tEroding Touch: 6% inc Damage Taken per stack': '侵蚀之触：每层使受到的伤害提高 6%',
+    '\tParalysing Touch: 6% reduced Action Speed per stack': '麻痹之触：每层使行动速度降低 6%',
+    '\tDiluting Touch: 9% reduced Flask charges gained and 9% reduced Flask Effect per stack': '稀释之触：每层使药剂充能获取和药剂效果降低 9%',
+    '\tWasting Touch: 9% reduced Life and Energy Shield recovery rate per stack': '^7消耗之触：每层使 ^xE05030生命^7 和 ^x88FFFF能量护盾^7 回复速度降低 9%',
+    'Allocating Insatiable Appetite causes the beam to always shock for at least 30%': '点出贪得无厌会导致光线总是施加至少 30% 的感电',
+    'Allocating Throw the Gauntlet increases Damage by a further 100% (Applied on Uber) and causes the fireball to have 30 Fire penetration (Applied on Uber)': '^7点出抛下手套会进一步提高 100% 的伤害(应用于终极巅峰头目)，并导致火球拥有 30% 火焰穿透(应用于终极巅峰头目)',
+})
+ENTRIES.setdefault('StatDescriptions.lua', {}).update({
+    'Each Summoned Phantasm grants you Phantasmal Might\nEach Phantasmal Might Buff grants {0} to {1} Added Spell Physical Damage': '每个召唤的幻灵都给你幽影之力\n每个幽影之力增益效果都使你附加 {0} 到 {1} 点物理法术伤害',
+    'First Mine Detonates Instantly\nMines get {0}% less Detonation Speed for each prior Mine in Detonation Sequence': '第一个地雷立刻引爆\n传爆序列中每个之前的地雷都使总引爆速度总降 {0}%',
+    'First Mine Detonates Instantly\nMines get {0}% more Detonation Speed for each prior Mine in Detonation Sequence': '第一个地雷立刻引爆\n传爆序列中每个之前的地雷都使总引爆速度额外提高 {0}%',
+    'Maximum {0} Ascended Sentinel of Absolution\nAscended Sentinel does not count towards the regular limit': '最多 {0} 个飞升的赦罪哨兵\n飞升哨卫不计入通常限制',
+    'Maximum {0} Ascended Sentinel of Dominance\nAscended Sentinel does not count towards the regular limits': '最多 {0} 个飞升的统御哨兵\n飞升哨兵不计入通常限制',
+    'Maximum {0} Ascended Sentinels of Absolution\nAscended Sentinel does not count towards the regular limit': '最多 {0} 个飞升的赦罪哨兵\n飞升哨卫不计入通常限制',
+    'Maximum {0} Ascended Sentinels of Absolution\nAscended Sentinels do not count towards the regular limit': '最多 {0} 个飞升的赦罪哨兵\n飞升哨卫不计入通常限制',
+    'Maximum {0} Ascended Sentinels of Dominance\nAscended Sentinels do not count towards the regular limits': '最多 {0} 个飞升的统御哨兵\n飞升哨兵不计入通常限制',
+    'For each additional Projectile this skill would fire, create an additional Ghostly Cannon instead': '此技能每额外发射一个投射物，改为额外产生一座幽灵加农炮',
+    'Gain one Ruin on use\nReaching seven Ruin will Sacrifice {0}% of your Life to deal\n{1}% of Sacrificed Life as Chaos Damage': '使用时获得一层摧灭\n摧灭达到 7 层时，将牺牲你 {0}% 的生命\n造成等同于牺牲生命 {1}% 的混沌伤害',
+    'Take {0}% less Physical Damage per Lunar Protection': '每层月之庇护使受到的物理伤害降低 {0}%',
+    'Take {0}% more Physical Damage per Lunar Protection': '每层月之庇护使受到的物理伤害提高 {0}%',
+    'This Skill has a {0}% chance to Trigger Abyssal Maw when creating a Corpse': '此技能在创造灵柩时有 {0}% 的几率触发深渊巨口',
+    'This Skill will Trigger Abyssal Maw when creating a Corpse': '此技能在创造灵柩时将触发深渊巨口',
+    'Triggers Voidstorm when impacting the ground\nVoidstorms cannot be Triggered within 3 metres of you': '撞击地面时触发虚空风暴\n你 3 米内无法触发虚空风暴',
+    'Triggers on Hit with Offhand vs Rare or Unique Enemies': '副手武器击中稀有或传奇敌人时触发',
+    '{0}% chance to trigger on Hit with Offhand vs Rare or Unique Enemies': '副手武器击中稀有或传奇敌人时有 {0}% 的几率触发',
+    'Manifests {0} Ghost Cannon': '显现 {0} 座幽灵加农炮',
+    'Manifests {0} Ghost Cannons': '显现 {0} 座幽灵加农炮',
+})
+ENTRIES.setdefault('StatDescriptionsMain.lua', {}).update({
+    'An Enemy Writhing Worms escape the Flask when used\nWrithing Worms are destroyed when Hit': '使用药剂时产生一只敌对的蠕虫\n蠕虫在被击中时摧毁',
+    '{0} Enemy Writhing Worms escape the Flask when used\nWrithing Worms are destroyed when Hit': '使用药剂时产生 {0} 只敌对的蠕虫\n蠕虫在被击中时摧毁',
+    'Areas contain The Sacred Grove\nCrops are larger in size\nCrops contain higher tier seeds': '这些区域包含古灵庄园\n农作物的体型更大\n农作物包含位阶更高的种子',
+    'Contains the Immortalised Grandmasters\nPvP damage scaling in effect': '包含永生化的元帅\nPvP伤害调整',
+    'Inflict a Grasping Vine on Hit against Enemies with fewer than\n{0} Grasping Vines during Effect of any Life Flask': '任意生命药剂生效期间，\n击中缓速藤蔓少于 {0} 层的敌人时施加一层缓速藤蔓',
+    'Legion Encounters in your Maps have no Timer\nBreaking out Monsters and Chests that are in stasis progressively causes a Schism\nLegion Encounters in your Maps begin once the Schism has occurred': '你地图中的战乱之殇遭遇战没有计时\n击破静滞中的怪物或宝箱会逐渐引发分裂\n你地图中的战乱之殇遭遇战会在分裂出现时开始',
+    'Players are assaulted by Ruinous Ghosts\nReaching seven Ruin prevents Reward from being claimed': '玩家会受到摧灭幽灵的袭击\n摧灭达到 7 层时无法领取奖励',
+    'Players gain Instability on Kill\nUnstable Players eventually detonate': '玩家击败敌人时获得动荡\n不稳定的玩家最终会爆炸',
+    'Your Maps with Ore Deposits have {0}% increased chance\nto contain at least two Ore Deposits': '你的包含矿脉的地图含有\n至少两个矿脉的几率提高 {0}%',
+    '{0}% chance on Hit to remove all Impales from Enemy\nImpales removed this way multiply their Reflected Damage for this Hit by the number of Hits they have left': '击中时有 {0}% 的几率移除敌人的所有穿刺\n以该方式移除的穿刺会将本次击中的反射伤害与剩余的击中次数相乘',
+    'Lose all Rage on reaching Maximum Rage and gain Wild Savagery\nfor 1 second per {0} Rage lost this way': '达到怒火上限时失去所有怒火并获得狂野暴虐\n每因此失去 {0} 点怒火持续 1 秒',
+    'Only shift into Nightmare on reaching maximum Blood\nLose Blood from Blood Crucible 90% slower\nLose 0.4% of Blood on Killing a Scourge Monster\nLose all Blood when you shift out of Nightmare': '只有达到腐坏能量上限时才能穿越至梦魇界\n从鲜血熔炉失去鲜血的速度减慢 90%\n击败灾祸怪物时失去 0.4% 的腐坏能量\n离开梦魇界时失去所有腐坏能量',
+    'Area contains a Demonic Evocator': '区域含有一个恶魔召唤者',
+    'Area contains a buried Apex Sentinel': '区域含有一个埋藏的巅峰哨兵',
+    'Area contains a buried Pandemonium Sentinel': '区域含有一个埋藏的混沌哨兵',
+    'Area contains a buried Stalker Sentinel': '区域含有一个埋藏的潜行哨兵',
+    'Area contains multiple Ore Deposits': '区域含有多处矿脉',
+    'Area contains the Viridian Wildwood': '区域含有翠绿荒野',
+    'Area has {0:+d}% chance to contain multiple Ore Deposits': '区域含有多处矿脉的几率提高 {0:+d}%',
+    'Carved to glorify {1} new faithful converted by {2}\nPassives in radius are Conquered by the {0}': '被雕刻以颂扬由 {2} 转化的 {1} 名新信徒\n半径内的天赋点被 {0} 征服',
+    'Commanded leadership over {1} warriors under {2}\nPassives in radius are Conquered by the {0}': '受 {2} 指挥统帅 {1} 名战士\n半径内的天赋点被 {0} 征服',
+    'Commissioned {1} coins to commemorate {2}\nPassives in radius are Conquered by the {0}': '铸造 {1} 枚钱币以纪念 {2}\n半径内的天赋点被 {0} 征服',
+    'Denoted service of {1} dekhara in the akhara of {2}\nPassives in radius are Conquered by the {0}': '在 {2} 的竞技场中服务 {1} 名德卡拉\n半径内的天赋点被 {0} 征服',
+    'Remembrancing {1} songworthy deeds by the line of {2}\nPassives in radius are Conquered by the {0}': '铭记 {2} 血脉的 {1} 件可歌可泣的功绩\n半径内的天赋点被 {0} 征服',
+    'DNT Monsters spawn Volatile Cores on death': 'DNT 怪物死亡时生成不稳定核心',
+    "DNT Sirus' Meteors rain down in Area": 'DNT 希鲁斯的陨石在区域内降落',
+    'DNT Triggers Level {0} Violent Path when Equipped': 'DNT 装备时触发等级 {0} 狂暴之路',
+    'Players have Greater Freezing Shrine Buff while affected by no Flasks': '玩家在未受任何药剂影响时拥有强效冰封神殿增益',
+    'Players have Greater Skeletal Shrine Buff while affected by no Flasks': '玩家在未受任何药剂影响时拥有强效骸骨神殿增益',
+    'Rare monsters that are natural inhabitants are Calcified': '本地原生稀有怪物被钙化',
+    'Stationary Enemies within 6 metres gain a Grasping Vine every second': '6 米内静止的敌人每秒获得一个缓速藤蔓',
+    'Trigger Explosive Toad when you kill an Enemy': '击败敌人时触发爆破蟾蜍',
+    'Trigger Level 1 Lesser Raise Spiders on Kill': '击败敌人时触发 1 级次级召唤毒蛛',
+    'Trigger Level 20 Lesser Raise Spiders on Kill': '击败敌人时触发 20 级次级召唤毒蛛',
+    'Trigger Level 20 Summon Volatile Anomaly on Kill': '击败敌人时触发 20 级召唤不稳定异象',
+    'Trigger Level 20 Tentacle Whip on Kill': '击败敌人时触发 20 级触须鞭击',
+    'Trigger level {0} Ghostly Artillery when you Attack with this Weapon': '使用此武器攻击时触发等级 {0} 幽灵炮击',
+    '{0} Monster Packs in Area are substituted with Wildwood Fiends\nPack Leaders Empower Map Bosses with Wildwood Wisps when slain': '区域中 {0} 组怪物被替换为荒野魔物\n击败首领时，它们会以荒野幽光强化地图首领',
+    '{0} Monster Packs in Area are substituted with harmless Toads': '区域中 {0} 组怪物被替换为无害的蟾蜍',
+    '{0}% chance for a Coin Shower on Kill': '击败敌人时有 {0}% 的几率产生撒钱效果',
+    '{0}% chance to Trigger Level 1 Lesser Raise Spiders on Kill': '击败敌人时有 {0}% 的几率触发 1 级次级召唤毒蛛',
+    '{0}% increased Damage per Moon Rite completed': '每完成一次月之仪式，伤害提高 {0}%',
+    '{0}% reduced Damage per Moon Rite completed': '每完成一次月之仪式，伤害降低 {0}%',
+    '150% increased Magic Monsters\nmap magic monster num additional modifiers [1]': '魔法怪物数量提高 150%\n地图魔法怪物额外修正数量 [1]',
+    'Cannot be Stunned\nCannot be Knocked Back\nnot affected by action speed modifiers [1]': '免疫晕眩\n无法被击退\n不受行动速度修正影响 [1]',
+    'Melee and Melee Weapon Type modifiers in Radius are Transformed to Bow Modifiers\nlocal jewel effect base radius [1200]': '范围内的近战和近战武器加成转换成弓类武器加成\n珠宝基础作用半径 [1200]',
+    'Prefix Modifiers have no effect\nmap suffix modifier effect +% [100]': '前缀无法生效\n地图后缀修正效果 +% [100]',
+    'Suffix Modifiers have no effect\nmap prefix modifier effect +% [100]': '后缀无法生效\n地图前缀修正效果 +% [100]',
+    'With 4 Notables Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 seconds\nlocal jewel effect base radius [800]': '若范围内配置了 4 个关键天赋点，当你击败稀有怪物时，你会获得该怪物的 1 个词缀，持续 20 秒\n珠宝基础作用半径 [800]',
+    'Bitter Frost': '苦寒',
+    'Roiling Tempest': '翻涌雷暴',
+})
+ENTRIES.setdefault('TabExtras.lua', {}).update({
+    'Holy Strike: Count skill damage once': '神圣打击：技能伤害只计算一次',
+})
 
 
 if __name__ == "__main__":
