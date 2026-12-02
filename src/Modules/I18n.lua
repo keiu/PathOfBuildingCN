@@ -24,6 +24,24 @@ local I18n = { }
 I18n.enabled = true
 I18n.stats = { hit = 0, miss = 0 }
 
+-- 跨行 implicit 续句：PoB 把一条完整 implicit 存成两行 modLine，
+-- 第一行词典里已译成完整中文（含数值），第二行只是上半句的续句。
+-- 绘制时第二行单独跳过，避免视觉上被拆成两行。
+local MERGE_CONTINUATIONS = {
+	"a Stunning Hit in the past 2 seconds",
+	"your maximum number of Power Charges",
+	"have 100% reduced Life Regeneration Rate",
+	"Shield Recharge Rate at (10-15)% of their value",
+	"their Maximum Life as Physical Damage",
+}
+function I18n.IsMergeContinuation(s)
+	if not I18n.enabled or type(s) ~= "string" then return false end
+	for _, body in ipairs(MERGE_CONTINUATIONS) do
+		if s:find(body, 1, true) then return true end
+	end
+	return false
+end
+
 -- 所有分类词典按顺序写入同一张表；顺序与拆分前的单文件保持一致，
 -- 因此即使有重复 key，后者覆盖前者的行为也不变。
 local dict = { }
@@ -818,8 +836,19 @@ function I18n.T(s)
 	if cached ~= nil then return cached end
 
 	local out
+	-- 1.8) devModeAlt 物品词缀调试段：ItemTools.formatModLine 在 Alt 下会在行尾拼
+	--      "   ^1'原始词缀'"。它接在 " ^8(Not supported in PoB yet)" 之后，
+	--      使 2.6 的尾部匹配失配。先剥离调试段翻译主体，再单独翻译调试段并拼回。
+	local dbgCore, dbgExtra = s:match("^(.-)%s+%^1'(.*)'$")
+	if dbgCore and dbgExtra and #dbgExtra < 400 then
+		local zhCore = I18n.T(dbgCore)
+		local zhExtra = I18n.T(dbgExtra)
+		if zhCore ~= dbgCore or zhExtra ~= dbgExtra then
+			out = zhCore .. "   ^1'" .. zhExtra .. "'"
+		end
+	end
 	-- 1) 整串精确匹配（含颜色码的完整原文也走这里）
-	out = dict[s]
+	if not out then out = dict[s] end
 	-- 2) 去掉开头颜色码后精确匹配，再拼回前缀
 	if not out then
 		local plen = prefixLen(s)
@@ -848,20 +877,21 @@ function I18n.T(s)
 	if not out then
 		local head, tail = s:match("^(.-)(%s+%^8%(Not supported in PoB yet%))$")
 		if head and tail then
+			local zhTail = tail:gsub("Not supported in PoB yet", dict["Not supported in PoB yet"] or "Not supported in PoB yet")
 			local zh = dict[head]
 			if zh then
-				out = zh .. tail
+				out = zh .. zhTail
 			else
 				local plen = prefixLen(head)
 				local body = head:sub(plen + 1)
 				zh = dict[body]
 				if zh then
-					out = head:sub(1, plen) .. zh .. tail
+					out = head:sub(1, plen) .. zh .. zhTail
 				else
 					-- 主体含范围数值（如 Blight has (20-30)% increased Hinder Duration）
 					-- 精确查词仍失配，走数字归一化模板
 					local tzh = numericTemplate(body)
-					if tzh then out = head:sub(1, plen) .. tzh .. tail end
+					if tzh then out = head:sub(1, plen) .. tzh .. zhTail end
 				end
 			end
 		end
@@ -881,7 +911,10 @@ function I18n.T(s)
 		-- 交给 2.8 逐段翻译，否则会把后续词缀误当成调试信息原样留下。
 		if base and dbg and #dbg < 180 and dbg:find("|", 1, true) then
 			local zh = dict[base] or numericTemplate(base)
-			if zh then out = prefix .. zh .. dbg .. nsTail end
+			if zh then
+				local zhTail = nsTail:gsub("Not supported in PoB yet", dict["Not supported in PoB yet"] or "Not supported in PoB yet")
+				out = prefix .. zh .. dbg .. zhTail
+			end
 		end
 	end
 	-- 2.65) 装备 tooltip 基础属性行（灰前缀 + label + 颜色码 + 数值）
@@ -935,6 +968,20 @@ function I18n.T(s)
 			if slot2 then
 				out = p2 .. "从" .. (dict[slot2] or slot2) .. "移除此物品将带来：" .. rest2
 			end
+		end
+	end
+	-- 2.6811) 装备比较标题第二行：(replacing <rarity color><item name>^7)
+	--         CompareTab/ItemsTab 用 string.format 拼出，物品名本身要查词典，
+	--         颜色码与结尾 ^7 原样保留。
+	if not out then
+		local inner = s:match("^%(replacing (.+)%)$")
+		if inner then
+			local hasReset = inner:sub(-2) == "^7"
+			if hasReset then inner = inner:sub(1, -3) end
+			local plen = prefixLen(inner)
+			local prefix, name = inner:sub(1, plen), inner:sub(plen + 1)
+			local zh = dict[name] or numericTemplate(name) or name
+			out = "（替换 " .. prefix .. zh .. (hasReset and "^7" or "") .. "）"
 		end
 	end
 	-- 2.682) Gem tooltip 标签行：等级/消耗/攻击速度/品质来源等，数值与颜色码保留。

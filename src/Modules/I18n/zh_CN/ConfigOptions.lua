@@ -1496,4 +1496,9 @@ return {
 	["Enemy Skill Fire Damage:"] = "敌人技能^xB97123火焰^7伤害:",
 	["Enemy Skill Fire Pen:"] = "敌人技能^xB97123火焰^7穿透:",
 	["Enemy Skill Chaos Damage:"] = "敌人技能^xD02090混沌^7伤害:",
+	-- 手工修正（zh_apply_corrections.py，勿手改；改上方 ENTRIES）
+	["# of Brine Charges (if not maximum):"] = "盐水充能数量（若非上限）：",
+	["# of Fleshrend stacks on enemy:"] = "敌人身上的裂肉层数：",
+	["Do you use Brine Charges?"] = "你是否使用盐水充能？",
+	["Have you used a Retaliation Skill Recently?"] = "你近期是否使用过反击技能？",
 }

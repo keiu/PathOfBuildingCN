@@ -2,6 +2,9 @@
 
 > 适用对象：手里有**未翻译的 PoB 原版文件**（与本仓库 `update/src`、`update/runtime` 一致），  
 > 想使用这套脚本维护 / 升级简体中文汉化的人。
+>
+
+
 
 ---
 
@@ -282,6 +285,7 @@ src/Builds/、src/Settings.xml、src/i18n_miss.log
 python tools/zh_pipeline.py --check
 git status --short | head -100
 ```
+
 
 确认 `git status` 里没有 `update/`、`PathOfBuildingCommunityCN/`、`Fonts_orig_*` 等大目录，再提交：
 

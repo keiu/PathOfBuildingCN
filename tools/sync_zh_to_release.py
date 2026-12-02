@@ -51,11 +51,29 @@ do
 end
 """
 
-TOOLTIP_BLOCK = """\t\t-- 含换行的文本会被拆成单行分别绘制，整句词典 key 无法命中；先翻译整串。
+TOOLTIP_MERGE_BLOCK = """\t\t-- 简中汉化：跨两行 implicit 的续句已并入第一行完整译文，这里跳过，避免拆成两行。
+\t\tif type(text) == "string" and _G.I18n and I18n.IsMergeContinuation and I18n.IsMergeContinuation(text) then
+\t\t\treturn
+\t\tend
+"""
+
+TOOLTIP_OLD_ANCHOR = "\tif text then\n\t\t-- 含换行的文本会被拆成单行分别绘制，整句词典 key 无法命中；先翻译整串。"
+
+# 旧补丁只对含 \n 的文本提前翻译；长行被 WrapString 拆成子串后 hook 只看到残缺文本，
+# 词典 key 命不中。改为所有字符串都先翻译再拆行。
+TOOLTIP_TR_OLD = """\t\t-- 含换行的文本会被拆成单行分别绘制，整句词典 key 无法命中；先翻译整串。
 \t\tif type(text) == "string" and text:find("\\n", 1, true) and _G.I18n and I18n.T then
 \t\t\ttext = I18n.T(text)
 \t\tend
 """
+TOOLTIP_TR_NEW = """\t\t-- WrapString 会把长行拆成子串再绘制，hook 只能看到残缺文本；
+\t\t-- 因此这里先翻译整串（含换行），再拆行，保证词典 key 能命中。
+\t\tif type(text) == "string" and _G.I18n and I18n.T then
+\t\t\ttext = I18n.T(text)
+\t\tend
+"""
+
+TOOLTIP_BLOCK = TOOLTIP_MERGE_BLOCK + TOOLTIP_TR_NEW
 
 GEM_BLOCK = """\t\tlocal desc = grantedEffect.description
 \t\tif _G.I18n and I18n.T then
@@ -520,6 +538,17 @@ def verify(repo: Path, release: Path) -> bool:
         log(f"{'OK  ' if has else 'FAIL'} 补丁标记: {rel}")
         ok &= has
 
+    # 增量升级块：旧哨兵存在时 apply_patch 会跳过，需单独校验新逻辑是否已补上。
+    tooltip_rel = release / "Classes/Tooltip.lua"
+    tt_text = read_text(tooltip_rel) if tooltip_rel.exists() else ""
+    merge_ok = "IsMergeContinuation" in tt_text
+    log(f"{'OK  ' if merge_ok else 'FAIL'} 跨行合并块: Classes/Tooltip.lua")
+    ok &= merge_ok
+    # 长行必须在 WrapString 拆行前翻译，否则 hook 只看到残缺子串。
+    wrap_ok = "WrapString 会把长行拆成子串" in tt_text and TOOLTIP_TR_OLD not in tt_text
+    log(f"{'OK  ' if wrap_ok else 'FAIL'} 拆行前翻译: Classes/Tooltip.lua")
+    ok &= wrap_ok
+
     for rel in DIRECT_COPY:
         p = release / rel
         src = repo / "src" / rel
@@ -657,6 +686,34 @@ def main() -> int:
         except PatchError as e:
             log(f"ERROR {e}")
             return 2
+
+    # 2b) 增量升级：旧补丁已有哨兵、缺少新增逻辑的场景（如 Tooltip 跨行合并块）。
+    #     哨兵存在时 apply_patch 会跳过，这里按锚点补上新增块，且幂等。
+    tooltip_path = release / "Classes/Tooltip.lua"
+    if tooltip_path.exists():
+        tt = read_text(tooltip_path)
+        if "IsMergeContinuation" not in tt and TOOLTIP_OLD_ANCHOR in tt:
+            tt_upgraded = tt.replace(TOOLTIP_OLD_ANCHOR, "\tif text then\n" + TOOLTIP_MERGE_BLOCK + "\t\t-- 含换行的文本会被拆成单行分别绘制，整句词典 key 无法命中；先翻译整串。", 1)
+            if tt_upgraded != tt:
+                if DRY_RUN:
+                    log("[dry-run] 将升级 Tooltip 跨行合并块")
+                else:
+                    backup.add(Path("Classes/Tooltip.lua"))
+                    write_text(tooltip_path, tt_upgraded)
+                    log("[升级] Classes/Tooltip.lua 跨行合并块")
+                changed += 1
+                tt = tt_upgraded
+        # 旧翻译块只处理含 \n 的文本，长行拆行后翻译失效；升级为无条件先翻译。
+        if TOOLTIP_TR_OLD in tt:
+            tt_upgraded = tt.replace(TOOLTIP_TR_OLD, TOOLTIP_TR_NEW, 1)
+            if tt_upgraded != tt:
+                if DRY_RUN:
+                    log("[dry-run] 将升级 Tooltip 整行翻译块")
+                else:
+                    backup.add(Path("Classes/Tooltip.lua"))
+                    write_text(tooltip_path, tt_upgraded)
+                    log("[升级] Classes/Tooltip.lua 整行翻译块（拆行前翻译）")
+                changed += 1
 
     # 3) 补丁版引擎 + 依赖 DLL + 中文字体
     for dll in sorted((repo / "runtime").glob("*.dll")):
