@@ -48,3 +48,19 @@ runtime/SimpleGraphic/Screenshots
 
 .emmyrc.json
 .luarc.json
+
+# 简中汉化：本地基线、发布版与中间产物（不入库）
+# 原版基线 update/ 很大，按需单独发给协作者，不放 GitHub
+update/
+PathOfBuildingCommunity*/
+_zh_sync_backup_*/
+_dev_upgrade_backup_*/
+tools/backup/
+tools/_*.html
+tools/_*.png
+runtime/SimpleGraphic/Fonts_orig_*/
+runtime/SimpleGraphic/Fonts_CN*/
+runtime/SimpleGraphic/Fonts_CN_compact/
+runtime/*.zip
+runtime/*.bak
+src/i18n_miss.log

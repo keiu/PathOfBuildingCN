@@ -815,6 +815,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			return searchWords
 		end
 		self.searchParams = prepSearch(self.searchStr)
+		-- 中文查询时把节点名/描述的译文也纳入匹配（英文查询保持原路径零开销）
+		self.searchHasChinese = I18n.HasNonASCII(self.searchStr)
 
 		for nodeId, node in pairs(spec.nodes) do
 			self.searchStrResults[nodeId] = #self.searchParams > 0 and self:DoesNodeMatchSearchParams(node)
@@ -1355,8 +1357,18 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(node)
 	local err
 
 	local function search(haystack, need)
+		-- 英文匹配用小写；查词典必须用原始大小写，否则 "Fire Damage" 被
+		-- 先 lower 成 "fire damage" 后查不到译文，中文搜索永远失配。
+		local lowerHaystack = haystack:lower()
 		for i=#need, 1, -1 do
-			if haystack:matchOrPattern(need[i]) then
+			-- matchOrPattern 返回的是 boolean（不匹配时为 false，不是 nil）；
+			-- 2.69.0 上游写成 `~= nil` 会让 false 也被当成命中，导致任意查询全树高亮。
+			local matched = lowerHaystack:matchOrPattern(need[i])
+			if not matched and self.searchHasChinese then
+				-- 与物品/宝石搜索共用归一化 + 部分名称（子序列）匹配
+				matched = I18n.MatchChineseSearch(haystack, need[i])
+			end
+			if matched then
 				table.remove(need, i)
 			end
 		end
@@ -1367,7 +1379,7 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(node)
 	if needMatches[1] == "oil:" then
 		if node.recipe then
 			for _, recipeName in ipairs(node.recipe) do
-				err, needMatches = PCall(search, recipeName:gsub("Oil",""):lower(), needMatches)
+				err, needMatches = PCall(search, recipeName:gsub("Oil",""), needMatches)
 				if err then return false end
 				if #needMatches == 1 and needMatches[1] == "oil:" then
 					return true
@@ -1378,7 +1390,7 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(node)
 	end
 
 	-- Check node name
-	err, needMatches = PCall(search, node.dn:lower(), needMatches)
+	err, needMatches = PCall(search, node.dn, needMatches)
 	if err then return false end
 	if #needMatches == 0 then
 		return true
@@ -1387,7 +1399,7 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(node)
 	-- Check node description
 	for index, line in ipairs(node.sd) do
 		-- Check display text first
-		err, needMatches = PCall(search, line:lower(), needMatches)
+		err, needMatches = PCall(search, line, needMatches)
 		if err then return false end
 		if #needMatches == 0 then
 			return true
@@ -1405,7 +1417,7 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(node)
 	end
 
 	-- Check node type
-	err, needMatches = PCall(search, node.type:lower(), needMatches)
+	err, needMatches = PCall(search, node.type, needMatches)
 	if err then return false end
 	if #needMatches == 0 then
 		return true

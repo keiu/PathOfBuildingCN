@@ -1,0 +1,38 @@
+--- a/ui_main.cpp
++++ b/ui_main.cpp
+@@ -555,7 +555,34 @@
+ 	if (key < 128) {
+ 		lua_pushfstring(L, "%c", key);
+ 	} else {
+-		lua_pushstring(L, NameForKey(key));
++		// [CN PATCH] NameForKey 对未命名字符返回字面量 "?"，会把 IME 输入的
++		// Unicode codepoint 全部丢掉。先保留功能键名，其余按 UTF-8 推给 Lua，
++		// 与 r_font.cpp 的 char32_t 字形表及引擎内部 UTF-8 解码保持一致。
++		const char* keyName = NameForKey(key);
++		if (keyName[0] != '?' || keyName[1] != '\0') {
++			lua_pushstring(L, keyName);
++		} else {
++			char utf8[5];
++			size_t n = 0;
++			uint32_t cp = (uint32_t)key;
++			if (cp >= 0xD800 && cp <= 0xDFFF) {
++				cp = 0xFFFD;
++			}
++			if (cp < 0x800) {
++				utf8[n++] = (char)(0xC0 | (cp >> 6));
++				utf8[n++] = (char)(0x80 | (cp & 0x3F));
++			} else if (cp < 0x10000) {
++				utf8[n++] = (char)(0xE0 | (cp >> 12));
++				utf8[n++] = (char)(0x80 | ((cp >> 6) & 0x3F));
++				utf8[n++] = (char)(0x80 | (cp & 0x3F));
++			} else {
++				utf8[n++] = (char)(0xF0 | (cp >> 18));
++				utf8[n++] = (char)(0x80 | ((cp >> 12) & 0x3F));
++				utf8[n++] = (char)(0x80 | ((cp >> 6) & 0x3F));
++				utf8[n++] = (char)(0x80 | (cp & 0x3F));
++			}
++			lua_pushlstring(L, utf8, n);
++		}
+ 	}
+ 	lua_pushboolean(L, dblclk);
+ 	PCall(2 + extraArgs, 0);

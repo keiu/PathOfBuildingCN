@@ -260,7 +260,8 @@ return function(stats, scopeName, quality)
 			for _, spec in ipairs(desc) do
 				applySpecial(val, spec)
 			end
-			local statDesc = desc.text:gsub("{(%d)}", function(n) 
+			local translate = _G.I18n and _G.I18n.T
+			local statDesc = (translate and translate(desc.text) or desc.text):gsub("{(%d)}", function(n) 
 				local v = val[tonumber(n)+1]
 				if v.min == v.max then
 					return s_format("%"..v.fmt, v.min)
@@ -303,3 +304,5 @@ return function(stats, scopeName, quality)
 	end
 	return out, lineMap
 end
+
+-- POB_ZH_SYNC: STAT_DESCRIBER_DONE

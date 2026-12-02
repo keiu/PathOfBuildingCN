@@ -129,6 +129,12 @@ function M.AddImplicitToDisplayItem(itemsTab, displayItem)
 					or (displayItem.title:lower() == titleLower) then
 					goto vestigialContinue
 				end
+				-- Defensive guard: some data versions ship a vestigial mapping
+				-- whose Divergent mod is absent from ModItemExclusive, so the
+				-- lookup returns nil. Skip it instead of crashing copyTable().
+				if not data.itemMods.Vestigial[id] then
+					goto vestigialContinue
+				end
 				local mod = copyTable(data.itemMods.Vestigial[id])
 				local modLabel = colorCodes.VESTIGIAL .. table.concat(mod, "/")
 				t_insert(modList, { {

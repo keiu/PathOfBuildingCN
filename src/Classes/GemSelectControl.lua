@@ -13,6 +13,39 @@ local m_floor = math.floor
 
 local gemTooltip = require("Classes.GemTooltip")
 local toolTipText = "Prefix tag searches with a colon and exclude tags with a dash. e.g. :fire:lightning:-cold:area"
+
+-- 中文标签别名：宝石下拉支持 :火::法术: 这类中文标签过滤
+local ZH_TAG_KEYS = {
+	["火"] = "fire", ["火焰"] = "fire",
+	["冰"] = "cold", ["冰霜"] = "cold",
+	["电"] = "lightning", ["闪电"] = "lightning",
+	["混沌"] = "chaos", ["物理"] = "physical",
+	["法术"] = "spell", ["攻击"] = "attack",
+	["投射物"] = "projectile", ["投射"] = "projectile",
+	["范围"] = "area", ["近战"] = "melee",
+	["辅助"] = "support", ["主动"] = "grants_active_skill", ["主动技能"] = "grants_active_skill",
+	["光环"] = "aura", ["图腾"] = "totem", ["地雷"] = "mine", ["陷阱"] = "trap",
+	["召唤"] = "minion", ["召唤物"] = "minion", ["持续"] = "duration", ["引导"] = "channeling",
+	["暴击"] = "critical", ["力量"] = "strength", ["敏捷"] = "dexterity", ["智慧"] = "intelligence",
+}
+local function normalizeTag(tag)
+	return ZH_TAG_KEYS[tag] or tag
+end
+
+-- 名称匹配：查询含中文时把译文也作为匹配目标（原文仍保留，英文搜索不受影响）
+local function gemNameMatches(gemName, pattern, useChinese)
+	if (" " .. gemName:lower()):match(pattern) then
+		return true
+	end
+	if useChinese then
+		for _, variant in ipairs(I18n.SearchVariants(gemName)) do
+			if (" " .. variant):match(pattern) then
+				return true
+			end
+		end
+	end
+	return false
+end
 local imbuedTooltipText = "\"Socketed in\" item must be set in order to add an imbued support.\nOnly one imbued support is allowed per item."
 
 ---@class GemSelectControl: EditControl
@@ -26,7 +59,8 @@ local GemSelectClass = newClass("GemSelectControl", "EditControl")
 ---@param forceTooltip boolean
 ---@param imbued boolean
 function GemSelectClass:GemSelectControl(anchor, rect, skillsTab, index, changeFunc, forceTooltip, imbued)
-	self:EditControl(anchor, rect, nil, nil, "^ %a':-")
+	-- 放行非 ASCII 字节，否则中文输入法打出的字会被 EditControl 过滤掉
+	self:EditControl(anchor, rect, nil, nil, "%c")
 	self.controls.scrollBar = new("ScrollBarControl"):ScrollBarControl({ "TOPRIGHT", self, "TOPRIGHT" }, {-1, 0, 18, 0}, (self.height - 4) * 4)
 	self.controls.scrollBar.y = function()
 		local width, height = self:GetSize()
@@ -181,6 +215,7 @@ function GemSelectClass:BuildList(buf)
 
 		-- Search for gem name using increasingly broad search patterns
 		local lowerSearch = searchTerm:lower()
+		local useChinese = I18n.HasNonASCII(searchTerm)
 		local patternList = {
 			"^ " .. lowerSearch.."$", -- Exact match
 			"^" .. lowerSearch:gsub("%a", " %0%%l+") .. "$", -- Simple abbreviation ("CtF" -> "Cold to Fire")
@@ -190,13 +225,14 @@ function GemSelectClass:BuildList(buf)
 		for i, pattern in ipairs(patternList) do
 			local matchList = { }
 			for gemId, gemData in pairs(self.gems) do
-				if self:FilterSupport(gemId, gemData) and not added[gemId] and ((" "..gemData.name:lower()):match(pattern)) then
+				if self:FilterSupport(gemId, gemData) and not added[gemId] and gemNameMatches(gemData.name, pattern, useChinese) then
 					addThisGem = true
 					if #tagsList > 0 then
 						for _, tag in ipairs(tagsList) do
 							local tagName = tag:gsub("%s+", ""):lower()
 							local negateTag = tagName:sub(1, 1) == "-"
 							if negateTag then tagName = tagName:sub(2) end
+							tagName = normalizeTag(tagName)
 							if tagName == "active" then
 								tagName = "grants_active_skill"
 							elseif tagName == "int" then
@@ -226,16 +262,17 @@ function GemSelectClass:BuildList(buf)
 					-- This stanza is to support the original tag search
 					-- Name matching above failed, so lets use searchTerm to look for the tagName
 					-- aura:cold is now illogical and can't work (:aura:cold is the way to do it)
-					if searchTerm == "active" then
-						searchTerm = "grants_active_skill"
-					elseif searchTerm == "int" then
-						searchTerm = "intelligence"
-					elseif searchTerm == "str" then
-						searchTerm = "strength"
-					elseif searchTerm == "dex" then
-						searchTerm = "dexterity"
+					local tagSearch = normalizeTag(searchTerm:lower())
+					if tagSearch == "active" then
+						tagSearch = "grants_active_skill"
+					elseif tagSearch == "int" then
+						tagSearch = "intelligence"
+					elseif tagSearch == "str" then
+						tagSearch = "strength"
+					elseif tagSearch == "dex" then
+						tagSearch = "dexterity"
 					end
-					if self:FilterSupport(gemId, gemData) and not added[gemId] and gemData.tags[searchTerm:lower()] == true then
+					if self:FilterSupport(gemId, gemData) and not added[gemId] and gemData.tags[tagSearch] == true then
 						t_insert(matchList, gemId)
 						added[gemId] = true
 					end

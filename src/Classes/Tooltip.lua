@@ -149,6 +149,15 @@ end
 
 function TooltipClass:AddLine(size, text, font, modLine, background)
 	if text then
+		-- 简中汉化：跨两行 implicit 的续句已并入第一行完整译文，这里跳过，避免拆成两行。
+		if type(text) == "string" and _G.I18n and I18n.IsMergeContinuation and I18n.IsMergeContinuation(text) then
+			return
+		end
+		-- WrapString 会把长行拆成子串再绘制，hook 只能看到残缺文本；
+		-- 因此这里先翻译整串（含换行），再拆行，保证词典 key 能命中。
+		if type(text) == "string" and _G.I18n and I18n.T then
+			text = I18n.T(text)
+		end
 		local fontToUse
 		if main.showFlavourText then
 			fontToUse = font or "VAR"
@@ -685,3 +694,5 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 	end
 	return ttW, ttH
 end
+
+-- POB_ZH_SYNC: TOOLTIP_DONE

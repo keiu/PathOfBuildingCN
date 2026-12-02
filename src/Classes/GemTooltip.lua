@@ -173,7 +173,11 @@ local function addCommonGemInfo(tooltip, build, gemInstance, grantedEffect, addL
 		build:AddRequirementsToTooltip(tooltip, reqLevel, reqStr, reqDex, reqInt)
 	end
 	if grantedEffect.description then
-		tooltip:AddLine(fontSizeBig, colorCodes.GEM .. grantedEffect.description, "FONTIN SC")
+		local desc = grantedEffect.description
+		if _G.I18n and I18n.T then
+			desc = I18n.T(desc)
+		end
+		tooltip:AddLine(fontSizeBig, colorCodes.GEM .. desc, "FONTIN SC")
 	end
 	if build.data.describeStats then
 		tooltip:AddSeparator(10)
@@ -265,3 +269,5 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 end
 
 return GemTooltip
+
+-- POB_ZH_SYNC: GEM_TOOLTIP_DONE

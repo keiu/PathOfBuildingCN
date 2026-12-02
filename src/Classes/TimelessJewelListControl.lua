@@ -8,6 +8,11 @@ local m_random = math.random
 local m_min = math.min
 local m_max = math.max
 local t_concat = table.concat
+local t_insert = table.insert
+
+local function translateName(name)
+	return _G.I18n and _G.I18n.T and _G.I18n.T(name) or name
+end
 
 ---@class TimelessJewelListControl: ListControl
 local TimelessJewelListControlClass = newClass("TimelessJewelListControl", "ListControl")
@@ -312,9 +317,13 @@ function TimelessJewelListControlClass:AddValueTooltip(tooltip, index, data)
 		for legionId, desiredNode in pairs(self.sharedList.desiredNodes or {}) do
 			if self.list[index][legionId] then
 				if self.list[index][legionId].targetNodeNames and #self.list[index][legionId].targetNodeNames > 0 then
-					sortedNodeLists[desiredNode.desiredIdx] = "^7        " .. desiredNode.displayName .. ":\n^8                " .. t_concat(self.list[index][legionId].targetNodeNames, "\n                ")
+					local targetNames = { }
+					for _, name in ipairs(self.list[index][legionId].targetNodeNames) do
+						t_insert(targetNames, translateName(name))
+					end
+					sortedNodeLists[desiredNode.desiredIdx] = "^7        " .. translateName(desiredNode.displayName) .. ":\n^8                " .. t_concat(targetNames, "\n                ")
 				else
-					sortedNodeLists[desiredNode.desiredIdx] = "^7        " .. desiredNode.displayName .. ":\n^8                None"
+					sortedNodeLists[desiredNode.desiredIdx] = "^7        " .. translateName(desiredNode.displayName) .. ":\n^8                None"
 				end
 			end
 		end
