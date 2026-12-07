@@ -641,6 +641,12 @@ ENTRIES.setdefault('TabExtras.lua', {}).update({
     'Holy Strike: Count skill damage once': '神圣打击：技能伤害只计算一次',
 })
 
+# 2026-12-07 涂油/物品库筛选结果为空时的提示（原为英文）
+ENTRIES.setdefault('Common.lua', {}).update({
+    'No notables found that match those filters.': '未找到符合这些筛选条件的关键天赋。',
+    'No items found that match those filters.': '未找到符合这些筛选条件的物品。',
+})
+
 
 if __name__ == "__main__":
     sys.exit(main())

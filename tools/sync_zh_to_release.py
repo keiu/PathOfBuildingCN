@@ -479,6 +479,7 @@ DIRECT_COPY = [
     "Classes/GemSelectControl.lua",   # 宝石中文搜索
     "Classes/PassiveTreeView.lua",    # 天赋中文搜索
     "Classes/ItemDBControl.lua",      # 物品中文搜索
+    "Classes/NotableDBControl.lua",   # 涂油弹窗关键天赋中文搜索
     "Classes/TimelessJewelListControl.lua",  # 永恒珠宝搜索结果 tooltip 词条翻译
     "Classes/CompareBuySimilar.lua",  # 买同款窗口汉化 + PC国服交易站链接
 ]
