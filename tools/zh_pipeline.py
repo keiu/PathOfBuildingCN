@@ -58,6 +58,7 @@ SRC_DESCRIPTIONS: dict[str, str] = {
     "Classes/ItemDBControl.lua": "物品库中文搜索：反查词典英文 key 再过滤 item.name",
     "Classes/TimelessJewelListControl.lua": "永恒珠宝结果 tooltip 逐段翻译，补 t_insert 局部声明",
     "Classes/CompareBuySimilar.lua": "买同款窗口汉化；Realm 增加 PC国服，国际服链接保持不变",
+    "Classes/TreeTab.lua": "永恒珠宝搜索弹窗 Realm 增加 PC国服，打开交易链接跳转国服交易站",
 }
 
 DICT_DESCRIPTIONS: dict[str, str] = {
@@ -267,6 +268,9 @@ def check_sources() -> bool:
     sync_text = (TOOLS / "sync_zh_to_release.py").read_text(encoding="utf-8")
     hit = "Classes/CompareBuySimilar.lua" in sync_text
     print(f"{'OK  ' if hit else 'FAIL'} sync_zh_to_release.py: CompareBuySimilar 在 DIRECT_COPY/守卫名单")
+    ok &= hit
+    hit = "Classes/TreeTab.lua" in sync_text
+    print(f"{'OK  ' if hit else 'FAIL'} sync_zh_to_release.py: TreeTab 在 DIRECT_COPY/守卫名单")
     ok &= hit
     return ok
 

@@ -2640,4 +2640,17 @@ return {
 	["Skin of the Lords"] = "君主之肤",
 	["Impossible Escape"] = "无所遁形",
 	["Pearl of Tsoatha"] = "深水遗迹之珠",
+	["Bound by Destiny, Prismatic Jewel"] = "命运的拘束，三相珠宝",
+	["Bound by Destiny"] = "命运的拘束",
+	-- 手工修正（zh_apply_corrections.py，勿手改；改上方 ENTRIES）
+	["Forbidden Flame, Crimson Jewel"] = "禁断之火，赤红珠宝",
+	["Forbidden Flame"] = "禁断之火",
+	["Forbidden Flesh, Cobalt Jewel"] = "禁断之肉，钴蓝珠宝",
+	["Forbidden Flesh"] = "禁断之肉",
+	["That Which Was Taken, Crimson Jewel"] = "剥夺之念，赤红珠宝",
+	["That Which Was Taken"] = "剥夺之念",
+	["Watcher's Eye, Prismatic Jewel"] = "守望之眼，三相珠宝",
+	["Watcher's Eye"] = "守望之眼",
+	["Sublime Vision, Prismatic Jewel"] = "崇高愿景，三相珠宝",
+	["Sublime Vision"] = "崇高愿景",
 }

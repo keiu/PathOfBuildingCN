@@ -57,12 +57,13 @@
 | `Classes/GemSelectControl.lua` | 宝石选择支持中文搜索（中文反查英文 key） |
 | `Classes/GemTooltip.lua` | 宝石 description 绘制前翻译，解决换行描述不生效 |
 | `Classes/ItemDBControl.lua` | 物品库中文搜索：反查词典英文 key 再过滤 item.name |
-| `Classes/NotableDBControl.lua` | 涂油弹窗关键天赋中文搜索：原文+译文一起比对，修复中文查询无结果 |
+| `Classes/NotableDBControl.lua` | 汉化相关修改 |
 | `Classes/PassiveTreeView.lua` | 天赋树中文搜索匹配修复（布尔判断与大小写查询） |
 | `Classes/SkillListControl.lua` | 技能组标签按逗号拆分逐段翻译，保留分隔符与状态标记 |
 | `Classes/SkillsTab.lua` | 技能提示框静态片段与技能名逐段 tr() 翻译 |
 | `Classes/TimelessJewelListControl.lua` | 永恒珠宝结果 tooltip 逐段翻译，补 t_insert 局部声明 |
 | `Classes/Tooltip.lua` | AddLine 对含换行的整串文本先翻译，避免拆行后漏译 |
+| `Classes/TreeTab.lua` | 永恒珠宝搜索弹窗 Realm 增加 PC国服，打开交易链接跳转国服交易站 |
 | `Launch.lua` | 启动时尽早载入 I18n 模块，确保在其它模块绘制前装好 hook |
 | `Modules/AddImplicitPopup.lua` | 添加基底弹窗缺少 data.itemMods 时的 nil 守卫，避免崩溃 |
 | `Modules/StatDescriber.lua` | 词缀描述在 gsub 前先经 I18n.T 翻译 |
