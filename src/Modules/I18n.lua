@@ -487,6 +487,8 @@ local BASE_LABELS = {
 	["Attacks per Second:"] = "每秒攻击次数：",
 	["Weapon Range:"] = "武器范围：",
 	["Requires"] = "需要",
+	["Requires Class"] = "职业需求",
+	["Limited to:"] = "仅限：",
 	["Level"] = "等级",
 	["Str"] = "力量", ["Str,"] = "力量,",
 	["Dex"] = "敏捷", ["Dex,"] = "敏捷,",
@@ -519,6 +521,13 @@ local function translateBaseLine(s)
 		end
 		return prefix .. text
 	end)
+	-- "Requires Class <colored name>"：灰色 label 已翻，后面带颜色的职业名也要翻。
+	if s:find("Requires Class ", 1, true) then
+		out = out:gsub("(%^x%x%x%x%x%x%x)(%a+)", function(prefix, name)
+			local zh = dict[name]
+			if zh then return prefix .. zh end
+		end)
+	end
 	if changed then return out end
 	return nil
 end
@@ -534,10 +543,11 @@ local function translateCompareLine(s)
 	local plen = prefixLen(s)
 	local prefix, body = s:sub(1, plen), s:sub(plen + 1)
 	-- 匹配：[+/-]数字 标签 [ (百分比)]
-	local val, label, pct = body:match("^([%+%-]?%d+%.?%d*)%s+(.-)%s+(%([%+%-]?%d+%.?%d*%%%))$")
+	-- 数值允许千位逗号（如 -134,102.5），否则装备比较行的标签无法命中词典。
+	local val, label, pct = body:match("^([%+%-]?[%d,]+%.?%d*%%?)%s+(.-)%s+(%([%+%-]?[%d,]+%.?%d*%%%))$")
 	if not (val and label) then
 		-- 无百分比后缀的形式
-		val, label = body:match("^([%+%-]?%d+%.?%d*)%s+(.+)$")
+		val, label = body:match("^([%+%-]?[%d,]+%.?%d*%%?)%s+(.+)$")
 	end
 	if not (val and label) then return nil end
 	local zh = dict[label]
@@ -980,8 +990,15 @@ function I18n.T(s)
 			if hasReset then inner = inner:sub(1, -3) end
 			local plen = prefixLen(inner)
 			local prefix, name = inner:sub(1, plen), inner:sub(plen + 1)
-			local zh = dict[name] or numericTemplate(name) or name
-			out = "（替换 " .. prefix .. zh .. (hasReset and "^7" or "") .. "）"
+			local zh = dict[name] or numericTemplate(name)
+			if not zh then
+				-- "Item, Crimson Jewel" 这类被替换物品名：逐段命中词典后拼回。
+				local head, tail = name:match("^(.-),%s*(.+)$")
+				if head and tail and dict[head] and dict[tail] then
+					zh = dict[head] .. "，" .. dict[tail]
+				end
+			end
+			out = "（替换 " .. prefix .. (zh or name) .. (hasReset and "^7" or "") .. "）"
 		end
 	end
 	-- 2.682) Gem tooltip 标签行：等级/消耗/攻击速度/品质来源等，数值与颜色码保留。

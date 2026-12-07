@@ -19,6 +19,12 @@ local s_format = string.format
 local tradeHelpers = require("Classes.TradeHelpers")
 local dkjson = require "dkjson"
 
+-- 简中汉化：永恒珠宝搜索弹窗的「打开交易链接」支持 PC 国服交易站。
+-- 与买同款窗口一致：选中「PC国服」时只换 host，赛季名沿用所选联赛，
+-- 国服不加 realm 段；其余 realm 保持国际服原样。
+local CN_TRADE_HOST = "https://poe.game.qq.com/trade/search"
+local CN_REALM_DISPLAY = "PC国服"
+
 ---@class TreeTab: ControlHost
 local TreeTabClass = newClass("TreeTab", "ControlHost")
 
@@ -2326,8 +2332,12 @@ function TreeTabClass:FindTimelessJewel()
 			end
 		end
 
-		local url = self.tradeQueryRequests:buildUrl("https://www.pathofexile.com/trade/search",
-			controls.realmSelection:GetSelValue():lower(), controls.searchTradeLeagueSelect:GetSelValue(),
+		local realmValue = controls.realmSelection:GetSelValue()
+		local isCN = (realmValue == CN_REALM_DISPLAY)
+		local realm = isCN and "pc" or realmValue:lower()
+		local url = self.tradeQueryRequests:buildUrl(
+			isCN and CN_TRADE_HOST or "https://www.pathofexile.com/trade/search",
+			realm, controls.searchTradeLeagueSelect:GetSelValue(),
 			tradeHelpers.B64GzipEncode(dkjson.encode(search)))
 		OpenURL(url)
 		Copy(url)
@@ -2352,12 +2362,14 @@ function TreeTabClass:FindTimelessJewel()
 		{ -labelSpacing, 0, 0, labelHeight }, "^7League:")
 	-- Realm selection
 	self.realmList = {
-		"PC", "Sony", "Xbox"
+		"PC", CN_REALM_DISPLAY, "Sony", "Xbox"
 	}
 	controls.realmSelection = new("DropDownControl"):DropDownControl({ "BOTTOMLEFT", controls.searchTradeLeagueSelect, "TOPLEFT" },
-		{ 0, -rowSpacing, 50, buttonHeight }, self.realmList, nil)
+		{ 0, -rowSpacing, 76, buttonHeight }, self.realmList, nil)
 	local function updateLeagues()
-		local currentRealmId = controls.realmSelection:GetSelValue():lower()
+		local realmValue = controls.realmSelection:GetSelValue()
+		-- 国服交易站没有独立的联赛 API，沿用 pc 的联赛列表（与买同款窗口一致）
+		local currentRealmId = (realmValue == CN_REALM_DISPLAY) and "pc" or realmValue:lower()
 		if self.tradeLeaguesList[currentRealmId] == nil then self.tradeLeaguesList[currentRealmId] = {} end
 		local leagueList = self.tradeLeaguesList[currentRealmId]
 		if leagueList and #leagueList > 0 then

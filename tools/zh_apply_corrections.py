@@ -647,6 +647,38 @@ ENTRIES.setdefault('Common.lua', {}).update({
     'No items found that match those filters.': '未找到符合这些筛选条件的物品。',
 })
 
+# 2026-12-07 珠宝弹窗：物品名、UI 标签、风味文本（poedb 国服 / cn 目录）
+ENTRIES.setdefault('Common.lua', {}).update({
+    'Modifier sorting:': '修饰词排序：',
+    'Explicit:': '明示词缀：',
+    'Explicit': '明示词缀',
+})
+ENTRIES.setdefault('Uniques.lua', {}).update({
+    'Forbidden Flame, Crimson Jewel': '禁断之火，赤红珠宝',
+    'Forbidden Flame': '禁断之火',
+    'Forbidden Flesh, Cobalt Jewel': '禁断之肉，钴蓝珠宝',
+    'Forbidden Flesh': '禁断之肉',
+    "That Which Was Taken, Crimson Jewel": '剥夺之念，赤红珠宝',
+    'That Which Was Taken': '剥夺之念',
+    "Watcher's Eye, Prismatic Jewel": '守望之眼，三相珠宝',
+    "Watcher's Eye": '守望之眼',
+    'Sublime Vision, Prismatic Jewel': '崇高愿景，三相珠宝',
+    'Sublime Vision': '崇高愿景',
+})
+ENTRIES.setdefault('flavour.lua', {}).update({
+    'The minds of those studied utterly by the Cleansing Fire': '被洁净之火彻底看透的人',
+    'continue to think and dream and beg for silence...': '还在继续做梦，祈求平安……',
+    'The bodies of those wholly subsumed by the Tangle': '被纠缠之主包裹的肉体们',
+    'continue to merge and mutate and cry out for release...': '在永无止尽的融合中哭喊着救命……',
+    'One by one, they stood their ground against a creature': '他们一个又一个地挺身而出，',
+    'they had no hope of understanding, let alone defeating,': '与他们无从理解更无从对抗的怪物战斗，',
+    'and one by one, they became a part of it.': '然后前赴后继地成为怪物的一份子。',
+    # 无所遁形（Impossible Escape），poedb 中文页
+    'She was the last of countless progeny bred to test the limits of limitless power.': '她是最后一批被培养来测试无限之力的人选。',
+    'In the cosmic prison of her birth, her siblings fought each other to the death': '在她出生的洪荒监狱里，她的兄弟姐妹为争夺霸权',
+    'for supremacy. She alone reached her limit... and broke through.': '战斗至死。但只有她达到了极限……并完成了突破。',
+})
+
 
 if __name__ == "__main__":
     sys.exit(main())

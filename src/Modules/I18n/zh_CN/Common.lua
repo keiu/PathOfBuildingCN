@@ -161,4 +161,7 @@ return {
 	-- 手工修正（zh_apply_corrections.py，勿手改；改上方 ENTRIES）
 	["No notables found that match those filters."] = "未找到符合这些筛选条件的关键天赋。",
 	["No items found that match those filters."] = "未找到符合这些筛选条件的物品。",
+	["Modifier sorting:"] = "修饰词排序：",
+	["Explicit:"] = "明示词缀：",
+	["Explicit"] = "明示词缀",
 }

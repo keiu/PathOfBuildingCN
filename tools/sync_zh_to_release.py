@@ -426,6 +426,7 @@ local ZH_MANAGED_FILES = {
 	["Classes/ItemDBControl.lua"] = true,
 	["Classes/TimelessJewelListControl.lua"] = true,
 	["Classes/CompareBuySimilar.lua"] = true,
+	["Classes/TreeTab.lua"] = true,
 	["SimpleGraphic.dll"] = true,
 }
 local function zhManagedFile(name)
@@ -482,6 +483,7 @@ DIRECT_COPY = [
     "Classes/NotableDBControl.lua",   # 涂油弹窗关键天赋中文搜索
     "Classes/TimelessJewelListControl.lua",  # 永恒珠宝搜索结果 tooltip 词条翻译
     "Classes/CompareBuySimilar.lua",  # 买同款窗口汉化 + PC国服交易站链接
+    "Classes/TreeTab.lua",  # 永恒珠宝搜索弹窗 PC国服交易链接
 ]
 
 
@@ -556,6 +558,11 @@ def verify(repo: Path, release: Path) -> bool:
         same = p.exists() and src.exists() and sha256(p) == sha256(src)
         log(f"{'OK  ' if same else 'FAIL'} 直接复制: {rel}")
         ok &= same
+
+    uc_text = read_text(release / "UpdateCheck.lua") if (release / "UpdateCheck.lua").exists() else ""
+    tree_protected = '\t["Classes/TreeTab.lua"] = true,' in uc_text
+    log(f"{'OK  ' if tree_protected else 'FAIL'} 更新保护: Classes/TreeTab.lua")
+    ok &= tree_protected
 
     release_dll = release / "SimpleGraphic.dll"
     runtime_dll = repo / "runtime/SimpleGraphic.dll"
@@ -715,6 +722,24 @@ def main() -> int:
                     write_text(tooltip_path, tt_upgraded)
                     log("[升级] Classes/Tooltip.lua 整行翻译块（拆行前翻译）")
                 changed += 1
+
+    # 2c) 增量升级 UpdateCheck.lua 的汉化文件保护名单。
+    #     旧补丁已有哨兵会让 apply_patch 跳过，因此这里按锚点补行，且幂等。
+    update_check_path = release / "UpdateCheck.lua"
+    if update_check_path.exists():
+        uc = read_text(update_check_path)
+        old_line = '\t["Classes/CompareBuySimilar.lua"] = true,\n'
+        new_line = old_line + '\t["Classes/TreeTab.lua"] = true,\n'
+        if old_line in uc and new_line not in uc:
+            uc_upgraded = uc.replace(old_line, new_line, 1)
+            if DRY_RUN:
+                log("[dry-run] 将升级 UpdateCheck.lua 保护名单（TreeTab.lua）")
+            else:
+                backup.add(Path("UpdateCheck.lua"))
+                write_text(update_check_path, uc_upgraded)
+                log("[升级] UpdateCheck.lua 保护名单加入 Classes/TreeTab.lua")
+            changed += 1
+            uc = uc_upgraded
 
     # 3) 补丁版引擎 + 依赖 DLL + 中文字体
     for dll in sorted((repo / "runtime").glob("*.dll")):
