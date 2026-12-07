@@ -18,6 +18,20 @@ local function IsAnointableNode(node)
 	return node.recipe and #node.recipe >= 1
 end
 
+-- 中文搜索：过滤逻辑拿到的是英文源数据，而译文只在绘制层生成，
+-- 直接输入中文会匹配不到。与 ItemDBControl 保持一致：中文查询把原文和译文
+-- 一起作为匹配目标，英文查询仍走原来的 Lua 模式匹配。
+local function notableMatches(text, searchStr, useChinese)
+	if not text then return false end
+	if useChinese then
+		return I18n.MatchChineseSearch(text, searchStr)
+	end
+	local pattern = searchStr:gsub("[%-%.%+%[%]%$%^%%%?%*]", "%%%0")
+	local err, match = PCall(string.matchOrPattern, text:lower(), pattern)
+
+	return not err and match or false
+end
+
 ---@class NotableDBControl : ListControl
 local NotableDBClass = newClass("NotableDBControl", "ListControl")
 
@@ -56,20 +70,19 @@ function NotableDBClass:DoesNotableMatchFilters(node)
 		return false
 	end
 
-	local searchStr = self.controls.search.buf:lower():gsub("[%-%.%+%[%]%$%^%%%?%*]", "%%%0")
+	local searchStr = self.controls.search.buf:lower()
 	if searchStr:match("%S") then
+		local useChinese = I18n.HasNonASCII(searchStr)
 		local found = false
 		local mode = self.controls.searchMode.selIndex
 		if mode == 1 or mode == 2 then
-			local err, match = PCall(string.matchOrPattern, node.dn:lower(), searchStr)
-			if not err and match then
+			if notableMatches(node.dn, searchStr, useChinese) then
 				found = true
 			end
 		end
 		if mode == 1 or mode == 3 then
 			for _, line in ipairs(node.sd) do
-				local err, match = PCall(string.matchOrPattern, line:lower(), searchStr)
-				if not err and match then
+				if notableMatches(line, searchStr, useChinese) then
 					found = true
 					break
 				end

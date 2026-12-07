@@ -57,6 +57,7 @@
 | `Classes/GemSelectControl.lua` | 宝石选择支持中文搜索（中文反查英文 key） |
 | `Classes/GemTooltip.lua` | 宝石 description 绘制前翻译，解决换行描述不生效 |
 | `Classes/ItemDBControl.lua` | 物品库中文搜索：反查词典英文 key 再过滤 item.name |
+| `Classes/NotableDBControl.lua` | 涂油弹窗关键天赋中文搜索：原文+译文一起比对，修复中文查询无结果 |
 | `Classes/PassiveTreeView.lua` | 天赋树中文搜索匹配修复（布尔判断与大小写查询） |
 | `Classes/SkillListControl.lua` | 技能组标签按逗号拆分逐段翻译，保留分隔符与状态标记 |
 | `Classes/SkillsTab.lua` | 技能提示框静态片段与技能名逐段 tr() 翻译 |
