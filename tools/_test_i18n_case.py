@@ -44,6 +44,44 @@ cases.extend([
      '战斗至死。但只有她达到了极限……并完成了突破。'),
 ])
 
+# 2026-12-08 Grants Level 类词缀：截图中 Grants Level 25 Blight 未译，
+# 系统排查后补齐全部 32 条真实漏译，逐条验证不得回退为英文。
+grants_cases = [
+    ('Grants Level 1 Icestorm', '赋予 1 级冰风暴'),
+    ('Grants Level 1 Petrification Statue', '赋予 1 级召唤石化雕像'),
+    ('Grants Level 15 Blood Offering', '赋予 15 级血脉奉献'),
+    ('Grants Level 15 Envy', '赋予 15 级嫉妒'),
+    ('Grants Level 20 Approaching Flames', '赋予 20 级烈焰之触'),
+    ('Grants Level 20 Aspect of the Avian', '赋予 20 级鸟之势'),
+    ('Grants Level 20 Aspect of the Cat', '赋予 20 级猫之势'),
+    ('Grants Level 20 Aspect of the Crab', '赋予 20 级蟹之势'),
+    ('Grants Level 20 Aspect of the Spider', '赋予 20 级蛛之势'),
+    ('Grants Level 20 Brandsurge', '赋予 20 级烙印喷涌'),
+    ('Grants Level 20 Death Wish', '赋予 20 级死亡之愿'),
+    ("Grants Level 20 Doryani's Touch", '赋予 20 级多里亚尼之触'),
+    ('Grants Level 20 Gluttony of Elements', '赋予 20 级元素之愈'),
+    ('Grants Level 20 Illusory Warp', '赋予 20 级幻象传送'),
+    ('Grants Level 20 Savage Barnacle', '赋予 20 级凶猛藤壶'),
+    ('Grants Level 20 Summon Bestial Rhoa', '赋予 20 级召唤兽化恐喙鸟'),
+    ('Grants Level 20 Summon Bestial Snake', '赋予 20 级召唤兽化巨蛇'),
+    ('Grants Level 20 Summon Bestial Ursa', '赋予 20 级召唤兽化之爪'),
+    ("Grants Level 20 Summon Doedre's Effigy Skill", '赋予 20 级召唤德瑞的塑像'),
+    ('Grants Level 20 Summon Shaper Memory', '赋予 20 级召唤塑界者的记忆'),
+    ('Grants Level 20 Thirst for Blood', '赋予 20 级鲜血渴求'),
+    ('Grants Level 20 Unhinge', '赋予 20 级精神失常'),
+    ("Grants Level 20 Witchhunter's Pyre", '赋予 20 级猎巫者之火'),
+    ('Grants Level 22 Blight', '赋予 22 级枯萎'),
+    ('Grants Level 22 Wintertide Brand', '赋予 22 级冬潮烙印'),
+    ('Grants Level 25 Blight', '赋予 25 级枯萎'),
+    ('Grants Level 25 Wintertide Brand', '赋予 25 级冬潮烙印'),
+    ('Grants Level 30 Herald of the Hive', '赋予 30 级虫群之捷'),
+    ('Grants Level 30 Purity of Fire', '赋予 30 级火焰净化'),
+    ('Grants Level 30 Purity of Ice', '赋予 30 级冰霜净化'),
+    ('Grants Level 30 Purity of Lightning', '赋予 30 级闪电净化'),
+    ('Grants Level 30 Will of the Lords', '赋予 30 级君主意志'),
+]
+cases.extend(grants_cases)
+
 failed = 0
 for src, expected in cases:
     actual = lua.execute('return I18n.T(...)', src)

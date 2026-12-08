@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -679,6 +680,75 @@ ENTRIES.setdefault('flavour.lua', {}).update({
     'for supremacy. She alone reached her limit... and broke through.': '战斗至死。但只有她达到了极限……并完成了突破。',
 })
 
+# 2026-12-08 截图反馈「相生相克（Allelopathy）」手套 Grants Level 25 Blight 未译。
+# 系统排查 src/Data/Uniques 中所有 `Grants Level <n> <skill>` 词缀，共 32 条真实漏译
+# （其余由 {0} 数值模板命中）。技能译名来源优先级：cn/statDescriptions.csv 官方 >
+# src/Modules/I18n/zh_CN 现有词条 > cn 目录术语；Savage Barnacle 沿用「藤壶」、
+# Witchhunter's Pyre 沿用 ConfigOptions.lua 的「猎巫者之火」。
+ENTRIES.setdefault('StatDescriptionsMain.lua', {}).update({
+    'Grants Level 1 Icestorm': '赋予 1 级冰风暴',
+    'Grants Level 1 Petrification Statue': '赋予 1 级召唤石化雕像',
+    'Grants Level 15 Blood Offering': '赋予 15 级血脉奉献',
+    'Grants Level 15 Envy': '赋予 15 级嫉妒',
+    'Grants Level 20 Approaching Flames': '赋予 20 级烈焰之触',
+    'Grants Level 20 Aspect of the Avian': '赋予 20 级鸟之势',
+    'Grants Level 20 Aspect of the Cat': '赋予 20 级猫之势',
+    'Grants Level 20 Aspect of the Crab': '赋予 20 级蟹之势',
+    'Grants Level 20 Aspect of the Spider': '赋予 20 级蛛之势',
+    'Grants Level 20 Brandsurge': '赋予 20 级烙印喷涌',
+    'Grants Level 20 Death Wish': '赋予 20 级死亡之愿',
+    'Grants Level 20 Doryani\'s Touch': '赋予 20 级多里亚尼之触',
+    'Grants Level 20 Gluttony of Elements': '赋予 20 级元素之愈',
+    'Grants Level 20 Illusory Warp': '赋予 20 级幻象传送',
+    'Grants Level 20 Savage Barnacle': '赋予 20 级凶猛藤壶',
+    'Grants Level 20 Summon Bestial Rhoa': '赋予 20 级召唤兽化恐喙鸟',
+    'Grants Level 20 Summon Bestial Snake': '赋予 20 级召唤兽化巨蛇',
+    'Grants Level 20 Summon Bestial Ursa': '赋予 20 级召唤兽化之爪',
+    'Grants Level 20 Summon Doedre\'s Effigy Skill': '赋予 20 级召唤德瑞的塑像',
+    'Grants Level 20 Summon Shaper Memory': '赋予 20 级召唤塑界者的记忆',
+    'Grants Level 20 Thirst for Blood': '赋予 20 级鲜血渴求',
+    'Grants Level 20 Unhinge': '赋予 20 级精神失常',
+    'Grants Level 20 Witchhunter\'s Pyre': '赋予 20 级猎巫者之火',
+    'Grants Level 22 Blight': '赋予 22 级枯萎',
+    'Grants Level 22 Wintertide Brand': '赋予 22 级冬潮烙印',
+    'Grants Level 25 Blight': '赋予 25 级枯萎',
+    'Grants Level 25 Wintertide Brand': '赋予 25 级冬潮烙印',
+    'Grants Level 30 Herald of the Hive': '赋予 30 级虫群之捷',
+    'Grants Level 30 Purity of Fire': '赋予 30 级火焰净化',
+    'Grants Level 30 Purity of Ice': '赋予 30 级冰霜净化',
+    'Grants Level 30 Purity of Lightning': '赋予 30 级闪电净化',
+    'Grants Level 30 Will of the Lords': '赋予 30 级君主意志',
+})
+
+
+# ---------------------------------------------------------------------------
+# 2026-12-08：B 类（部分未译）词典条目，按 cn/ 官方 CSV 逐行修正。
+# 清单由 tools/fix_b_from_cn.py 生成；用 setdefault 以免覆盖后续人工校对。
+# ---------------------------------------------------------------------------
+_CN_FIX_FILE = Path(__file__).resolve().parent / "data" / "b_cn_corrections.json"
+if _CN_FIX_FILE.exists():
+    _cn_fixes = json.loads(_CN_FIX_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _cn_fixes.items():
+        _target = ENTRIES.setdefault(_filename, {})
+        for _key, _value in _entries.items():
+            _target.setdefault(_key, _value)
+
+# 2026-12-08：按国服异界天赋树（fullscreen-atlas-skill-tree）官方译文修正 B 类。
+_ATLAS_FIX_FILE = Path(__file__).resolve().parent / "data" / "b_atlas_corrections.json"
+if _ATLAS_FIX_FILE.exists():
+    _atlas_fixes = json.loads(_ATLAS_FIX_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _atlas_fixes.items():
+        _target = ENTRIES.setdefault(_filename, {})
+        for _key, _value in _entries.items():
+            _target.setdefault(_key, _value)
+
+# 2026-12-08：用户提供的 cn/untranslated.csv 译文，修正 B 类残余（A/C 类不动）。
+# 清单由 tools/fix_b_from_untranslated_csv.py 生成，优先级高于前述自动修正。
+_UNTRANSLATED_FIX_FILE = Path(__file__).resolve().parent / "data" / "b_untranslated_csv_corrections.json"
+if _UNTRANSLATED_FIX_FILE.exists():
+    _untranslated_fixes = json.loads(_UNTRANSLATED_FIX_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _untranslated_fixes.items():
+        ENTRIES.setdefault(_filename, {}).update(_entries)
 
 if __name__ == "__main__":
     sys.exit(main())
