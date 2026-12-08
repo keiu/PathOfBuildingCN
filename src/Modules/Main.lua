@@ -100,6 +100,7 @@ function main:Init()
 	end
 
 	self.buildSortMode = "NAME"
+	self.locale = "zh_CN"  -- 简中汉化：界面语言（重启后生效）
 	self.connectionProtocol = 0
 	self.nodePowerTheme = "RED/BLUE"
 	self.colorPositive = defaultColorCodes.POSITIVE
@@ -600,6 +601,10 @@ function main:LoadSettings(ignoreBuild)
 				if node.attrib.nodePowerTheme then
 					self.nodePowerTheme = node.attrib.nodePowerTheme
 				end
+				-- 简中汉化：界面语言（重启生效）
+				if node.attrib.locale then
+					self.locale = node.attrib.locale
+				end
 				if node.attrib.colorPositive then
 					updateColorCode("POSITIVE", node.attrib.colorPositive)
 					self.colorPositive = node.attrib.colorPositive
@@ -797,6 +802,7 @@ function main:SaveSettings()
 		proxyURL = launch.proxyURL,
 		buildPath = (self.buildPath ~= self.defaultBuildPath and self.buildPath or nil),
 		nodePowerTheme = self.nodePowerTheme,
+		locale = self.locale,
 		colorPositive = self.colorPositive,
 		colorNegative = self.colorNegative,
 		colorHighlight = self.colorHighlight,
@@ -884,6 +890,7 @@ function main:OpenOptionsPopup(savedState)
 	-- NOTE: update both this and the `controls.cancel` section below, when adding new options
 	savedState = savedState or {
 		nodePowerTheme = self.nodePowerTheme,
+		locale = self.locale,
 		colorPositive = self.colorPositive,
 		colorNegative = self.colorNegative,
 		colorHighlight = self.colorHighlight,
@@ -949,6 +956,19 @@ function main:OpenOptionsPopup(savedState)
 	local defaultLabelPlacementX = columnWidth*0.45
 
 	drawSectionHeader("app", "Application options")
+
+	-- 简中汉化：界面语言选择（重启后生效）
+	controls.locale = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, {
+		{ label = "中文", locale = "zh_CN" },
+		{ label = "English", locale = "en_US" },
+	}, function(index, value)
+		self.locale = value.locale
+	end)
+	controls.localeLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.locale, "LEFT" }, { defaultLabelSpacingPx, 0, 0, 16 }, "^7Interface Language (restart required):")
+	controls.locale.tooltipText = "Changes the interface language. Restart Path of Building for the change to take effect."
+	controls.locale:SelByValue(self.locale, "locale")
+
+	nextRow()
 
 	controls.connectionProtocol = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, {
 		{ label = "Auto", protocol = 0 },
@@ -1242,6 +1262,7 @@ function main:OpenOptionsPopup(savedState)
 	end)
 	controls.cancel = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, {45, -10, 80, 20}, "Cancel", function()
 		self.nodePowerTheme = savedState.nodePowerTheme
+		self.locale = savedState.locale
 		self.colorPositive = savedState.colorPositive
 		updateColorCode("POSITIVE", self.colorPositive)
 		self.colorNegative = savedState.colorNegative
