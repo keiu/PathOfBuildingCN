@@ -65,6 +65,7 @@ ENTRIES: dict[str, dict[str, str]] = {
         "Show tooltip for unsupported mods :": "显示不支持词缀的提示:",
         "Invert slider scroll direction:": "反转滑块滚动方向:",
         "Disable Dev AutoSave:": "禁用开发版自动保存:",
+        "Any Item": "任意物品",
         "Corrupt...": "腐化...",
         "Corrupt": "腐化",
         "Buy similar": "买同款",
@@ -672,6 +673,12 @@ ENTRIES.setdefault('Common.lua', {}).update({
     'Modifier sorting:': '修饰词排序：',
     'Explicit:': '明示词缀：',
     'Explicit': '明示词缀',
+    # 星团珠宝词缀下拉：范围值被 ItemsTab 压成 # / %% 后显示的静态形式。
+    'Added Passives:': '添加的天赋：',
+    'Added Small Passive Skills also grant: +# to Maximum Energy Shield': '增加的小天赋还获得：+# 最大能量护盾',
+    'Added Small Passive Skills also grant: +# to Maximum Life': '增加的小天赋还获得：+# 最大生命',
+    'Added Small Passive Skills also grant: +# to Maximum Mana': '增加的小天赋还获得：+# 最大魔力',
+    'Added Small Passive Skills have %% increased Effect': '增加的小天赋效果提高 %%',
 })
 ENTRIES.setdefault('Uniques.lua', {}).update({
     'Forbidden Flame, Crimson Jewel': '禁断之火，赤红珠宝',
@@ -767,6 +774,36 @@ _UNTRANSLATED_FIX_FILE = Path(__file__).resolve().parent / "data" / "b_untransla
 if _UNTRANSLATED_FIX_FILE.exists():
     _untranslated_fixes = json.loads(_UNTRANSLATED_FIX_FILE.read_text(encoding="utf-8"))
     for _filename, _entries in _untranslated_fixes.items():
+        ENTRIES.setdefault(_filename, {}).update(_entries)
+
+# 2026-12-08：Doryani's Invitation 变体名（截图反馈）。药剂名沿用 Bases.lua 官方译名。
+# 仅写 Variant: 前缀 key，避免 Armour/Physical Damage 等通用词污染全局翻译。
+ENTRIES.setdefault('unique_mods.lua', {}).update({
+    'Variant: Physical Damage': '物理伤害',
+    'Variant: Fire Damage': '火焰伤害',
+    'Variant: Cold Damage': '冰霜伤害',
+    'Variant: Lightning Damage': '闪电伤害',
+    'Variant: Fire Resistance': '火焰抗性',
+    'Variant: Cold Resistance': '冰霜抗性',
+    'Variant: Lightning Resistance': '闪电抗性',
+    'Variant: Armour': '护甲',
+    'Variant: Physical Leech': '物理吸取',
+    'Variant: Fire Leech': '火焰吸取',
+    'Variant: Cold Leech': '冰霜吸取',
+    'Variant: Lightning Leech': '闪电吸取',
+    'Variant: Granite Flask Effect': '坚岩药剂效果',
+    'Variant: Ruby Flask Effect': '红玉药剂效果',
+    'Variant: Sapphire Flask Effect': '蓝玉药剂效果',
+    'Variant: Topaz Flask Effect': '黄玉药剂效果',
+})
+
+# 2026-12-08：批量补齐其余未译 Unique 变体（567 条）。
+# 清单由 tools/fix_variants.py 生成，术语取自 cn 目录 / 国服天赋树缓存 / 现有词典。
+# 与人工变体译文（上方 16 条）无重叠；用 update 以便修订术语后重跑可覆盖旧值。
+_VARIANT_FIX_FILE = Path(__file__).resolve().parent / "data" / "variant_corrections.json"
+if _VARIANT_FIX_FILE.exists():
+    _variant_fixes = json.loads(_VARIANT_FIX_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _variant_fixes.items():
         ENTRIES.setdefault(_filename, {}).update(_entries)
 
 if __name__ == "__main__":

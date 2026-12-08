@@ -182,4 +182,10 @@ return {
 	["Show tooltip for unsupported mods :"] = "显示不支持词缀的提示:",
 	["Invert slider scroll direction:"] = "反转滑块滚动方向:",
 	["Disable Dev AutoSave:"] = "禁用开发版自动保存:",
+	["Any Item"] = "任意物品",
+	["Added Passives:"] = "添加的天赋：",
+	["Added Small Passive Skills also grant: +# to Maximum Energy Shield"] = "增加的小天赋还获得：+# 最大能量护盾",
+	["Added Small Passive Skills also grant: +# to Maximum Life"] = "增加的小天赋还获得：+# 最大生命",
+	["Added Small Passive Skills also grant: +# to Maximum Mana"] = "增加的小天赋还获得：+# 最大魔力",
+	["Added Small Passive Skills have %% increased Effect"] = "增加的小天赋效果提高 %%",
 }

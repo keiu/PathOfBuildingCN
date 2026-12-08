@@ -1001,6 +1001,70 @@ function I18n.T(s)
 			out = "（替换 " .. prefix .. (zh or name) .. (hasReset and "^7" or "") .. "）"
 		end
 	end
+	-- 2.6812) 星团珠宝词缀下拉 tooltip（ItemsTab.displayItemVariant/tooltipFunc）：
+	--        这些都是 "固定英文标签..动态值" 拼接，整串查词必然失配；按标签拆分翻译，
+	--        动态值（notable 名、size、tag 列表）优先查词典，查不到时原样保留。
+	--        a) ^7Affix: <affix> / ^7Affix: Tier N (<affix>)
+	if not out then
+		local prefix, affix = s:match("^(%^7)Affix: Tier %d+ %((.+)%)$")
+		if not affix then
+			prefix, affix = s:match("^(%^7)Affix: (.+)$")
+		end
+		if affix then
+			out = prefix .. "词缀：" .. (dict[affix] or affix)
+		end
+	end
+	--        b) Tags: <tag, tag, ...> / Level: N / Level: N to N / N Tiers
+	if not out then
+		local tags = s:match("^Tags: (.+)$")
+		if tags then
+			local parts = { }
+			for tag in tags:gmatch("[^,]+") do
+				local t = tag:match("^%s*(.-)%s*$")
+				parts[#parts + 1] = dict[t] or t
+			end
+			out = "标签：" .. table.concat(parts, ", ")
+		end
+	end
+	if not out then
+		local lo, hi = s:match("^Level: (%d+) to (%d+)$")
+		if lo then
+			out = "等级：" .. lo .. " 至 " .. hi
+		else
+			local lv = s:match("^Level: (%d+)$")
+			if lv then out = "等级：" .. lv end
+		end
+	end
+	--        c) ^7Allocating <name> changes nothing. / ^7<name> can appear on:
+	if not out then
+		local prefix, name = s:match("^(%^7)Allocating (.+) changes nothing%.$")
+		if name then
+			out = prefix .. "分配 " .. (dict[name] or name) .. " 不会带来任何变化。"
+		end
+	end
+	if not out then
+		local prefix, name = s:match("^(%^7)(.+) can appear on:$")
+		if name then
+			out = prefix .. (dict[name] or name) .. " 可出现于："
+		end
+	end
+	--        d) 缩进的星团珠宝技能名（"^7    Reservation Efficiency"）：
+	--           带前导空格导致整串失配，去掉空白查词后拼回。
+	if not out then
+		local prefix, spaces, name = s:match("^(%^7)(%s+)(.+)$")
+		if name and spaces and dict[name] then
+			out = prefix .. spaces .. dict[name]
+		end
+	end
+	--        e) 星团珠宝切换类型后保留的词缀："^8[Retained] <label>"
+	--           剥掉 [Retained] 前缀翻译主体，再拼回前缀与颜色码。
+	if not out then
+		local prefix, body = s:match("^(%^8)%[Retained%] (.+)$")
+		if body then
+			local zh = dict[body] or numericTemplate(body)
+			out = prefix .. "[已保留] " .. (zh or body)
+		end
+	end
 	-- 2.682) Gem tooltip 标签行：等级/消耗/攻击速度/品质来源等，数值与颜色码保留。
 	if not out then
 		out = translateGemTooltipLine(s)
