@@ -673,12 +673,8 @@ ENTRIES.setdefault('Common.lua', {}).update({
     'Modifier sorting:': '修饰词排序：',
     'Explicit:': '明示词缀：',
     'Explicit': '明示词缀',
-    # 星团珠宝词缀下拉：范围值被 ItemsTab 压成 # / %% 后显示的静态形式。
+    # 星团珠宝词缀下拉的静态文案统一由 cluster_enchant_corrections.json 提供。
     'Added Passives:': '添加的天赋：',
-    'Added Small Passive Skills also grant: +# to Maximum Energy Shield': '增加的小天赋还获得：+# 最大能量护盾',
-    'Added Small Passive Skills also grant: +# to Maximum Life': '增加的小天赋还获得：+# 最大生命',
-    'Added Small Passive Skills also grant: +# to Maximum Mana': '增加的小天赋还获得：+# 最大魔力',
-    'Added Small Passive Skills have %% increased Effect': '增加的小天赋效果提高 %%',
 })
 ENTRIES.setdefault('Uniques.lua', {}).update({
     'Forbidden Flame, Crimson Jewel': '禁断之火，赤红珠宝',
@@ -804,6 +800,15 @@ _VARIANT_FIX_FILE = Path(__file__).resolve().parent / "data" / "variant_correcti
 if _VARIANT_FIX_FILE.exists():
     _variant_fixes = json.loads(_VARIANT_FIX_FILE.read_text(encoding="utf-8"))
     for _filename, _entries in _variant_fixes.items():
+        ENTRIES.setdefault(_filename, {}).update(_entries)
+
+# 2026-12-08：星团珠宝下拉框（# / +# / #% 静态模板）与 enchant 行
+# （"Added Small Passive Skills grant: ..."）。清单由 tools/fix_cluster_enchant.py
+# 按 cn/statDescriptions.csv 官方译文生成；用 update 覆盖旧的手工静态条目。
+_CLUSTER_ENCHANT_FIX_FILE = Path(__file__).resolve().parent / "data" / "cluster_enchant_corrections.json"
+if _CLUSTER_ENCHANT_FIX_FILE.exists():
+    _cluster_fixes = json.loads(_CLUSTER_ENCHANT_FIX_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _cluster_fixes.items():
         ENTRIES.setdefault(_filename, {}).update(_entries)
 
 if __name__ == "__main__":
