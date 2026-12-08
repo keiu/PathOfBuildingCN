@@ -21,7 +21,7 @@ def _exclude_directory(directory_names: set[str], path: pathlib.Path) -> bool:
     """Whether to exclude a directory. Doesn't consider any files in directories."""
     return any(
         len(path.parts) <= 1
-        or all(a == b for a, b in zip(directory.split("/"), path.parts))
+        or all(fnmatch.fnmatch(b, a) for a, b in zip(directory.split("/"), path.parts))
         for directory in directory_names
     )
 
@@ -92,7 +92,10 @@ def create_manifest(version: str | None = None, replace: bool = False) -> None:
         exclude_files = _parse_list_option(config, section, "exclude-files")
         exclude_dirs = _parse_list_option(config, section, "exclude-directories")
         source = pathlib.Path(config[section]["path"])
-        for path in source.glob("**/*.*"):
+        # 仅按文件名包含（未指定 include-directories）时只扫描该段根目录，
+        # 避免把工作区备份目录中的同名文件写入 manifest。
+        candidates = source.glob("*.*") if include_files and not include_dirs else source.glob("**/*.*")
+        for path in candidates:
             if include_files and not _exclude_file(include_files, path):
                 continue
             if include_dirs and not _exclude_directory(include_dirs, path):
