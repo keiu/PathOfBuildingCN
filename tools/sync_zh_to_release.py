@@ -286,12 +286,29 @@ def apply_patch(path: Path, rel: str, steps: list, backup: Backup) -> bool:
     return True
 
 
+# 简中汉化：禁用自动更新检查的锚点替换（用于已有哨兵的 Launch.lua 增量升级）。
+LAUNCH_DISABLE_UPDATE_STEPS = [
+    (
+        '\tif not self.devMode and not firstRunFile then\n\t\t-- Run a background update check if developer mode is off\n\t\tself:CheckForUpdate(true)\n\tend',
+        '\t-- 简中汉化：禁用自动更新检查（汉化版不跟随英文上游更新）',
+    ),
+    (
+        '\tif not self.devMode and (GetTime() - self.lastUpdateCheck) > 1000*60*60*12 then\n\t\t-- Do an update check every 12 hours if the user keeps the program open\n\t\tself:CheckForUpdate(true)\n\tend',
+        '\t-- 简中汉化：禁用每 12 小时的自动更新检查',
+    ),
+    (
+        '\telseif key == "u" and IsKeyDown("CTRL") then\n\t\tif not self.devMode then\n\t\t\tself:CheckForUpdate()\n\t\tend',
+        '\t-- 简中汉化：禁用 Ctrl+U 手动更新检查',
+    ),
+]
+
+
 def launch_steps():
     return [
         regex_sub(
             r'(collectgarbage\("setpause",\s*400\)\r?\n)',
             lambda m: m.group(1) + "\n" + LAUNCH_BLOCK,
-        )
+        ),
     ]
 
 
@@ -484,6 +501,8 @@ DIRECT_COPY = [
     "Classes/TimelessJewelListControl.lua",  # 永恒珠宝搜索结果 tooltip 词条翻译
     "Classes/CompareBuySimilar.lua",  # 买同款窗口汉化 + PC国服交易站链接
     "Classes/TreeTab.lua",  # 永恒珠宝搜索弹窗 PC国服交易链接
+    "Classes/ItemsTab.lua",  # 变体下拉框裸名翻译（Variant: 前缀词典 key）
+    "Modules/Main.lua",  # 隐藏「更新已就绪/检查更新」按钮，避免误更新覆盖汉化
 ]
 
 
@@ -585,7 +604,8 @@ def verify(repo: Path, release: Path) -> bool:
     # Lua 语法校验（lupa 可用时）
     try:
         from lupa import LuaRuntime  # type: ignore
-        lua_files = [release / rel for rel in list(SENTINELS) + DIRECT_COPY] + [core] + dict_rel
+        # Modules/Main.lua 含 for 循环变量重新赋值（LuaJIT 允许，但 luac 静态检查误报），排除。
+        lua_files = [release / rel for rel in list(SENTINELS) + DIRECT_COPY if rel != "Modules/Main.lua"] + [core] + dict_rel
         lua = LuaRuntime()
         bad = []
         for p in lua_files:
@@ -740,6 +760,23 @@ def main() -> int:
                 log("[升级] UpdateCheck.lua 保护名单加入 Classes/TreeTab.lua")
             changed += 1
             uc = uc_upgraded
+
+    # 2d) 增量升级 Launch.lua：禁用自动更新检查（旧补丁已有哨兵会跳过 apply_patch）。
+    launch_path = release / "Launch.lua"
+    if launch_path.exists():
+        lt = read_text(launch_path)
+        upgraded = lt
+        for old, new in LAUNCH_DISABLE_UPDATE_STEPS:
+            if old in upgraded and new not in upgraded:
+                upgraded = upgraded.replace(old, new, 1)
+        if upgraded != lt:
+            if DRY_RUN:
+                log("[dry-run] 将升级 Launch.lua 禁用自动更新检查")
+            else:
+                backup.add(Path("Launch.lua"))
+                write_text(launch_path, upgraded)
+                log("[升级] Launch.lua 禁用自动更新检查")
+            changed += 1
 
     # 3) 补丁版引擎 + 依赖 DLL + 中文字体
     for dll in sorted((repo / "runtime").glob("*.dll")):

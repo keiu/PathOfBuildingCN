@@ -19,6 +19,28 @@ local buySimilar = require("Classes.CompareBuySimilar")
 local addImplicit = require("Modules.AddImplicitPopup")
 local gemTooltip = require("Classes.GemTooltip")
 
+-- 简中汉化：变体下拉框显示的是去掉 "Variant: " 前缀的裸名，而词典只收带前缀的整串。
+-- 仅翻译显示副本，不改动 item.variantList（选择/比对逻辑依赖原始英文名）。
+local function localiseVariantName(name)
+	if type(name) ~= "string" then
+		return name
+	end
+	local key = "Variant: "..name
+	local zh = I18n.T(key)
+	return zh == key and name or zh
+end
+
+local function localiseVariantList(list)
+	if not list then
+		return list
+	end
+	local out = { }
+	for i, name in ipairs(list) do
+		out[i] = localiseVariantName(name)
+	end
+	return out
+end
+
 local itemTypeIcons = { }
 for itemType, file in pairs({
 	["Weapon"] = "icon_weapon",
@@ -2138,7 +2160,7 @@ function ItemsTabClass:UpdateDisplayItemVariantControls()
 			local selectedIndex
 			for _, variantId in ipairs(availableOptions) do
 				t_insert(list, {
-					label = item.variantList[variantId],
+					label = localiseVariantName(item.variantList[variantId]),
 					variantId = variantId,
 				})
 				if item.variantGroupSelections[groupId] == variantId then
@@ -2175,32 +2197,32 @@ function ItemsTabClass:SetDisplayItem(item)
 		if item.usesVariantGroups then
 			self:UpdateDisplayItemVariantControls()
 		else
-			self.controls.displayItemVariant.list = item.variantList
+			self.controls.displayItemVariant.list = localiseVariantList(item.variantList)
 			self.controls.displayItemVariant.selIndex = item.variant
 			self.controls.displayItemVariant:CheckDroppedWidth(true)
 		end
 		if not item.usesVariantGroups and item.hasAltVariant then
-			self.controls.displayItemAltVariant.list = item.variantList
+			self.controls.displayItemAltVariant.list = localiseVariantList(item.variantList)
 			self.controls.displayItemAltVariant.selIndex = item.variantAlt
 			self.controls.displayItemAltVariant:CheckDroppedWidth(true)
 		end
 		if not item.usesVariantGroups and item.hasAltVariant2 then
-			self.controls.displayItemAltVariant2.list = item.variantList
+			self.controls.displayItemAltVariant2.list = localiseVariantList(item.variantList)
 			self.controls.displayItemAltVariant2.selIndex = item.variantAlt2
 			self.controls.displayItemAltVariant2:CheckDroppedWidth(true)
 		end
 		if not item.usesVariantGroups and item.hasAltVariant3 then
-			self.controls.displayItemAltVariant3.list = item.variantList
+			self.controls.displayItemAltVariant3.list = localiseVariantList(item.variantList)
 			self.controls.displayItemAltVariant3.selIndex = item.variantAlt3
 			self.controls.displayItemAltVariant3:CheckDroppedWidth(true)
 		end
 		if not item.usesVariantGroups and item.hasAltVariant4 then
-			self.controls.displayItemAltVariant4.list = item.variantList
+			self.controls.displayItemAltVariant4.list = localiseVariantList(item.variantList)
 			self.controls.displayItemAltVariant4.selIndex = item.variantAlt4
 			self.controls.displayItemAltVariant4:CheckDroppedWidth(true)
 		end
 		if not item.usesVariantGroups and item.hasAltVariant5 then
-			self.controls.displayItemAltVariant5.list = item.variantList
+			self.controls.displayItemAltVariant5.list = localiseVariantList(item.variantList)
 			self.controls.displayItemAltVariant5.selIndex = item.variantAlt5
 			self.controls.displayItemAltVariant5:CheckDroppedWidth(true)
 		end

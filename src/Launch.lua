@@ -97,10 +97,7 @@ function launch:OnInit()
 		end
 	end
 
-	if not self.devMode and not firstRunFile then
-		-- Run a background update check if developer mode is off
-		self:CheckForUpdate(true)
-	end
+	-- 简中汉化：禁用自动更新检查（汉化版不跟随英文上游更新）
 end
 
 function launch:CanExit()
@@ -150,10 +147,7 @@ function launch:OnFrame()
 		DrawString(0, screenH/2, "CENTER", 24, "FIXED", self.doRestart)
 		Restart()
 	end
-	if not self.devMode and (GetTime() - self.lastUpdateCheck) > 1000*60*60*12 then
-		-- Do an update check every 12 hours if the user keeps the program open
-		self:CheckForUpdate(true)
-	end
+	-- 简中汉化：禁用每 12 小时的自动更新检查
 end
 
 function launch:OnKeyDown(key, doubleClick)
@@ -172,10 +166,7 @@ function launch:OnKeyDown(key, doubleClick)
 			profiler.start()
 			profiling = true
 		end
-	elseif key == "u" and IsKeyDown("CTRL") then
-		if not self.devMode then
-			self:CheckForUpdate()
-		end
+	-- 简中汉化：禁用 Ctrl+U 手动更新检查
 	elseif key == "PRINTSCREEN" and IsKeyDown("CTRL") then
 		TakeScreenshot()
 	elseif self.promptMsg then

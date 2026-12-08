@@ -250,13 +250,13 @@ function main:Init()
 		self:OpenUpdatePopup()
 	end)
 	self.controls.applyUpdate.shown = function()
-		return launch.updateAvailable and launch.updateAvailable ~= "none"
+		return false  -- 简中汉化：隐藏「更新已就绪」按钮
 	end
 	self.controls.checkUpdate = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {0, -24, 140, 20}, "", function()
 		launch:CheckForUpdate()
 	end)
 	self.controls.checkUpdate.shown = function()
-		return not launch.devMode and (not launch.updateAvailable or launch.updateAvailable == "none")
+		return false  -- 简中汉化：隐藏「检查更新」按钮
 	end
 	self.controls.checkUpdate.label = function()
 		return launch.updateCheckRunning and launch.updateProgress or "Check for Update"
