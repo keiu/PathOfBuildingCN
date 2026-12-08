@@ -31,14 +31,18 @@ check('s:match("^(%^7)(.+) can appear on:$")' in i18n, "can appear on 规则")
 check('s:match("^(%^7)(%s+)(.+)$")' in i18n, "缩进技能名规则")
 check('s:match("^(%^8)%[Retained%] (.+)$")' in i18n, "[Retained] 前缀规则")
 
-# Common.lua 静态 key（截图里 # / %% 形式的词缀）
+# Common.lua 静态 key（截图里 # / +# / #% 形式的下拉项与 enchant 行）
 keys = set(re.findall(r'\["((?:[^"\\]|\\.)*)"\]\s*=', common))
 for k in [
     "Added Passives:",
     "Added Small Passive Skills also grant: +# to Maximum Energy Shield",
     "Added Small Passive Skills also grant: +# to Maximum Life",
     "Added Small Passive Skills also grant: +# to Maximum Mana",
-    "Added Small Passive Skills have %% increased Effect",
+    "Added Small Passive Skills also grant: +# to Armour",
+    "Added Small Passive Skills also grant: +# to Evasion",
+    "Added Small Passive Skills also grant: #% increased Damage",
+    "Added Small Passive Skills have #% increased Effect",
+    "Added Small Passive Skills grant: +2% Chance to Block Attack Damage",
 ]:
     check(k in keys, "词典 key: " + k)
 
