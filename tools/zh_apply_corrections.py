@@ -65,6 +65,16 @@ ENTRIES: dict[str, dict[str, str]] = {
         "Show tooltip for unsupported mods :": "显示不支持词缀的提示:",
         "Invert slider scroll direction:": "反转滑块滚动方向:",
         "Disable Dev AutoSave:": "禁用开发版自动保存:",
+        # 2026-12-08 选项窗口截图红框内 6 项遗漏
+        "Show search circles at viewport edge": "在视口边缘显示搜索圈",
+        "Show Latest/Trending builds:": "显示最新/热门构筑:",
+        "Styled Tooltips with Flavour Text:": "带风味文本的样式化提示:",
+        "Show Animations:": "显示动画:",
+        "Show all item affixes sliders:": "显示所有物品词缀滑块:",
+        "Disable control scroll interaction:": "禁用控件滚轮交互:",
+        # 语言选择下拉框
+        "Interface Language (restart required):": "界面语言（重启后生效）:",
+        "Changes the interface language. Restart Path of Building for the change to take effect.": "更改界面语言。重启 Path of Building 后生效。",
         "Any Item": "任意物品",
         "Corrupt...": "腐化...",
         "Corrupt": "腐化",

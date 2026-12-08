@@ -47,11 +47,43 @@ end
 local dict = { }
 I18n.dict = dict
 
--- 语言目录（zh_CN / zh_TW / ...）；缺省简体中文，可由启动前设置的全局变量覆盖。
-local LOCALE = _G.I18N_LOCALE or "zh_CN"
+-- 语言目录（zh_CN / en_US）；缺省简体中文，可由启动前设置的全局变量覆盖。
+-- 简中汉化：启动时从 Settings.xml 的 <Misc locale="..."> 读取选项窗口所选语言，
+-- 选 en_US 时关闭全部翻译，界面恢复英文原文（重启生效）。
+local function readSavedLocale()
+	if _G.I18N_LOCALE then return _G.I18N_LOCALE end
+	local okScript, scriptPath = pcall(GetScriptPath)
+	local okUser, userPath = pcall(GetUserPath)
+	local candidates = { }
+	if okScript and scriptPath then
+		candidates[#candidates + 1] = scriptPath .. "/Settings.xml"
+	end
+	if okUser and userPath then
+		candidates[#candidates + 1] = userPath .. "/Path of Building/Settings.xml"
+	end
+	for _, path in ipairs(candidates) do
+		local f = io.open(path, "r")
+		if f then
+			local content = f:read("*a")
+			f:close()
+			local misc = content:match("<Misc[^>]*>")
+			local loc = misc and misc:match('locale="([%w_]+)"')
+			if loc == "zh_CN" or loc == "en_US" then
+				return loc
+			end
+		end
+	end
+	return "zh_CN"
+end
+
+local LOCALE = readSavedLocale()
 local DICT_PREFIX = "Modules/I18n/" .. LOCALE .. "/"
 I18n.locale = LOCALE
 I18n.dictPrefix = DICT_PREFIX
+-- 英文模式：不加载词典，绘制层翻译函数直接返回原文。
+if LOCALE == "en_US" then
+	I18n.enabled = false
+end
 
 local DICT_MODULES = {
 	DICT_PREFIX .. "Common",
@@ -115,7 +147,9 @@ local function loadDicts()
 		end
 	end
 end
-loadDicts()
+if I18n.enabled then
+	loadDicts()
+end
 I18n.loadDicts = loadDicts
 
 -- 大小写回退索引：绘制层有少量文本以全小写出现（计算页 tip、部分标签），

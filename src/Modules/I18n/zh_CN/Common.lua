@@ -308,4 +308,12 @@ return {
 	["Added Small Passive Skills grant: Sword Attacks deal 12% increased Damage with Hits and Ailments"] = "增加的小天赋获得：剑类攻击造成的击中和异常状态伤害提高 12%",
 	["Added Small Passive Skills grant: Wand Attacks deal 12% increased Damage with Hits and Ailments"] = "增加的小天赋获得：法杖攻击造成的击中和异常状态伤害提高 12%",
 	["Added Small Passive Skills have #% increased Effect"] = "增加的小天赋效果提高 #%",
+	["Show search circles at viewport edge"] = "在视口边缘显示搜索圈",
+	["Show Latest/Trending builds:"] = "显示最新/热门构筑:",
+	["Styled Tooltips with Flavour Text:"] = "带风味文本的样式化提示:",
+	["Show Animations:"] = "显示动画:",
+	["Show all item affixes sliders:"] = "显示所有物品词缀滑块:",
+	["Disable control scroll interaction:"] = "禁用控件滚轮交互:",
+	["Interface Language (restart required):"] = "界面语言（重启后生效）:",
+	["Changes the interface language. Restart Path of Building for the change to take effect."] = "更改界面语言。重启 Path of Building 后生效。",
 }
