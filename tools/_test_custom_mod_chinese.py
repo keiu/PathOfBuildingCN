@@ -18,9 +18,9 @@ launch = { devMode = false }
 ''' % (ROOT, ROOT)
 
 
-def new_lua():
+def new_lua(extra=""):
     lua = LuaRuntime(unpack_returned_tuples=True)
-    lua.execute(PRELUDE + "\nI18n = require('Modules.I18n')")
+    lua.execute(PRELUDE + "\n" + extra + "\nI18n = require('Modules.I18n')")
     return lua
 
 
@@ -45,6 +45,17 @@ def main():
             "47% increased Damage with Hits against rare and unique enemies",
         "击中伤害对稀有怪物提高47%":
             "47% increased Damage with Hits against rare and unique enemies",
+        # 截图里第二/第三组的内脏词缀
+        "若你近期内使用过位移技能，则攻击和施法速度加快 12%":
+            "12% increased Attack and Cast Speed if you've used a Movement Skill Recently",
+        "已装备的头盔、胸甲、手套和鞋子的护甲提高 46%":
+            "46% increased Armour from Equipped Helmet, Body Armour, Gloves, and Boots",
+        "已装备的头盔、胸甲、手套和鞋子的护甲提高 35%":
+            "35% increased Armour from Equipped Helmet, Body Armour, Gloves, and Boots",
+        "受到的混沌伤害无法穿透能量护盾的 16%":
+            "16% of Chaos Damage taken does not bypass Energy Shield",
+        "消耗生命的技能有 7% 的几率造成双倍伤害":
+            "Skills that Cost Life have 7% chance to deal Double Damage",
         "+(10-12)% 物理持续伤害加成": "+(10-12)% to Physical Damage over Time Multiplier",
         "暴击时有 27% 的几率获得 1 充能":
             "27% chance to gain a Flask Charge when you deal a Critical Strike",
@@ -61,10 +72,26 @@ def main():
     check(R(en) == en, "英文输入原样返回")
     check(R("这是一条随便写的中文") in (None, False), "无对应词条的中文返回 nil")
 
+    # 2b) 英文界面（en_US）不翻译显示，但仍保留中文反查能力
+    lua_en = new_lua("_G.I18N_LOCALE = 'en_US'")
+    check(lua_en.eval("I18n.enabled") is False, "en_US 关闭显示翻译")
+    R_en = lua_en.eval("function(s) return I18n.ReverseToEnglish(s) end")
+    check(R_en("击中伤害对稀有怪物提高 47%") ==
+          "47% increased Damage with Hits against rare and unique enemies",
+          "en_US 下中文自定义修正仍能反查")
+    T_en = lua_en.eval("function(s) return I18n.T(s) end")
+    check(T_en("46% increased Armour from Equipped Helmet, Body Armour, Gloves, and Boots") ==
+          "46% increased Armour from Equipped Helmet, Body Armour, Gloves, and Boots",
+          "en_US 下显示英文原文")
+
     # 3) I18n.T(反查结果) 能翻回原文（证明逆运算自洽）
     T = lua.eval("function(s) return I18n.T(s) end")
     back = T(R("物理攻击伤害上限总增 10%"))
     check("物理攻击伤害上限总增" in back, "反查->译文自洽: %s" % back)
+    check(T("46% increased Armour from Equipped Helmet, Body Armour, Gloves, and Boots") ==
+          "已装备的头盔、胸甲、手套和鞋子的护甲提高 46%", "英文存储后中文界面显示别名译文")
+    check(T("47% increased Damage with Hits against rare and unique enemies") ==
+          "击中伤害对稀有怪物提高 47%", "解析器同义写法显示回原中文")
 
     # 4) ConfigModBrowser 中文搜索：加载 fuzzyScore 段并验证
     src = (ROOT + "/src/Modules/ConfigModBrowser.lua")
@@ -87,6 +114,10 @@ def main():
           "ConfigTab 已接入中文反查")
     check(src_text.count("parseCustomModLine(strippedLine)") >= 3,
           "三处解析路径（inactiveText + 两个 BuildModList）都已改用反查辅助")
+    check("canonicalizeCustomModText" in src_text and "localizeCustomModText" in src_text,
+          "自定义修正改为英文存储 + 按语言显示")
+    check("function textEdit:OnFocusLost()" in src_text and "function textEdit:OnFocusGained()" in src_text,
+          "离开/进入输入框时规范化与恢复译文")
 
     if failures:
         print("\n失败 %d 项" % len(failures))

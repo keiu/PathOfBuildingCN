@@ -77,9 +77,11 @@ local function readSavedLocale()
 end
 
 local LOCALE = readSavedLocale()
-local DICT_PREFIX = "Modules/I18n/" .. LOCALE .. "/"
+-- 词典源固定为简中：en_US 下也需要它来做「自定义修正中文→英文」反查；
+-- 界面显示是否翻译由 I18n.enabled 控制，T() 在 en_US 会原样返回。
+local DICT_PREFIX = "Modules/I18n/zh_CN/"
 I18n.locale = LOCALE
-I18n.dictPrefix = DICT_PREFIX
+I18n.dictPrefix = "Modules/I18n/" .. LOCALE .. "/"
 -- 英文模式：不加载词典，绘制层翻译函数直接返回原文。
 if LOCALE == "en_US" then
 	I18n.enabled = false
@@ -147,9 +149,7 @@ local function loadDicts()
 		end
 	end
 end
-if I18n.enabled then
-	loadDicts()
-end
+loadDicts()
 I18n.loadDicts = loadDicts
 
 -- 大小写回退索引：绘制层有少量文本以全小写出现（计算页 tip、部分标签），
@@ -1580,6 +1580,53 @@ local function reverseEnglishForParse(en)
 	out = out:gsub("against [Rr]are [Mm]onsters", "against rare and unique enemies")
 	return out
 end
+-- 玩家从游戏/poedb 复制的中文可能与词典译法不同；这些别名只用于输入反查，
+-- 不写进 dict，因此不会改变界面显示。
+local reverseAliases = {
+	["已装备的头盔、胸甲、手套和鞋子的护甲提高 {0}%"] = "{0}% increased Armour from Equipped Helmet, Body Armour, Gloves, and Boots",
+	["受到的混沌伤害无法穿透能量护盾的 {0}%"] = "{0}% of Chaos Damage taken does not bypass Energy Shield",
+	-- 解析器同义写法也要能显示回原中文
+	["击中伤害对稀有怪物提高 {0}%"] = "{0}% increased Damage with Hits against rare and unique enemies",
+	-- 其余 Viscera 内脏词缀：玩家从游戏/poedb 复制的措辞与词典不同，但英文原文可解析
+	["击中时有 {0}% 的几率使敌人中毒"] = "{0}% chance to Poison on Hit",
+	["图腾放置速度加快 {0}%"] = "{0}% increased Totem Placement speed",
+	["护甲提高 {0}%"] = "{0}% increased Armour",
+	["持续火焰伤害加成 +{0}%"] = "+{0}% to Fire Damage over Time Multiplier",
+	["将物理伤害的 {0}% 转化为火焰伤害"] = "{0}% of Physical Damage Converted to Fire Damage",
+	["将物理伤害的 {0}% 转化为冰霜伤害"] = "{0}% of Physical Damage Converted to Cold Damage",
+	["战吼速度加快 {0}%"] = "{0}% increased Warcry Speed",
+	["混沌抗性上限 +{0}%"] = "+{0}% to maximum Chaos Resistance",
+	["来自身体护甲的闪避值提高 {0}%"] = "{0}% increased Evasion Rating from Equipped Body Armour",
+	["物理伤害的 {0}% 转化为冰霜伤害"] = "{0}% of Physical Damage Converted to Cold Damage",
+	["战吼施法速度加快 {0}%"] = "{0}% increased Warcry Speed",
+	["该装备的护甲提高 {0}%"] = "{0}% increased Armour",
+}
+-- 同一份别名也作为显示译文写回词典：英文存储后，中文界面按玩家熟悉的措辞显示。
+for zh, en in pairs(reverseAliases) do
+	dict[en] = zh
+	lowerDict[en:lower()] = en
+end
+local function addReverseTemplate(en, zh)
+	local enFields, zhFields, segs, last = { }, { }, { }, 1
+	for n in en:gmatch("{(%d+)") do enFields[tonumber(n)] = true end
+	local ok = true
+	for pos, fld in zh:gmatch("(){(%d+)") do
+		if pos > last then segs[#segs + 1] = zh:sub(last, pos - 1) end
+		segs[#segs + 1] = { field = tonumber(fld) }
+		zhFields[tonumber(fld)] = true
+		last = zh:find("}", pos) + 1
+	end
+	segs[#segs + 1] = zh:sub(last)
+	for n in pairs(zhFields) do
+		if not enFields[n] then ok = false end
+	end
+	for n in pairs(enFields) do
+		if not zhFields[n] then ok = false end
+	end
+	if ok and #segs > 0 then
+		revTemplates[#revTemplates + 1] = { en = en, segs = segs }
+	end
+end
 local function buildReverseIndex()
 	if reverseBuilt then return end
 	reverseBuilt = true
@@ -1591,30 +1638,14 @@ local function buildReverseIndex()
 					if revExact[nzh] == nil or #en < #revExact[nzh] then
 						revExact[nzh] = en
 					end
-				elseif zh:find("{") then
-					local enFields = { }
-					for n in en:gmatch("{(%d+)") do enFields[tonumber(n)] = true end
-					local zhFields, segs, last = { }, { }, 1
-					local ok = true
-					for pos, fld in zh:gmatch("(){(%d+)") do
-						if pos > last then segs[#segs + 1] = zh:sub(last, pos - 1) end
-						segs[#segs + 1] = { field = tonumber(fld) }
-						zhFields[tonumber(fld)] = true
-						last = zh:find("}", pos) + 1
-					end
-					segs[#segs + 1] = zh:sub(last)
-					for n in pairs(zhFields) do
-						if not enFields[n] then ok = false end
-					end
-					for n in pairs(enFields) do
-						if not zhFields[n] then ok = false end
-					end
-					if ok and #segs > 0 then
-						revTemplates[#revTemplates + 1] = { en = en, segs = segs }
-					end
-				end
+			elseif zh:find("{") then
+				addReverseTemplate(en, zh)
 			end
 		end
+	end
+	for zh, en in pairs(reverseAliases) do
+		addReverseTemplate(en, zh)
+	end
 	end
 	-- 字面量更长的模板优先，避免短模板抢先命中
 	table.sort(revTemplates, function(a, b)
@@ -1627,7 +1658,7 @@ end
 
 local reverseCache = { }
 function I18n.ReverseToEnglish(s)
-	if not I18n.enabled or type(s) ~= "string" or s == "" then return nil end
+	if type(s) ~= "string" or s == "" then return nil end
 	if not I18n.HasNonASCII(s) then return s end
 	local cached = reverseCache[s]
 	if cached ~= nil then return cached end
