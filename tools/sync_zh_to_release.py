@@ -444,6 +444,12 @@ local ZH_MANAGED_FILES = {
 	["Classes/TimelessJewelListControl.lua"] = true,
 	["Classes/CompareBuySimilar.lua"] = true,
 	["Classes/TreeTab.lua"] = true,
+	["Classes/ItemsTab.lua"] = true,
+	["Classes/ConfigTab.lua"] = true,
+	["Modules/ConfigModBrowser.lua"] = true,
+	["Modules/CovenQueenMods.lua"] = true,
+	["Modules/CovenQueenPopup.lua"] = true,
+	["Data/Viscera.lua"] = true,
 	["SimpleGraphic.dll"] = true,
 }
 local function zhManagedFile(name)
@@ -504,6 +510,9 @@ DIRECT_COPY = [
     "Classes/ItemsTab.lua",  # 变体下拉框裸名翻译（Variant: 前缀词典 key）
     "Classes/ConfigTab.lua",  # 自定义修正框：中文词缀反查回英文再解析
     "Modules/ConfigModBrowser.lua",  # 添加修正弹窗：中文搜索命中英文词缀
+    "Modules/CovenQueenMods.lua",  # 巫会女王之冠：内脏基底词缀池
+    "Modules/CovenQueenPopup.lua",  # 巫会女王之冠：1-4 条基底词缀选择弹窗
+    "Data/Viscera.lua",  # 新增头部内脏「巫会女王之冠」条目
     "Modules/Main.lua",  # 隐藏「更新已就绪/检查更新」按钮，避免误更新覆盖汉化
 ]
 
@@ -581,9 +590,12 @@ def verify(repo: Path, release: Path) -> bool:
         ok &= same
 
     uc_text = read_text(release / "UpdateCheck.lua") if (release / "UpdateCheck.lua").exists() else ""
-    tree_protected = '\t["Classes/TreeTab.lua"] = true,' in uc_text
-    log(f"{'OK  ' if tree_protected else 'FAIL'} 更新保护: Classes/TreeTab.lua")
-    ok &= tree_protected
+    for rel_guard in ["Classes/TreeTab.lua", "Classes/ItemsTab.lua", "Classes/ConfigTab.lua",
+                      "Modules/ConfigModBrowser.lua", "Modules/CovenQueenMods.lua",
+                      "Modules/CovenQueenPopup.lua", "Data/Viscera.lua"]:
+        guard_ok = ('\t["%s"] = true,' % rel_guard) in uc_text
+        log(f"{'OK  ' if guard_ok else 'FAIL'} 更新保护: {rel_guard}")
+        ok &= guard_ok
 
     release_dll = release / "SimpleGraphic.dll"
     runtime_dll = repo / "runtime/SimpleGraphic.dll"
@@ -750,16 +762,29 @@ def main() -> int:
     update_check_path = release / "UpdateCheck.lua"
     if update_check_path.exists():
         uc = read_text(update_check_path)
-        old_line = '\t["Classes/CompareBuySimilar.lua"] = true,\n'
-        new_line = old_line + '\t["Classes/TreeTab.lua"] = true,\n'
-        if old_line in uc and new_line not in uc:
-            uc_upgraded = uc.replace(old_line, new_line, 1)
+        extra_guards = [
+            "Classes/TreeTab.lua",
+            "Classes/ItemsTab.lua",
+            "Classes/ConfigTab.lua",
+            "Modules/ConfigModBrowser.lua",
+            "Modules/CovenQueenMods.lua",
+            "Modules/CovenQueenPopup.lua",
+            "Data/Viscera.lua",
+        ]
+        anchor = '\t["Classes/CompareBuySimilar.lua"] = true,\n'
+        additions = ""
+        for rel_guard in extra_guards:
+            guard_line = '\t["%s"] = true,\n' % rel_guard
+            if guard_line not in uc and guard_line not in additions:
+                additions += guard_line
+        if additions and anchor in uc:
+            uc_upgraded = uc.replace(anchor, anchor + additions, 1)
             if DRY_RUN:
-                log("[dry-run] 将升级 UpdateCheck.lua 保护名单（TreeTab.lua）")
+                log("[dry-run] 将升级 UpdateCheck.lua 保护名单（%d 项）" % len(extra_guards))
             else:
                 backup.add(Path("UpdateCheck.lua"))
                 write_text(update_check_path, uc_upgraded)
-                log("[升级] UpdateCheck.lua 保护名单加入 Classes/TreeTab.lua")
+                log("[升级] UpdateCheck.lua 保护名单补齐 %d 项" % len(additions.splitlines()))
             changed += 1
             uc = uc_upgraded
 

@@ -17,6 +17,8 @@ local m_modf = math.modf
 
 local buySimilar = require("Classes.CompareBuySimilar")
 local addImplicit = require("Modules.AddImplicitPopup")
+local covenQueenMods = require("Modules.CovenQueenMods")
+local covenQueenPopup = require("Modules.CovenQueenPopup")
 local gemTooltip = require("Classes.GemTooltip")
 
 -- 简中汉化：变体下拉框显示的是去掉 "Variant: " 前缀的裸名，而词典只收带前缀的整串。
@@ -569,7 +571,7 @@ holding Shift will put it in the second.]])
 
 	-- Section: Enchant / Anoint / Corrupt
 	self.controls.displayItemSectionEnchant = new("Control"):Control({"TOPLEFT",self.controls.displayItemSectionSockets,"BOTTOMLEFT"}, {0, 0, 0, function()
-		return (self.controls.displayItemEnchant:IsShown() or self.controls.displayItemEnchant2:IsShown() or self.controls.displayItemAnoint:IsShown() or self.controls.displayItemAnoint2:IsShown() or self.controls.displayItemCorrupt:IsShown() ) and 28 or 0
+		return (self.controls.displayItemEnchant:IsShown() or self.controls.displayItemEnchant2:IsShown() or self.controls.displayItemAnoint:IsShown() or self.controls.displayItemAnoint2:IsShown() or self.controls.displayItemCorrupt:IsShown() or self.controls.displayItemCovenQueen:IsShown()) and 28 or 0
 	end})
 	self.controls.displayItemEnchant = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.displayItemSectionEnchant, "TOPLEFT" }, { 0, 0, 160, 20 }, "Change Enchantment...", function()
 		self:EnchantDisplayItem(1)
@@ -621,6 +623,13 @@ holding Shift will put it in the second.]])
 	end)
 	self.controls.displayItemCorrupt.shown = function()
 		return self.displayItem and self.displayItem.corruptible
+	end
+	-- 简中汉化：巫会女王之冠可选 1-4 条内脏基底词缀，单独给一个选择按钮
+	self.controls.displayItemCovenQueen = new("ButtonControl"):ButtonControl({"TOPLEFT",self.controls.displayItemCorrupt,"TOPRIGHT",true,true}, {8, 0, 140, 20}, "Select Mods...", function()
+		covenQueenPopup.OpenCovenQueenPopup(self, self.displayItem)
+	end)
+	self.controls.displayItemCovenQueen.shown = function()
+		return self.displayItem and covenQueenMods.isCovenQueen(self.displayItem)
 	end
 	self.controls.displayItemAddImplicit = new("ButtonControl"):ButtonControl({"TOPLEFT",self.controls.displayItemCorrupt,"TOPRIGHT",true}, {8, 0, 120, 20}, "Add Implicit...", function()
 		addImplicit.AddImplicitToDisplayItem(self, self.displayItem)

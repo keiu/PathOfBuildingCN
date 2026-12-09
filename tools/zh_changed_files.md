@@ -69,6 +69,9 @@
 | `Launch.lua` | 启动时尽早载入 I18n 模块，确保在其它模块绘制前装好 hook |
 | `Modules/AddImplicitPopup.lua` | 添加基底弹窗缺少 data.itemMods 时的 nil 守卫，避免崩溃 |
 | `Modules/ConfigModBrowser.lua` | 添加修正弹窗搜索支持中文（对原文+译文变体做匹配） |
+| `Data/Viscera.lua` | 新增头部内脏「巫会女王之冠」（Coven Queen's Crown）条目 |
+| `Modules/CovenQueenMods.lua` | 巫会女王之冠：从全部内脏基底词缀提取 321 条去重词缀池 + range 存档辅助 |
+| `Modules/CovenQueenPopup.lua` | 巫会女王之冠：选择 1-4 条基底词缀的弹窗，数值词缀带可拖动滑块 |
 | `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持；反查出口统一把官方英文 "against Rare monsters" 规整为 parseMod 可完整解析的 "against rare and unique enemies"；en_US 仍加载简中词典供反查但关闭显示翻译；内置玩家常用中文别名（含 Viscera 内脏词缀）并支持英文存储后显示回中文 |
 | `Classes/ConfigTab.lua` | 自定义修正改为「存储英文、按语言显示」：进入编辑框显示译文，离开时规范化为英文原文，未聚焦按当前语言显示；老构建打开时自动迁移；修复多行文本离开编辑后被拼成一行导致词缀判红失效 |
 | `Modules/Main.lua` | 汉化相关修改 |
@@ -106,6 +109,7 @@
 | `tools/_test_viscera_dedup.py` | 回归：Viscera 物品库同名条目去重（MED 名显示 MED 词缀） |
 | `tools/_test_custom_mod_chinese.py` | 回归：自定义修正中文反查、英文存储/按语言显示、en_US 反查兼容、多行逐行反查/还原 + Mod Browser 中文搜索 |
 | `tools/_audit_viscera_custommods.py` | 全量审计 Viscera 内脏词缀在自定义修正中文路径下的反查与解析 |
+| `tools/_test_coven_queen.py` | 回归：巫会女王之冠条目、内脏词缀池、1-4 词缀选择弹窗与滑块 |
 | `tools/_test_enchant_slashes.py` | 回归：附魔弹窗含 '/' 整串词缀（含 poedb 庄园覆盖） |
 | `tools/fix_machine_translations_official.py` | 按官方源修正含英文残词/机翻句式的词条 |
 | `tools/fix_eldritch_implicit.py` | 按 poedb 中文生成焚界者/裂界者隐式词缀下拉「类型」静态模板词条 |
