@@ -25,6 +25,41 @@ local function parseCustomModLine(strippedLine)
 	return modLib.parseMod(line)
 end
 
+-- 简中汉化：自定义修正改为「存储英文、按语言显示」。
+-- 输入/离开输入框时把中文行规范化成英文；编辑态显示译文，未聚焦时
+-- inactiveText 再按当前语言显示，因此切到英文界面后词缀自然显示英文。
+local function mapCustomModLines(text, fn)
+	local out = { }
+	for line in text:gmatch("([^\n]*)\n?") do
+		local hasNL = line:match("\n$") ~= nil
+		local body = hasNL and line:sub(1, -2) or line
+		local stripped = StripEscapes(body):match("^%s*(.-)%s*$")
+		out[#out + 1] = (fn(stripped) or stripped) .. (hasNL and "\n" or "")
+	end
+	if text:sub(-1) == "\n" and out[#out] == "" then
+		out[#out] = nil
+	end
+	return table.concat(out)
+end
+
+local function canonicalizeCustomModText(text)
+	return mapCustomModLines(text, function(stripped)
+		if stripped == "" then return "" end
+		if I18n and I18n.ReverseToEnglish then
+			return I18n.ReverseToEnglish(stripped) or stripped
+		end
+		return stripped
+	end)
+end
+
+local function localizeCustomModText(text)
+	if not I18n or not I18n.enabled then return text end
+	return mapCustomModLines(text, function(stripped)
+		if stripped == "" then return "" end
+		return I18n.T(stripped) or stripped
+	end)
+end
+
 ---@class CustomModBlockControl: ControlHost, Control
 local CustomModBlockClass = newClass("CustomModBlockControl", "ControlHost", "Control")
 
@@ -88,19 +123,39 @@ function CustomModBlockClass:CustomModBlockControl(anchor, rect, configTab, bloc
 		end
 	end
 
-	self.controls.textEdit = new("ResizableEditControl"):ResizableEditControl({"TOPLEFT", self, "TOPLEFT"}, {0, 22, 344, 80, 344, 40, 344, 600}, blockData.text or "", nil, "^%C\t\n", nil, function(buf)
-		blockData.text = buf
+	self.controls.textEdit = new("ResizableEditControl"):ResizableEditControl({"TOPLEFT", self, "TOPLEFT"}, {0, 22, 344, 80, 344, 40, 344, 600}, localizeCustomModText(blockData.text or ""), nil, "^%C\t\n", nil, function(buf)
+		-- 编辑态显示的是译文，但数据层始终保存可解析的英文原文
+		blockData.text = canonicalizeCustomModText(buf)
 		configTab:AddUndoState()
 		configTab:BuildModList()
 		configTab.build.buildFlag = true
 	end, 16)
+
+	local textEdit = self.controls.textEdit
+	function textEdit:OnFocusGained()
+		self:SetText(localizeCustomModText(blockData.text or ""), false)
+		self.blinkStart = GetTime()
+		self:SelectAll()
+	end
+	function textEdit:OnFocusLost()
+		local canonical = canonicalizeCustomModText(self.buf or "")
+		if canonical ~= (blockData.text or "") then
+			blockData.text = canonical
+			configTab:AddUndoState()
+			configTab:BuildModList()
+			configTab.build.buildFlag = true
+		end
+		-- 未聚焦时交给 inactiveText 按语言显示，缓冲区保留英文原文
+		self:SetText(canonical, false)
+	end
 
 	self.controls.textEdit.inactiveText = function(val)
 		local inactiveText = ""
 		for line in val:gmatch("([^\n]*)\n?") do
 			local strippedLine = StripEscapes(line):match("^%s*(.-)%s*$")
 			local mods, extra = parseCustomModLine(strippedLine)
-			inactiveText = inactiveText .. ((mods and not extra) and colorCodes.MAGIC or colorCodes.UNSUPPORTED) .. (IsKeyDown("ALT") and strippedLine or line) .. "\n"
+			local shownLine = IsKeyDown("ALT") and strippedLine or (I18n.T(strippedLine) or strippedLine)
+			inactiveText = inactiveText .. ((mods and not extra) and colorCodes.MAGIC or colorCodes.UNSUPPORTED) .. shownLine .. "\n"
 		end
 		return inactiveText
 	end
@@ -1369,6 +1424,8 @@ function ConfigTabClass:UpdateCustomModsControls()
 	self.customSection.varControlList = { self.controls.customModsAddBlock }
 
 	for index, block in ipairs(configSet.customModsList) do
+		-- 老构建里残留的中文词缀在界面打开时一次性迁移成英文原文
+		block.text = canonicalizeCustomModText(block.text or "")
 		local blockControl = new("CustomModBlockControl"):CustomModBlockControl({"TOPLEFT", self.customSection, "TOPLEFT"}, {8, 0, 344, 120}, self, index, block)
 		blockControl.shown = function()
 			return not self:IsSectionCollapsed(self.customSection)
