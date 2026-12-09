@@ -119,6 +119,33 @@ def main():
     check("function textEdit:OnFocusLost()" in src_text and "function textEdit:OnFocusGained()" in src_text,
           "离开/进入输入框时规范化与恢复译文")
 
+    # 6) 多行：离开输入框后每行都要独立反查/翻译，不能拼成一行（截图回归）
+    check(r'for line in text:gmatch("([^\n]*\n?)") do' in src_text,
+          "mapCustomModLines 必须保留行尾换行符")
+    lua_lines = new_lua("function StripEscapes(s) return s:gsub('%^%d', '') end")
+    seg_start = src_text.index("local function mapCustomModLines")
+    seg_end = src_text.index("---@class CustomModBlockControl")
+    lua_lines.execute(src_text[seg_start:seg_end] + r'''
+function __canon(text)
+  return mapCustomModLines(text, function(s)
+    if s == "" then return "" end
+    return I18n.ReverseToEnglish(s) or s
+  end)
+end
+function __loc(text)
+  return mapCustomModLines(text, function(s)
+    if s == "" then return "" end
+    return I18n.T(s) or s
+  end)
+end
+''')
+    canon, loc = lua_lines.eval("__canon"), lua_lines.eval("__loc")
+    zh_two = "击中伤害对稀有怪物提高 47%\n物理攻击伤害上限总增 10%"
+    en_two = ("47% increased Damage with Hits against rare and unique enemies\n"
+              "10% more Maximum Physical Attack Damage")
+    check(canon(zh_two) == en_two, "两行中文分别反查为英文，保留换行: %r" % canon(zh_two))
+    check(loc(canon(zh_two)) == zh_two, "两行英文存储后中文界面逐行还原: %r" % loc(canon(zh_two)))
+
     if failures:
         print("\n失败 %d 项" % len(failures))
         raise SystemExit(1)

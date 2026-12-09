@@ -30,7 +30,7 @@ end
 -- inactiveText 再按当前语言显示，因此切到英文界面后词缀自然显示英文。
 local function mapCustomModLines(text, fn)
 	local out = { }
-	for line in text:gmatch("([^\n]*)\n?") do
+	for line in text:gmatch("([^\n]*\n?)") do
 		local hasNL = line:match("\n$") ~= nil
 		local body = hasNL and line:sub(1, -2) or line
 		local stripped = StripEscapes(body):match("^%s*(.-)%s*$")
