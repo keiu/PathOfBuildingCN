@@ -99,6 +99,7 @@
 | `tools/_test_eldritch_mod_labels.py` | 回归：焚界者/裂界者「修正」下拉具体数值词缀串 |
 | `tools/_test_flask_affix_labels.py` | 回归：药剂基底前缀/后缀下拉 # 静态词缀 |
 | `tools/_test_placeholder_dup.py` | 回归：动态模板译文不得把固定值误写成重复占位符（roll 值误填） |
+| `tools/_test_viscera_dedup.py` | 回归：Viscera 物品库同名条目去重（MED 名显示 MED 词缀） |
 | `tools/_test_enchant_slashes.py` | 回归：附魔弹窗含 '/' 整串词缀（含 poedb 庄园覆盖） |
 | `tools/fix_machine_translations_official.py` | 按官方源修正含英文残词/机翻句式的词条 |
 | `tools/fix_eldritch_implicit.py` | 按 poedb 中文生成焚界者/裂界者隐式词缀下拉「类型」静态模板词条 |
