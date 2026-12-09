@@ -39,6 +39,12 @@ def main():
     cases = {
         "物理攻击伤害上限总增 10%": "10% more Maximum Physical Attack Damage",
         "物理攻击伤害上限总增10%": "10% more Maximum Physical Attack Damage",
+        # 官方英文 "against Rare monsters" 会被 parseMod 留下未识别尾巴，
+        # 反查时改用解析器认识的同义写法，确保自定义修正框显示生效。
+        "击中伤害对稀有怪物提高 47%":
+            "47% increased Damage with Hits against rare and unique enemies",
+        "击中伤害对稀有怪物提高47%":
+            "47% increased Damage with Hits against rare and unique enemies",
         "+(10-12)% 物理持续伤害加成": "+(10-12)% to Physical Damage over Time Multiplier",
         "暴击时有 27% 的几率获得 1 充能":
             "27% chance to gain a Flask Charge when you deal a Critical Strike",

@@ -1568,6 +1568,12 @@ end
 local reverseBuilt = false
 local revExact = { }        -- norm(zh) -> 英文原文（首个/最短）
 local revTemplates = { }    -- { en, zhPat 分段, fields }
+-- 简中汉化：少数官方英文词缀虽然词典有译文，但 modLib.parseMod 无法完整解析
+-- （会把 "against Rare monsters" 当未识别尾巴），自定义修正框会显示无效。
+-- 这里只改「反查回英文」的输出，改成 PoB 解析器认识的同义写法；显示层译文不动。
+local reverseParseOverrides = {
+	["{0}% increased Damage with Hits against Rare monsters"] = "{0}% increased Damage with Hits against rare and unique enemies",
+}
 local function buildReverseIndex()
 	if reverseBuilt then return end
 	reverseBuilt = true
@@ -1648,8 +1654,9 @@ function I18n.ReverseToEnglish(s)
 					vals[seg.field] = key:sub(pos, p - 1)
 				end
 			end
-			if matched and pos == #key + 1 then
-				local filled, nfill = t.en:gsub("{(%d+)([^}]*)}", function(n, fmt)
+		if matched and pos == #key + 1 then
+			local outEn = reverseParseOverrides[t.en] or t.en
+			local filled, nfill = outEn:gsub("{(%d+)([^}]*)}", function(n, fmt)
 					local v = vals[tonumber(n)]
 					if v == nil or v == "" then return "{" .. n .. fmt .. "}" end
 					if fmt == ":+d" and not v:match("^[+-]") then v = "+" .. v end
