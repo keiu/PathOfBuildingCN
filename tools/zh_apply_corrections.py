@@ -821,5 +821,21 @@ if _CLUSTER_ENCHANT_FIX_FILE.exists():
     for _filename, _entries in _cluster_fixes.items():
         ENTRIES.setdefault(_filename, {}).update(_entries)
 
+# 2026-12-09：添加隐式词缀弹窗（焚界者/裂界者）类型下拉的 # / ## 静态模板。
+# 清单由 tools/fix_eldritch_implicit.py 按 cn 官方译文生成；用 update 覆盖旧值。
+_ELDRITCH_FIX_FILE = Path(__file__).resolve().parent / "data" / "eldritch_implicit_corrections.json"
+if _ELDRITCH_FIX_FILE.exists():
+    _eldritch_fixes = json.loads(_ELDRITCH_FIX_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _eldritch_fixes.items():
+        ENTRIES.setdefault(_filename, {}).update(_entries)
+
+# 2026-12-09：附魔弹窗中含 '/' 的整串（庄园/夺宝等多段附魔）。
+# 清单由 tools/fix_enchant_slashes.py 按 cn 官方译文生成；用 update 覆盖旧值。
+_ENCHANT_SLASH_FILE = Path(__file__).resolve().parent / "data" / "enchant_slash_corrections.json"
+if _ENCHANT_SLASH_FILE.exists():
+    _enchant_slash_fixes = json.loads(_ENCHANT_SLASH_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _enchant_slash_fixes.items():
+        ENTRIES.setdefault(_filename, {}).update(_entries)
+
 if __name__ == "__main__":
     sys.exit(main())

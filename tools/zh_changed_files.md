@@ -57,6 +57,7 @@
 | `Classes/GemSelectControl.lua` | 宝石选择支持中文搜索（中文反查英文 key） |
 | `Classes/GemTooltip.lua` | 宝石 description 绘制前翻译，解决换行描述不生效 |
 | `Classes/ItemDBControl.lua` | 物品库中文搜索：反查词典英文 key 再过滤 item.name |
+| `Classes/ItemsTab.lua` | 汉化相关修改 |
 | `Classes/NotableDBControl.lua` | 汉化相关修改 |
 | `Classes/PassiveTreeView.lua` | 天赋树中文搜索匹配修复（布尔判断与大小写查询） |
 | `Classes/SkillListControl.lua` | 技能组标签按逗号拆分逐段翻译，保留分隔符与状态标记 |
@@ -66,6 +67,7 @@
 | `Classes/TreeTab.lua` | 永恒珠宝搜索弹窗 Realm 增加 PC国服，打开交易链接跳转国服交易站 |
 | `Launch.lua` | 启动时尽早载入 I18n 模块，确保在其它模块绘制前装好 hook |
 | `Modules/AddImplicitPopup.lua` | 添加基底弹窗缺少 data.itemMods 时的 nil 守卫，避免崩溃 |
+| `Modules/Main.lua` | 汉化相关修改 |
 | `Modules/StatDescriber.lua` | 词缀描述在 gsub 前先经 I18n.T 翻译 |
 
 ## 二、运行时（runtime/）
