@@ -25,8 +25,14 @@ function LoadModule(n) return assert(loadfile(ROOT .. "/src/" .. n .. ".lua"))()
 colorCodes = setmetatable({}, { __index = function() return "^7" end })
 launch = { devMode = false }
 main = { defaultItemAffixQuality = 0.5 }
+function main:OpenPopup() end
+function main:ClosePopup() end
+itemLib = { applyRange = function(line) return line end }
 function newClass(...) return {} end
-function new(...) return setmetatable({}, { __index = function() return function() end end }) end
+function new(...)
+  local o = {}
+  return setmetatable(o, { __index = function(t) return t end, __call = function(t) return t end })
+end
 """ % (ROOT, ROOT))
 lua.execute("data = { viscera = LoadModule('Data/Viscera') }")
 lua.execute("CovenQueenMods = require('Modules.CovenQueenMods')")
@@ -46,6 +52,10 @@ tpl = lua.eval("CovenQueenMods.templateOf('(10-12)% more Maximum Physical Attack
 check("#" in str(tpl), "模板归一化: %s" % tpl)
 
 popup_src = Path(ROOT + "/src/Modules/CovenQueenPopup.lua").read_text(encoding="utf-8")
+check("local s_format = string.format" in popup_src,
+      "弹窗模块定义 s_format，打开时不会触发 nil 调用")
+check("if cur and cur.template then" in popup_src,
+      "已有词缀按模板预填，不依赖不存在的 entry 字段")
 check("itemLib.applyRange(line, sel and sel.range" in popup_src,
       "滑块数值走 applyRange 插值显示")
 
@@ -57,6 +67,14 @@ check("MAX_MODS = 4" in popup, "弹窗支持 1-4 条词缀")
 check("SliderControl" in popup and "modSlider" in popup, "每条词缀配数值滑块")
 check("{range:" in Path(ROOT + "/src/Modules/CovenQueenMods.lua").read_text(encoding="utf-8"),
       "range 存档格式说明存在")
+
+bases_dict = Path(ROOT + "/src/Modules/I18n/zh_CN/Bases.lua").read_text(encoding="utf-8")
+check('["Coven Queen\'s Crown"] = "巫会女王之冠"' in bases_dict,
+      "基底中文名为 poedb 译名「巫会女王之冠」")
+
+lua.execute("CovenQueenPopup = require('Modules.CovenQueenPopup')")
+check(lua.eval('function() local item = { name = "Coven Queen\'s Crown", baseName = "Coven Queen\'s Crown", implicitModLines = {} } CovenQueenPopup.OpenCovenQueenPopup({}, item) return true end')(),
+      "CovenQueenPopup.OpenCovenQueenPopup 可正常打开")
 
 if failures:
     print("\n失败 %d 项" % len(failures))

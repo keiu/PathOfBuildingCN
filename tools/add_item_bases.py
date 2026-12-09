@@ -782,7 +782,7 @@ for en, zh in {
     "Ape Talisman":"猿护符", "Rat Talis":"鼠护符",
     "Bonespire Talisman":"骨刺护符", "Breakrib Talisman":"断肋护符",
     "Divine Crown":"神圣王冠", "Archdemon Crown":"大恶魔王冠",
-    "Demon Crown":"恶魔王冠", "Coven Queen's Crown":"女巫女王王冠",
+    "Demon Crown":"恶魔王冠", "Coven Queen's Crown":"巫会女王之冠",
     "Desert Queen's Crown":"沙漠女王王冠", "Imp Crown":"小恶魔王冠",
     "Gale Crown":"疾风王冠", "Winter Crown":"寒冬王冠",
     "Paladin Crown":"圣骑士王冠", "Magistrate Crown":"地方官王冠",
