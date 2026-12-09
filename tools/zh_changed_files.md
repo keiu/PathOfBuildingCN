@@ -95,7 +95,12 @@
 | `tools/fill_stat_descriptions_main_official.py` | 按官方源补 stat_descriptions 未译词缀 |
 | `tools/fill_unique_mods_from_official.py` | 从 Unique 数据补入官方词缀模板/整行词条 |
 | `tools/final_check.py` | 词典译文字符与当前字体包码位覆盖校验（缺字检查） |
+| `tools/_test_eldritch_implicit.py` | 回归：焚界者/裂界者隐式词缀下拉静态模板 |
+| `tools/_test_enchant_slashes.py` | 回归：附魔弹窗含 '/' 整串词缀（含 poedb 庄园覆盖） |
 | `tools/fix_machine_translations_official.py` | 按官方源修正含英文残词/机翻句式的词条 |
+| `tools/fix_eldritch_implicit.py` | 按 poedb 中文生成焚界者/裂界者隐式词缀下拉词条 |
+| `tools/fix_enchant_slashes.py` | 补齐附魔弹窗含 '/' 整串词缀译文 |
+| `tools/fix_poedb_enchants.py` | 按 poedb 中文页校对夺宝并覆盖庄园 14 条品质附魔译文 |
 | `tools/fix_stat_descriptions_official.py` | 按国服天赋树官方译文修正 skill_stat_descriptions |
 | `tools/fix_unique_poedb_exact.py` | poedb Unique_item 同 ID 同序号精确配对修正传奇词缀 |
 | `tools/patch_dll_utf8_input.py` | 64 位 SimpleGraphic.dll UTF-8 输入补丁 |
