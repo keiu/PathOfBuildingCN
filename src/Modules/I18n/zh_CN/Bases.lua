@@ -199,7 +199,7 @@ return {
 	["Corundum Flask"] = "刚玉药剂",
 	["Corvine Charm"] = "乌鸦护符",
 	["Courtesan Sword"] = "花魁之剑",
-	["Coven Queen's Crown"] = "女巫女王王冠",
+	["Coven Queen's Crown"] = "巫会女王之冠",
 	["Crack Mace"] = "开裂锤",
 	["Craicic Talisman"] = "深海魔符",
 	["Crested Tower Shield"] = "荣冠塔盾",

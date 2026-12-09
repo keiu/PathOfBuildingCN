@@ -4,6 +4,7 @@
 -- 该内脏与其他内脏不同，可选择 1-4 条基底词缀；带数值范围的词缀配可拖动滑块。
 --
 local t_insert = table.insert
+local s_format = string.format
 
 local CovenQueenMods = require("Modules.CovenQueenMods")
 local M = { }
@@ -29,7 +30,7 @@ function M.OpenCovenQueenPopup(itemsTab, displayItem)
 	local used = { }
 	for i = 1, MAX_MODS do
 		local cur = current[i]
-		if cur and cur.entry then
+		if cur and cur.template then
 			local idx
 			for j, option in ipairs(modList) do
 				if option.entry and option.entry.template == cur.template then
