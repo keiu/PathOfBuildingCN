@@ -206,7 +206,12 @@ function main:Init()
 			local newItem = new("Item"):Item(raw, "NORMAL", true)
 			if newItem.base then
 				newItem:BuildAndParseRaw()
-				self.visceraDB.list[newItem.name] = newItem
+				-- 简中汉化：上游 Viscera.lua 存在同名重复条目（如 Crustacean's Claw
+				-- 同时有 MED「Adds (8-12)...」与 HIGH「(10-12)% more Maximum...」两档），
+				-- 原本后者覆盖前者导致 MED 名显示 HIGH 词缀。保留首次出现的正确条目。
+				if not self.visceraDB.list[newItem.name] then
+					self.visceraDB.list[newItem.name] = newItem
+				end
 			elseif launch.devMode then
 				ConPrintf("Viscera DB unrecognised item:\n%s", raw)
 			end
