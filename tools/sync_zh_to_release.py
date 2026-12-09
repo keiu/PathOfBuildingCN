@@ -502,6 +502,8 @@ DIRECT_COPY = [
     "Classes/CompareBuySimilar.lua",  # 买同款窗口汉化 + PC国服交易站链接
     "Classes/TreeTab.lua",  # 永恒珠宝搜索弹窗 PC国服交易链接
     "Classes/ItemsTab.lua",  # 变体下拉框裸名翻译（Variant: 前缀词典 key）
+    "Classes/ConfigTab.lua",  # 自定义修正框：中文词缀反查回英文再解析
+    "Modules/ConfigModBrowser.lua",  # 添加修正弹窗：中文搜索命中英文词缀
     "Modules/Main.lua",  # 隐藏「更新已就绪/检查更新」按钮，避免误更新覆盖汉化
 ]
 
