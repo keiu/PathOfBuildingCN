@@ -845,5 +845,13 @@ if _POEDB_ENCHANT_FILE.exists():
     for _filename, _entries in _poedb_enchant_fixes.items():
         ENTRIES.setdefault(_filename, {}).update(_entries)
 
+# 2026-12-09：焚界者/裂界者「修正」下拉框的具体数值词缀串（非 # 静态模板，
+# 由 tools/fix_eldritch_mod_labels.py 按 cn 官方模板回填生成）。
+_ELDRITCH_MOD_LABEL_FILE = Path(__file__).resolve().parent / "data" / "eldritch_mod_label_corrections.json"
+if _ELDRITCH_MOD_LABEL_FILE.exists():
+    _eldritch_mod_label_fixes = json.loads(_ELDRITCH_MOD_LABEL_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _eldritch_mod_label_fixes.items():
+        ENTRIES.setdefault(_filename, {}).update(_entries)
+
 if __name__ == "__main__":
     sys.exit(main())
