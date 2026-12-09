@@ -1553,6 +1553,119 @@ function I18n.ReverseLookupEnglishNames(query)
 	return out
 end
 
+-- ---------------------------------------------------------------------------
+-- 中文词缀反查回英文原文：配置页「自定义修正」框允许玩家粘贴词缀文本，但
+--   modLib.parseMod() 只认英文原文，粘贴中文译文会解析失败、加成不生效。
+--   界面上看到的中文是 I18n.T() 的产物，这里做逆运算，把译文还原成英文原文
+--   再交给 parseMod。仅当输入含非 ASCII（中文）时才走这条路径，英文原文原样返回。
+--
+--   索引来源与 I18n.T 完全同源（同一张 dict），因此只要界面能显示的词缀，
+--   这里就能反查回去。两类词条都支持：
+--     1) 精确词条（无占位符）："物理攻击伤害上限总增 10%" -> "10% more ..."
+--     2) 数值模板（{0}/{1}）："(10-12)% 物理持续伤害加成" 之类，按占位符回填。
+--   比较用 NormalizeSearchText 忽略空白/标点差异（玩家常手动去掉空格）。
+-- ---------------------------------------------------------------------------
+local reverseBuilt = false
+local revExact = { }        -- norm(zh) -> 英文原文（首个/最短）
+local revTemplates = { }    -- { en, zhPat 分段, fields }
+local function buildReverseIndex()
+	if reverseBuilt then return end
+	reverseBuilt = true
+	for en, zh in pairs(dict) do
+		if type(en) == "string" and type(zh) == "string" and en:find("[A-Za-z]") then
+			local nzh = I18n.NormalizeSearchText(zh)
+			if nzh ~= "" then
+				if not en:find("{") and not zh:find("{") then
+					if revExact[nzh] == nil or #en < #revExact[nzh] then
+						revExact[nzh] = en
+					end
+				elseif zh:find("{") then
+					local enFields = { }
+					for n in en:gmatch("{(%d+)") do enFields[tonumber(n)] = true end
+					local zhFields, segs, last = { }, { }, 1
+					local ok = true
+					for pos, fld in zh:gmatch("(){(%d+)") do
+						if pos > last then segs[#segs + 1] = zh:sub(last, pos - 1) end
+						segs[#segs + 1] = { field = tonumber(fld) }
+						zhFields[tonumber(fld)] = true
+						last = zh:find("}", pos) + 1
+					end
+					segs[#segs + 1] = zh:sub(last)
+					for n in pairs(zhFields) do
+						if not enFields[n] then ok = false end
+					end
+					for n in pairs(enFields) do
+						if not zhFields[n] then ok = false end
+					end
+					if ok and #segs > 0 then
+						revTemplates[#revTemplates + 1] = { en = en, segs = segs }
+					end
+				end
+			end
+		end
+	end
+	-- 字面量更长的模板优先，避免短模板抢先命中
+	table.sort(revTemplates, function(a, b)
+		local la, lb = 0, 0
+		for _, s in ipairs(a.segs) do if type(s) == "string" then la = la + #s end end
+		for _, s in ipairs(b.segs) do if type(s) == "string" then lb = lb + #s end end
+		return la > lb
+	end)
+end
+
+local reverseCache = { }
+function I18n.ReverseToEnglish(s)
+	if not I18n.enabled or type(s) ~= "string" or s == "" then return nil end
+	if not I18n.HasNonASCII(s) then return s end
+	local cached = reverseCache[s]
+	if cached ~= nil then return cached end
+	buildReverseIndex()
+	local key = I18n.NormalizeSearchText(s)
+	local out = revExact[key]
+	if not out then
+		-- 模板匹配：按 zh 分段抓出数值，回填到 en 模板
+		for _, t in ipairs(revTemplates) do
+			local pos, vals, matched = 1, { }, true
+			for i = 1, #t.segs do
+				local seg = t.segs[i]
+				if type(seg) == "string" then
+					local lit = I18n.NormalizeSearchText(seg)
+					if i == 1 then
+						if key:sub(1, #lit) ~= lit then matched = false; break end
+					else
+						local p = key:find(lit, pos, true)
+						if not p then matched = false; break end
+						pos = p
+					end
+					pos = pos + #lit
+				else
+					-- 字段：值 = pos 到下一个字面量起点之间的文本
+					local nextSeg = t.segs[i + 1]
+					if type(nextSeg) ~= "string" then matched = false; break end
+					local lit = I18n.NormalizeSearchText(nextSeg)
+					local p = key:find(lit, pos, true)
+					if not p then matched = false; break end
+					vals[seg.field] = key:sub(pos, p - 1)
+				end
+			end
+			if matched and pos == #key + 1 then
+				local filled, nfill = t.en:gsub("{(%d+)([^}]*)}", function(n, fmt)
+					local v = vals[tonumber(n)]
+					if v == nil or v == "" then return "{" .. n .. fmt .. "}" end
+					if fmt == ":+d" and not v:match("^[+-]") then v = "+" .. v end
+					return v
+				end)
+				if nfill > 0 and not filled:find("{", 1, true) and filled:find("[A-Za-z]") then
+					out = filled
+					break
+				end
+			end
+		end
+	end
+	reverseCache[s] = out or false
+	return out
+end
+
 local T = I18n.T
 
 -- ---------------------------------------------------------------------------

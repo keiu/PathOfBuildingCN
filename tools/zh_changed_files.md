@@ -53,6 +53,7 @@
 | `Modules/I18n/zh_CN/tree_stats.lua` | 新增词典：天赋节点属性 |
 | `Modules/I18n/zh_CN/unique_mods.lua` | 新增词典：传奇专属词缀（StatDescriptions 未覆盖部分） |
 | `Classes/CompareBuySimilar.lua` | 买同款窗口汉化；Realm 增加 PC国服，国际服链接保持不变 |
+| `Classes/ConfigTab.lua` | 自定义修正框：粘贴中文词缀先反查回英文原文再交给 parseMod，使加成生效 |
 | `Classes/EditControl.lua` | UTF-8/GBK 输入归一化；移除粘贴路径的 gsub，修复中文变 ?? |
 | `Classes/GemSelectControl.lua` | 宝石选择支持中文搜索（中文反查英文 key） |
 | `Classes/GemTooltip.lua` | 宝石 description 绘制前翻译，解决换行描述不生效 |
@@ -67,6 +68,8 @@
 | `Classes/TreeTab.lua` | 永恒珠宝搜索弹窗 Realm 增加 PC国服，打开交易链接跳转国服交易站 |
 | `Launch.lua` | 启动时尽早载入 I18n 模块，确保在其它模块绘制前装好 hook |
 | `Modules/AddImplicitPopup.lua` | 添加基底弹窗缺少 data.itemMods 时的 nil 守卫，避免崩溃 |
+| `Modules/ConfigModBrowser.lua` | 添加修正弹窗搜索支持中文（对原文+译文变体做匹配） |
+| `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持 |
 | `Modules/Main.lua` | 汉化相关修改 |
 | `Modules/StatDescriber.lua` | 词缀描述在 gsub 前先经 I18n.T 翻译 |
 
@@ -100,6 +103,7 @@
 | `tools/_test_flask_affix_labels.py` | 回归：药剂基底前缀/后缀下拉 # 静态词缀 |
 | `tools/_test_placeholder_dup.py` | 回归：动态模板译文不得把固定值误写成重复占位符（roll 值误填） |
 | `tools/_test_viscera_dedup.py` | 回归：Viscera 物品库同名条目去重（MED 名显示 MED 词缀） |
+| `tools/_test_custom_mod_chinese.py` | 回归：自定义修正中文词缀反查英文 + Mod Browser 中文搜索 |
 | `tools/_test_enchant_slashes.py` | 回归：附魔弹窗含 '/' 整串词缀（含 poedb 庄园覆盖） |
 | `tools/fix_machine_translations_official.py` | 按官方源修正含英文残词/机翻句式的词条 |
 | `tools/fix_eldritch_implicit.py` | 按 poedb 中文生成焚界者/裂界者隐式词缀下拉「类型」静态模板词条 |
@@ -118,4 +122,4 @@
 
 ## 四、发布目录（PathOfBuildingCommunityCN/）
 
-由 `tools/sync_zh_to_release.py` 自动同步：词典核心与 42 个词典、13 个 Lua 修改、补丁版 DLL、中文字体、自动更新守卫；每次覆盖前备份到 `_zh_sync_backup_<时间戳>/`。
+由 `tools/sync_zh_to_release.py` 自动同步：词典核心与 42 个词典、15 个 Lua 修改、补丁版 DLL、中文字体、自动更新守卫；每次覆盖前备份到 `_zh_sync_backup_<时间戳>/`。

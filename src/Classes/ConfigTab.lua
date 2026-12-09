@@ -15,6 +15,16 @@ local varList = require("Modules.ConfigOptions")
 local configVisibility = require("Modules.ConfigVisibility")
 local configModBrowser = require("Modules.ConfigModBrowser")
 
+-- 简中汉化：「自定义修正」框允许粘贴词缀文本，但 parseMod 只认英文原文。
+-- 玩家从界面复制的中文译文先反查回英文，再交给解析器；英文路径原样返回。
+local function parseCustomModLine(strippedLine)
+	local line = strippedLine
+	if I18n and I18n.ReverseToEnglish then
+		line = I18n.ReverseToEnglish(strippedLine) or strippedLine
+	end
+	return modLib.parseMod(line)
+end
+
 ---@class CustomModBlockControl: ControlHost, Control
 local CustomModBlockClass = newClass("CustomModBlockControl", "ControlHost", "Control")
 
@@ -89,7 +99,7 @@ function CustomModBlockClass:CustomModBlockControl(anchor, rect, configTab, bloc
 		local inactiveText = ""
 		for line in val:gmatch("([^\n]*)\n?") do
 			local strippedLine = StripEscapes(line):match("^%s*(.-)%s*$")
-			local mods, extra = modLib.parseMod(strippedLine)
+			local mods, extra = parseCustomModLine(strippedLine)
 			inactiveText = inactiveText .. ((mods and not extra) and colorCodes.MAGIC or colorCodes.UNSUPPORTED) .. (IsKeyDown("ALT") and strippedLine or line) .. "\n"
 		end
 		return inactiveText
@@ -1170,7 +1180,7 @@ function ConfigTabClass:BuildModList()
 				hasBlockText = true
 				for line in block.text:gmatch("([^\n]*)\n?") do
 					local strippedLine = StripEscapes(line):match("^%s*(.-)%s*$")
-					local mods, extra = modLib.parseMod(strippedLine)
+					local mods, extra = parseCustomModLine(strippedLine)
 					if mods and not extra then
 						local source = "Custom:" .. (block.title or "Default")
 						for i = 1, #mods do
@@ -1189,7 +1199,7 @@ function ConfigTabClass:BuildModList()
 	if not hasBlockText and input.customMods and #input.customMods > 0 then
 		for line in input.customMods:gmatch("([^\n]*)\n?") do
 			local strippedLine = StripEscapes(line):match("^%s*(.-)%s*$")
-			local mods, extra = modLib.parseMod(strippedLine)
+			local mods, extra = parseCustomModLine(strippedLine)
 			if mods and not extra then
 				local source = "Custom"
 				for i = 1, #mods do

@@ -2,8 +2,7 @@ local M = {}
 
 local t_insert = table.insert
 
-local function fuzzyScore(modText, searchStr, words)
-	local modLower = modText:lower()
+local function fuzzyScoreOne(modLower, searchStr, words)
 	if modLower:find(searchStr, 1, true) then
 		return 1
 	end
@@ -35,6 +34,20 @@ local function fuzzyScore(modText, searchStr, words)
 		end
 	end
 	return nil
+end
+-- 简中汉化：列表文本是英文原文，玩家可能用中文搜索。I18n.SearchVariants 给出
+-- 「原文 + 译文 + 去空格版」的匹配目标，中文查询逐变体取最优名次；英文路径不变。
+local function fuzzyScore(modText, searchStr, words)
+	local best
+	if I18n and I18n.HasNonASCII and I18n.HasNonASCII(searchStr) then
+		for _, variant in ipairs(I18n.SearchVariants(modText)) do
+			local rank = fuzzyScoreOne(variant, searchStr, words)
+			if rank and (not best or rank < best) then best = rank end
+		end
+	else
+		best = fuzzyScoreOne(modText:lower(), searchStr, words)
+	end
+	return best
 end
 local modTemplateCache = {}
 ---@param modText string
