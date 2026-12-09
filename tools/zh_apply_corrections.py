@@ -837,5 +837,13 @@ if _ENCHANT_SLASH_FILE.exists():
     for _filename, _entries in _enchant_slash_fixes.items():
         ENTRIES.setdefault(_filename, {}).update(_entries)
 
+# 2026-12-09：庄园/夺宝附魔按 poedb 中文页钉住。夺宝含 '/' 词条已在上一步核对一致；
+# 庄园 14 条（品质不会增加其 …）用 poedb 官方译法覆盖 cn 机翻。
+_POEDB_ENCHANT_FILE = Path(__file__).resolve().parent / "data" / "poedb_enchant_corrections.json"
+if _POEDB_ENCHANT_FILE.exists():
+    _poedb_enchant_fixes = json.loads(_POEDB_ENCHANT_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _poedb_enchant_fixes.items():
+        ENTRIES.setdefault(_filename, {}).update(_entries)
+
 if __name__ == "__main__":
     sys.exit(main())

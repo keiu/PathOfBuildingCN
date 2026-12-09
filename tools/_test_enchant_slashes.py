@@ -33,14 +33,20 @@ def main():
     T = lua.eval("function(s) return I18n.T(s) end")
 
     entries = json.loads(DATA.read_text(encoding="utf-8"))["Common.lua"]
-    print("词条数:", len(entries))
+    poedb = json.loads((Path(__file__).resolve().parent / "data" / "poedb_enchant_corrections.json").read_text(encoding="utf-8"))["Common.lua"]
+    print("词条数:", len(entries), "poedb 覆盖:", len(poedb))
 
     samples = {
-        "Quality does not increase Defences/Grants +1 to Maximum Life per 2% Quality": "品质不提高防御属性/每 2% 品质 +1 最大生命",
-        "Quality does not increase Physical Damage/Grants 1% increased Accuracy per 2% Quality": None,
+        # 庄园 14 条按 poedb 中文页钉住，非 cn CSV 机翻。
+        "Quality does not increase Defences/Grants +1 to Maximum Life per 2% Quality": "品质不会增加其防御/品质每增加2%，最多增加1点生命",
+        "Quality does not increase Physical Damage/Grants 1% increased Accuracy per 2% Quality": "品质不会增加其物理伤害/品质每增加2%，精度增加1%",
+        "Quality does not increase Physical Damage/1% increased Critical Strike Chance per 4% Quality": "品质不会增加其物理伤害/品质每增加4%，暴击率增加1%",
         "(25-35)% reduced Charges per use/Gains no Charges during Effect": None,
         "+5% chance to Suppress Spell Damage if you've/taken Spell Damage Recently": "若近期承受过法术伤害，则有 +5% 几率压制法术伤害",
     }
+    for key, value in poedb.items():
+        check(T(key) == value, "poedb 庄园译文不符: %s -> %s (期望 %s)" % (key, T(key), value))
+    entries.update(poedb)
     for key, expected in samples.items():
         got = T(key)
         print("%s -> %s" % (key, got))
