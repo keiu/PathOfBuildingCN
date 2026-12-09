@@ -853,5 +853,12 @@ if _ELDRITCH_MOD_LABEL_FILE.exists():
     for _filename, _entries in _eldritch_mod_label_fixes.items():
         ENTRIES.setdefault(_filename, {}).update(_entries)
 
+# 2026-12-09：药剂「修改基底」前缀/后缀下拉框的 # 静态模板词缀串。
+_FLASK_AFFIX_LABEL_FILE = Path(__file__).resolve().parent / "data" / "flask_affix_label_corrections.json"
+if _FLASK_AFFIX_LABEL_FILE.exists():
+    _flask_affix_label_fixes = json.loads(_FLASK_AFFIX_LABEL_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _flask_affix_label_fixes.items():
+        ENTRIES.setdefault(_filename, {}).update(_entries)
+
 if __name__ == "__main__":
     sys.exit(main())
