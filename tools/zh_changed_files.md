@@ -98,12 +98,14 @@
 | `tools/_test_eldritch_implicit.py` | 回归：焚界者/裂界者隐式词缀下拉静态模板（类型） |
 | `tools/_test_eldritch_mod_labels.py` | 回归：焚界者/裂界者「修正」下拉具体数值词缀串 |
 | `tools/_test_flask_affix_labels.py` | 回归：药剂基底前缀/后缀下拉 # 静态词缀 |
+| `tools/_test_placeholder_dup.py` | 回归：动态模板译文不得把固定值误写成重复占位符（roll 值误填） |
 | `tools/_test_enchant_slashes.py` | 回归：附魔弹窗含 '/' 整串词缀（含 poedb 庄园覆盖） |
 | `tools/fix_machine_translations_official.py` | 按官方源修正含英文残词/机翻句式的词条 |
 | `tools/fix_eldritch_implicit.py` | 按 poedb 中文生成焚界者/裂界者隐式词缀下拉「类型」静态模板词条 |
 | `tools/fix_eldritch_mod_labels.py` | 按 cn 官方模板回填焚界者/裂界者「修正」下拉具体数值词缀串 |
 | `tools/fix_enchant_slashes.py` | 补齐附魔弹窗含 '/' 整串词缀译文 |
 | `tools/fix_flask_affix_labels.py` | 补齐药剂基底前缀/后缀下拉 # 静态词缀译文 |
+| `tools/fix_placeholder_dup.py` | 按 cn 官方译文修正占位符滥用（固定「1」误写成 {0} 导致 roll 值误填） |
 | `tools/fix_poedb_enchants.py` | 按 poedb 中文页校对夺宝并覆盖庄园 14 条品质附魔译文 |
 | `tools/fix_stat_descriptions_official.py` | 按国服天赋树官方译文修正 skill_stat_descriptions |
 | `tools/fix_unique_poedb_exact.py` | poedb Unique_item 同 ID 同序号精确配对修正传奇词缀 |

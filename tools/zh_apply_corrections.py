@@ -860,5 +860,14 @@ if _FLASK_AFFIX_LABEL_FILE.exists():
     for _filename, _entries in _flask_affix_label_fixes.items():
         ENTRIES.setdefault(_filename, {}).update(_entries)
 
+# 2026-12-09：占位符滥用修正。官方译文里固定值「1」被误写成 {0}，
+# 导致 roll 值被重复填入（截图：「暴击时有 27% 的几率获得 27 充能」）。
+# 清单由 tools/fix_placeholder_dup.py 按 cn 官方译文生成；官方本身也重复的条目跳过。
+_PLACEHOLDER_DUP_FILE = Path(__file__).resolve().parent / "data" / "placeholder_dup_corrections.json"
+if _PLACEHOLDER_DUP_FILE.exists():
+    _placeholder_dup_fixes = json.loads(_PLACEHOLDER_DUP_FILE.read_text(encoding="utf-8"))
+    for _filename, _entries in _placeholder_dup_fixes.items():
+        ENTRIES.setdefault(_filename, {}).update(_entries)
+
 if __name__ == "__main__":
     sys.exit(main())
