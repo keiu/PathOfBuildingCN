@@ -69,7 +69,7 @@
 | `Launch.lua` | 启动时尽早载入 I18n 模块，确保在其它模块绘制前装好 hook |
 | `Modules/AddImplicitPopup.lua` | 添加基底弹窗缺少 data.itemMods 时的 nil 守卫，避免崩溃 |
 | `Modules/ConfigModBrowser.lua` | 添加修正弹窗搜索支持中文（对原文+译文变体做匹配） |
-| `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持；对官方英文 "against Rare monsters" 反查改用 parseMod 可完整解析的同义写法 |
+| `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持；反查出口统一把官方英文 "against Rare monsters" 规整为 parseMod 可完整解析的 "against rare and unique enemies" |
 | `Modules/Main.lua` | 汉化相关修改 |
 | `Modules/StatDescriber.lua` | 词缀描述在 gsub 前先经 I18n.T 翻译 |
 

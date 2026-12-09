@@ -1574,6 +1574,12 @@ local revTemplates = { }    -- { en, zhPat 分段, fields }
 local reverseParseOverrides = {
 	["{0}% increased Damage with Hits against Rare monsters"] = "{0}% increased Damage with Hits against rare and unique enemies",
 }
+-- 同一个未识别尾巴会出现在其他稀有怪物伤害模板里，统一在反查出口规整。
+local function reverseEnglishForParse(en)
+	local out = reverseParseOverrides[en] or en
+	out = out:gsub("against [Rr]are [Mm]onsters", "against rare and unique enemies")
+	return out
+end
 local function buildReverseIndex()
 	if reverseBuilt then return end
 	reverseBuilt = true
@@ -1628,6 +1634,9 @@ function I18n.ReverseToEnglish(s)
 	buildReverseIndex()
 	local key = I18n.NormalizeSearchText(s)
 	local out = revExact[key]
+	if out then
+		out = reverseEnglishForParse(out)
+	end
 	if not out then
 		-- 模板匹配：按 zh 分段抓出数值，回填到 en 模板
 		for _, t in ipairs(revTemplates) do
@@ -1655,7 +1664,7 @@ function I18n.ReverseToEnglish(s)
 				end
 			end
 		if matched and pos == #key + 1 then
-			local outEn = reverseParseOverrides[t.en] or t.en
+			local outEn = reverseEnglishForParse(t.en)
 			local filled, nfill = outEn:gsub("{(%d+)([^}]*)}", function(n, fmt)
 					local v = vals[tonumber(n)]
 					if v == nil or v == "" then return "{" .. n .. fmt .. "}" end
