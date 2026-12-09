@@ -2668,4 +2668,10 @@ Nightmarish Wings of Catarina
 Implicits: 1
 +1 to maximum number of Spectres
 ]],
+[[
+Coven Queen's Crown
+Coven Queen's Crown
+Implicits: 1
+(10-12)% more Maximum Physical Attack Damage
+]],
 }
