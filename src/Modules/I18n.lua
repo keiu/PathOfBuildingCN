@@ -1853,6 +1853,19 @@ function I18n.ReverseItemText(raw)
 		end
 	end
 
+	-- 反查可能被多次调用（保存/校验/tooltip/Ctrl+V），Implicits 行必须先去重，
+	-- 否则会出现两行相同的 Implicits: N。
+	local implicitsIdx
+	for i = #entries, 1, -1 do
+		if entries[i].text:match("^Implicits:") then
+			if implicitsIdx then
+				table.remove(entries, i)
+			else
+				implicitsIdx = i
+			end
+		end
+	end
+
 	-- 国服复制格式里，物品等级后的第一个词缀段是基底词缀，第二个才是显式词缀。
 	-- 插入 Implicits: N 让 ParseRaw 按正确数量归类（含多基底/腐化基底）。
 	local itemLevelIdx
@@ -1894,8 +1907,16 @@ function I18n.ReverseItemText(raw)
 				end
 			end
 			if #modSections >= 2 then
-				table.insert(entries, modSections[1].start,
-					{ text = "Implicits: " .. modSections[1].count, translated = true })
+				local implicitsText = "Implicits: " .. modSections[1].count
+				if implicitsIdx and entries[implicitsIdx] and entries[implicitsIdx].text:match("^Implicits:") then
+					entries[implicitsIdx].text = implicitsText
+					if implicitsIdx ~= modSections[1].start then
+						table.insert(entries, modSections[1].start, table.remove(entries, implicitsIdx))
+					end
+				else
+					table.insert(entries, modSections[1].start,
+						{ text = implicitsText, translated = true })
+				end
 			end
 		end
 	end

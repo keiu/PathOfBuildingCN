@@ -104,6 +104,14 @@ check("\nImplicits: 1\nCorrupted Blood" in got,
       "腐化珠宝基底词缀按 1 条隐式归类")
 check(R(EN_ITEM) == EN_ITEM, "英文物品文本原样返回")
 
+# 反查会被保存/校验/tooltip 多次调用，Implicits 行必须幂等去重。
+dup = got.replace("Implicits: 1\n", "Implicits: 1\nImplicits: 1\n", 1)
+dup_out = R(dup)
+check(dup_out.count("Implicits:") == 1,
+      "已有 Implicits 行时反查不会重复插入（避免保存后两行 Implicits）")
+check("Implicits: 1\nCorrupted Blood" in dup_out,
+      "去重后 Implicits 行仍紧贴基底词缀")
+
 # 传奇戒指：2 条基底词缀、中文传奇稀有度、需求等级都要正确映射。
 ZH_RING = """物品类别: 戒指
 稀 有 度: 传奇
