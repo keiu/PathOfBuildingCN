@@ -300,6 +300,51 @@ function convertUTF8to16(text, offset)
 	return table.concat(out)
 end
 
+-- 旧版会把所有 128-255 字节统一替换成 '?'。在 UTF-8 中文下这会逐字节打碎汉字，
+-- 因此改为逐字节扫描：合法 UTF-8 序列原样保留，仅孤立/无效的高位字节按旧规则替换。
+-- 注意：\228 / \246 等单字节映射只能作用于孤立字节，不能作用于汉字里的 UTF-8 前导字节。
+local CP1252_SINGLE_REPLACEMENTS = {
+	[0x96] = "-", -- U+2013 EN DASH
+	[0x97] = "-", -- U+2014 EM DASH
+	[0xE4] = "a", -- U+00E4 LATIN SMALL LETTER A WITH DIAERESIS
+	[0xF6] = "o", -- U+00F6 LATIN SMALL LETTER O WITH DIAERESIS
+}
+
+local function sanitiseUnsupportedBytes(text)
+	local out, n = { }, #text
+	local i = 1
+	while i <= n do
+		local c = text:byte(i)
+		if c < 0x80 then
+			out[#out + 1] = text:sub(i, i)
+			i = i + 1
+		else
+			local len
+			if c >= 0xC2 and c <= 0xDF then
+				len = 2
+			elseif c >= 0xE0 and c <= 0xEF then
+				len = 3
+			elseif c >= 0xF0 and c <= 0xF4 then
+				len = 4
+			end
+			if len and i + len - 1 <= n then
+				local seq = text:sub(i, i + len - 1)
+				if utf8.len(seq) == 1 then
+					out[#out + 1] = seq
+					i = i + len
+				else
+					out[#out + 1] = CP1252_SINGLE_REPLACEMENTS[c] or "?"
+					i = i + 1
+				end
+			else
+				out[#out + 1] = CP1252_SINGLE_REPLACEMENTS[c] or "?"
+				i = i + 1
+			end
+		end
+	end
+	return table.concat(out)
+end
+
 --- Clean item text by removing or replacing unsupported or redundant characters or sequences
 ---@param text string
 ---@return string
@@ -307,7 +352,8 @@ function sanitiseText(text)
 	if not text then return nil end
 	-- Something something unicode support something grumble
 	-- Only do these replacements if a char from 128-255 or '<' is found first
-	return text:find("[\128-\255<]") and text
+	if not text:find("[\128-\255<]") then return text end
+	local out = text
 		:gsub("%b<>", "")
 		:gsub("\226\128\144", "-") -- U+2010 HYPHEN
 		:gsub("\226\128\145", "-") -- U+2011 NON-BREAKING HYPHEN
@@ -319,14 +365,7 @@ function sanitiseText(text)
 		:gsub("\226\136\146", "-") -- U+2212 MINUS SIGN
 		:gsub("\195\164", "a") -- U+00E4 LATIN SMALL LETTER A WITH DIAERESIS
 		:gsub("\195\182", "o") -- U+00F6 LATIN SMALL LETTER O WITH DIAERESIS
-		-- single-byte: Windows-1252 and similar
-		:gsub("\150", "-") -- U+2013 EN DASH
-		:gsub("\151", "-") -- U+2014 EM DASH
-		:gsub("\228", "a") -- U+00E4 LATIN SMALL LETTER A WITH DIAERESIS
-		:gsub("\246", "o") -- U+00F6 LATIN SMALL LETTER O WITH DIAERESIS
-		-- unsupported
-		:gsub("[\128-\255]", "?")
-		or text
+	return sanitiseUnsupportedBytes(out)
 end
 
 -- Convert int to 4 bytes string

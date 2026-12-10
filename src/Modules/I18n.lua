@@ -1713,6 +1713,77 @@ function I18n.ReverseToEnglish(s)
 	return out
 end
 
+-- ---------------------------------------------------------------------------
+-- 国服官网复制的物品文本 → PoB 可解析的英文物品文本。
+-- 编辑框里保留中文显示，解析/校验/tooltip 时再走这里反查，避免把中文硬塞给
+-- 只认英文模板的 ItemClass:ParseRaw。未知行（如稀有物品名、风味文本）原样保留。
+-- ---------------------------------------------------------------------------
+local ITEM_TEXT_LABELS = {
+	["物品类别"] = "Item Class",
+	["稀有度"] = "Rarity",
+	["物品等级"] = "Item Level",
+	["需求等级"] = "Required Level",
+	["等级"] = "Level",
+	["已腐化"] = "Corrupted",
+}
+local ITEM_TEXT_DROP_PREFIXES = {
+	"出售获得通货",
+	"Sells for",
+}
+
+-- Lua 模式的字符类按字节工作，不能把全角冒号的多字节序列放进 [^...]，
+-- 否则会误命中汉字里的某个字节。先按半角冒号匹配，再对全角冒号做纯字节查找。
+local function splitItemTextLabelValue(core)
+	local label, value = core:match("^([^:]+):%s*(.-)$")
+	if label then return label:gsub("%s+$", ""), value end
+	local p = core:find("：", 1, true)
+	if p then
+		return core:sub(1, p - 1):gsub("%s+$", ""), core:sub(p + 1):gsub("^%s+", "")
+	end
+end
+
+local function reverseItemTextLine(line)
+	local body = line:gsub("\r$", "")
+	local core = body:match("^%s*(.-)%s*$") or body
+	if core == "" then return body end
+
+	local label, value = splitItemTextLabelValue(core)
+	if label then
+		local plainLabel = label:gsub("%s+", "")
+		local enLabel = ITEM_TEXT_LABELS[plainLabel]
+		if enLabel then
+			-- Rarity 由编辑框的稀有度下拉框统一前置，中文行直接丢弃。
+			if enLabel == "Rarity" then return "" end
+			local enValue = I18n.ReverseToEnglish(value) or value
+			return enLabel .. ": " .. enValue
+		end
+		for _, prefix in ipairs(ITEM_TEXT_DROP_PREFIXES) do
+			if plainLabel:find(prefix, 1, true) == 1 then return "" end
+		end
+	end
+
+	local plain = core:gsub("%s+", "")
+	if ITEM_TEXT_LABELS[plain] == "Corrupted" then return "Corrupted" end
+	if not I18n.HasNonASCII(core) then return body end
+	local en = I18n.ReverseToEnglish(core)
+	if en and en ~= core then return en end
+	return body
+end
+
+function I18n.ReverseItemText(raw)
+	if type(raw) ~= "string" or raw == "" or not I18n.HasNonASCII(raw) then return raw end
+	local out = { }
+	for line in raw:gmatch("([^\n]*\n?)") do
+		local hasNL = line:match("\n$") ~= nil
+		local body = hasNL and line:sub(1, -2) or line
+		local converted = reverseItemTextLine(body)
+		if converted ~= "" then
+			out[#out + 1] = converted .. (hasNL and "\n" or "")
+		end
+	end
+	return table.concat(out)
+end
+
 local T = I18n.T
 
 -- ---------------------------------------------------------------------------

@@ -2108,6 +2108,9 @@ end
 
 -- Attempt to create a new item from the given item raw text and sets it as the new display item
 function ItemsTabClass:CreateDisplayItemFromRaw(itemRaw, normalise)
+	if I18n and I18n.ReverseItemText then
+		itemRaw = I18n.ReverseItemText(itemRaw)
+	end
 	local newItem = new("Item"):Item(itemRaw)
 	if newItem.base then
 		if normalise then
@@ -2902,6 +2905,13 @@ function ItemsTabClass:EditDisplayItemText(alsoAddItem)
 			return "Rarity: "..controls.rarity.list[controls.rarity.selIndex].rarity.."\n"..controls.edit.buf
 		end
 	end
+	local function buildParseRaw()
+		local raw = buildRaw()
+		if I18n and I18n.ReverseItemText then
+			return I18n.ReverseItemText(raw)
+		end
+		return raw
+	end
 	controls.rarity = new("DropDownControl"):DropDownControl(nil, {-190, 10, 100, 18}, rarityDropList)
 	controls.edit = new("EditControl"):EditControl(nil, {0, 40, 480, 420}, "", nil, "^%C\t\n", nil, nil, 14)
 	if self.displayItem then
@@ -2914,7 +2924,7 @@ function ItemsTabClass:EditDisplayItemText(alsoAddItem)
 	controls.edit.pasteFilter = sanitiseText
 	controls.save = new("ButtonControl"):ButtonControl(nil, {-45, 470, 80, 20}, self.displayItem and "Save" or "Create", function()
 		local id = self.displayItem and self.displayItem.id
-		self:CreateDisplayItemFromRaw(buildRaw(), not self.displayItem)
+		self:CreateDisplayItemFromRaw(buildParseRaw(), not self.displayItem)
 		self.displayItem.id = id
 		if alsoAddItem then
 			self:AddDisplayItem()
@@ -2922,12 +2932,12 @@ function ItemsTabClass:EditDisplayItemText(alsoAddItem)
 		main:ClosePopup()
 	end, nil, true)
 	controls.save.enabled = function()
-		local item = new("Item"):Item(buildRaw())
+		local item = new("Item"):Item(buildParseRaw())
 		return item.base ~= nil
 	end
 	controls.save.tooltipFunc = function(tooltip)
 		tooltip:Clear()
-		local item = new("Item"):Item(buildRaw())
+		local item = new("Item"):Item(buildParseRaw())
 		if item.base then
 			self:AddItemTooltip(tooltip, item, nil, true)
 		else
