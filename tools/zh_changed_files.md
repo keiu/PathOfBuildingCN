@@ -63,6 +63,7 @@
 | `Classes/PassiveTreeView.lua` | 天赋树中文搜索匹配修复（布尔判断与大小写查询） |
 | `Classes/SkillListControl.lua` | 技能组标签按逗号拆分逐段翻译，保留分隔符与状态标记 |
 | `Classes/SkillsTab.lua` | 技能提示框静态片段与技能名逐段 tr() 翻译 |
+| `Classes/SharedItemListControl.lua` | 共享物品列表在删除按钮旁新增删除全部按钮，带二次确认并清空列表 |
 | `Classes/TimelessJewelListControl.lua` | 永恒珠宝结果 tooltip 逐段翻译，补 t_insert 局部声明 |
 | `Classes/Tooltip.lua` | AddLine 对含换行的整串文本先翻译，避免拆行后漏译 |
 | `Classes/TreeTab.lua` | 永恒珠宝搜索弹窗 Realm 增加 PC国服，打开交易链接跳转国服交易站 |
@@ -112,6 +113,7 @@
 | `tools/_test_custom_mod_chinese.py` | 回归：自定义修正中文反查、英文存储/按语言显示、en_US 反查兼容、多行逐行反查/还原 + Mod Browser 中文搜索 |
 | `tools/_audit_viscera_custommods.py` | 全量审计 Viscera 内脏词缀在自定义修正中文路径下的反查与解析 |
 | `tools/_test_coven_queen.py` | 回归：巫会女王之冠条目、内脏词缀池、1-4 词缀选择弹窗与滑块 |
+| `tools/_test_shared_item_delete_all.py` | 回归：共享物品列表删除全部按钮，含二次确认、清空与发布同步配置 |
 | `tools/_test_enchant_slashes.py` | 回归：附魔弹窗含 '/' 整串词缀（含 poedb 庄园覆盖） |
 | `tools/fix_machine_translations_official.py` | 按官方源修正含英文残词/机翻句式的词条 |
 | `tools/fix_eldritch_implicit.py` | 按 poedb 中文生成焚界者/裂界者隐式词缀下拉「类型」静态模板词条 |
