@@ -115,4 +115,16 @@ return {
 	["fist of war effect modifier"] = "战吼之拳效果修正",
 	["aggregated warcry exerted effect modifier"] = "聚合战吼施加效果修正",
 	["aggregated max warcry exerted effect modifier"] = "聚合最大战吼施加效果修正",
+
+	-- 光环与增益 breakdown：FormatModName 拆出的状态名/effectType 标签（截图反馈）
+	["Self Mana On Kill"] = "自身击杀回魔",
+	["Self Life On Kill"] = "自身击杀回血",
+	["Self Crit Multiplier"] = "自身暴击伤害加成",
+	["Self Crit Chance"] = "自身暴击几率",
+	["Physical Damage Taken"] = "承受的物理伤害",
+	["Aura Debuff"] = "光环减益",
+	["Debuff"] = "减益",
+	["Curse Buff"] = "诅咒增益",
+	["Global"] = "全局",
+	["Global DB"] = "全局数据库",
 }

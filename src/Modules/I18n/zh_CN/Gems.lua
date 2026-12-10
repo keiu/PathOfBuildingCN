@@ -1366,4 +1366,12 @@ return {
 	["Warcry, Support"] = "战吼，辅助",
 	["Warcry, Support, Melee, Attack"] = "战吼，辅助，近战，攻击",
 	["Warcry, Trigger, Spell"] = "战吼，触发，法术",
+
+	-- 光环技能名：召唤物/旧版技能内部名，PoB breakdown 与技能组标签会显示
+	["Lightning Golem Wrath"] = "闪电魔像之怒",
+	["Chaos Aura"] = "混沌光环",
+	["Death Aura"] = "陨命光环",
+	["Envy"] = "嫉妒",
+	["Gluttony of Elements"] = "元素饕餮",
+	["Summon Elemental Relic"] = "召唤元素遗物",
 }
