@@ -458,8 +458,19 @@ local function translateAllocatesLine(s)
 	local prefix, body = s:sub(1, plen), s:sub(plen + 1)
 	for _, v in ipairs(ALLOCATE_VERBS) do
 		if body:sub(1, #v.prefix) == v.prefix then
-			local name = body:sub(#v.prefix + 1)
-			local zhName = dict[name]
+			local rest = body:sub(#v.prefix + 1)
+			-- 禁断之火/肉：整行是 "Allocates <天赋名> if you have the matching modifier
+			-- on Forbidden Flame/Flesh"。天赋名后带固定后缀，精确查词与数字模板都失配；
+			-- 拆出天赋名 + 后缀模板，只在两者都有词条时替换。
+			local name, suffix = rest:match("^(.-)( if you have the matching modifier on Forbidden [A-Za-z]+)$")
+			if name and suffix then
+				local zhName = dict[name]
+				local zhTpl = dict[v.prefix .. "{0}" .. suffix]
+				if zhName and zhTpl then
+					return prefix .. (zhTpl:gsub("{0}", zhName))
+				end
+			end
+			local zhName = dict[rest]
 			if not zhName then return nil end
 			local zhTpl = dict[v.tpl]
 			if not zhTpl then return nil end

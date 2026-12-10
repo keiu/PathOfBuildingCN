@@ -51,7 +51,7 @@
 | `Modules/I18n/zh_CN/tree_names.lua` | 新增词典：天赋节点名称 |
 | `Modules/I18n/zh_CN/tree_reminder.lua` | 新增词典：天赋提示说明 |
 | `Modules/I18n/zh_CN/tree_stats.lua` | 新增词典：天赋节点属性 |
-| `Modules/I18n/zh_CN/unique_mods.lua` | 新增词典：传奇专属词缀（StatDescriptions 未覆盖部分） |
+| `Modules/I18n/zh_CN/unique_mods.lua` | 新增词典：传奇专属词缀（StatDescriptions 未覆盖部分）；补齐禁断之火/肉 Scion(贵族) 升华变体（32 个节点 × 裸名/Variant 两套 key） |
 | `Classes/CompareBuySimilar.lua` | 买同款窗口汉化；Realm 增加 PC国服，国际服链接保持不变 |
 | `Classes/ConfigTab.lua` | 自定义修正框：粘贴中文词缀先反查回英文原文再交给 parseMod，使加成生效 |
 | `Classes/EditControl.lua` | UTF-8/GBK 输入归一化；移除粘贴路径的 gsub，修复中文变 ?? |
@@ -114,6 +114,7 @@
 | `tools/_audit_viscera_custommods.py` | 全量审计 Viscera 内脏词缀在自定义修正中文路径下的反查与解析 |
 | `tools/_test_coven_queen.py` | 回归：巫会女王之冠条目、内脏词缀池、1-4 词缀选择弹窗与滑块 |
 | `tools/_test_shared_item_delete_all.py` | 回归：共享物品列表删除全部按钮，含二次确认、清空与发布同步配置 |
+| `tools/_test_forbidden_jewels.py` | 回归：禁断之火/肉 Scion(贵族) 变体下拉译名齐全，且带后缀的 Allocates tooltip 整句按模板翻译 |
 | `tools/_test_enchant_slashes.py` | 回归：附魔弹窗含 '/' 整串词缀（含 poedb 庄园覆盖） |
 | `tools/fix_machine_translations_official.py` | 按官方源修正含英文残词/机翻句式的词条 |
 | `tools/fix_eldritch_implicit.py` | 按 poedb 中文生成焚界者/裂界者隐式词缀下拉「类型」静态模板词条 |
