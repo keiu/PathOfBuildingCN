@@ -58,7 +58,7 @@
 | `Classes/GemSelectControl.lua` | 宝石选择支持中文搜索（中文反查英文 key） |
 | `Classes/GemTooltip.lua` | 宝石 description 绘制前翻译，解决换行描述不生效 |
 | `Classes/ItemDBControl.lua` | 物品库中文搜索：反查词典英文 key 再过滤 item.name |
-| `Classes/ItemsTab.lua` | 汉化相关修改 |
+| `Classes/ItemsTab.lua` | 汉化相关修改；创建/编辑物品文本弹窗在中文稀有度行存在时不再重复前置 Rarity，避免 Item Class 被误当物品名 |
 | `Classes/NotableDBControl.lua` | 汉化相关修改 |
 | `Classes/PassiveTreeView.lua` | 天赋树中文搜索匹配修复（布尔判断与大小写查询） |
 | `Classes/SkillListControl.lua` | 技能组标签按逗号拆分逐段翻译，保留分隔符与状态标记 |
@@ -73,7 +73,7 @@
 | `Data/Viscera.lua` | 新增头部内脏「巫会女王之冠」（Coven Queen's Crown）条目 |
 | `Modules/CovenQueenMods.lua` | 巫会女王之冠：从全部内脏基底词缀提取 321 条去重词缀池 + range 存档辅助 |
 | `Modules/CovenQueenPopup.lua` | 巫会女王之冠：选择 1-4 条基底词缀的弹窗，数值词缀带可拖动滑块 |
-| `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持；反查出口统一把官方英文 "against Rare monsters" 规整为 parseMod 可完整解析的 "against rare and unique enemies"；en_US 仍加载简中词典供反查但关闭显示翻译；内置玩家常用中文别名（含 Viscera 内脏词缀）并支持英文存储后显示回中文 |
+| `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持；反查出口统一把官方英文 "against Rare monsters" 规整为 parseMod 可完整解析的 "against rare and unique enemies"；en_US 仍加载简中词典供反查但关闭显示翻译；内置玩家常用中文别名（含 Viscera 内脏词缀）并支持英文存储后显示回中文；新增 ReverseItemText：国服中文物品文本逐行反查，修正 Item Class/Rarity/物品名/基底顺序、中文稀有度与需求等级、自动插入 Implicits 计数以支持 1-4 条（含腐化）基底词缀 |
 | `Classes/ConfigTab.lua` | 自定义修正改为「存储英文、按语言显示」：进入编辑框显示译文，离开时规范化为英文原文，未聚焦按当前语言显示；老构建打开时自动迁移；修复多行文本离开编辑后被拼成一行导致词缀判红失效 |
 | `Modules/Main.lua` | 汉化相关修改 |
 | `Modules/StatDescriber.lua` | 词缀描述在 gsub 前先经 I18n.T 翻译 |
@@ -95,7 +95,7 @@
 | `tools/_test_i18n_case.py` | 回归：小写字幕回退翻译 |
 | `tools/_test_incoming_damage.py` | 回归：最大承受、公式行、标签、每秒行等动态文本 |
 | `tools/_test_paste_utf8.py` | 回归：编辑框粘贴 UTF-8/GBK 中文 |
-| `tools/_test_item_text_chinese.py` | 回归：国服官网中文物品文本粘贴不乱码，并逐行反查为 PoB 可解析英文 |
+| `tools/_test_item_text_chinese.py` | 回归：国服官网中文物品文本粘贴不乱码，并逐行反查为 PoB 可解析英文；覆盖稀有珠宝与传奇戒指的名称/基底顺序、中文稀有度、需求等级、1/2 条基底词缀计数 |
 | `tools/_test_trade_url.py` | 回归：买同款国服/国际服 URL |
 | `tools/_test_update_guard.py` | 回归：发布版自动更新跳过汉化文件 |
 | `tools/add_manual_stat_translations.py` | 用户人工提供的 4 条新机制词缀（幂等） |

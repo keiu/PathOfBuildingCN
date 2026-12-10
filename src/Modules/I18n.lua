@@ -1722,9 +1722,20 @@ local ITEM_TEXT_LABELS = {
 	["物品类别"] = "Item Class",
 	["稀有度"] = "Rarity",
 	["物品等级"] = "Item Level",
-	["需求等级"] = "Required Level",
+	["需求等级"] = "Requires Level",
 	["等级"] = "Level",
+	["需求"] = "Requirements",
 	["已腐化"] = "Corrupted",
+}
+-- 国服稀有度用词和 I18n 词典里的普通译文不完全一致（如「传奇」反查到 Uniques），
+-- 这里单独固定为 PoB 认识的 Rarity 值。
+local ITEM_TEXT_RARITY_VALUES = {
+	["普通"] = "Normal",
+	["魔法"] = "Magic",
+	["稀有"] = "Rare",
+	["传奇"] = "Unique",
+	["独特"] = "Unique",
+	["遗物"] = "Relic",
 }
 local ITEM_TEXT_DROP_PREFIXES = {
 	"出售获得通货",
@@ -1742,6 +1753,11 @@ local function splitItemTextLabelValue(core)
 	end
 end
 
+local function cleanReverseValue(s)
+	-- 少量词典值带转义制表符前缀，物品文本里不能带进解析器。
+	return (s:gsub("^\\+t", ""):gsub("\\+t$", ""))
+end
+
 local function reverseItemTextLine(line)
 	local body = line:gsub("\r$", "")
 	local core = body:match("^%s*(.-)%s*$") or body
@@ -1752,9 +1768,15 @@ local function reverseItemTextLine(line)
 		local plainLabel = label:gsub("%s+", "")
 		local enLabel = ITEM_TEXT_LABELS[plainLabel]
 		if enLabel then
-			-- Rarity 由编辑框的稀有度下拉框统一前置，中文行直接丢弃。
-			if enLabel == "Rarity" then return "" end
-			local enValue = I18n.ReverseToEnglish(value) or value
+			local enValue = value
+			if enLabel == "Rarity" then
+				local plainValue = value:gsub("%s+", "")
+				enValue = ITEM_TEXT_RARITY_VALUES[plainValue] or I18n.ReverseToEnglish(value) or value
+			else
+				enValue = I18n.ReverseToEnglish(value) or value
+			end
+			enValue = cleanReverseValue(enValue)
+			if enValue == "" then return enLabel .. ":" end
 			return enLabel .. ": " .. enValue
 		end
 		for _, prefix in ipairs(ITEM_TEXT_DROP_PREFIXES) do
@@ -1766,22 +1788,123 @@ local function reverseItemTextLine(line)
 	if ITEM_TEXT_LABELS[plain] == "Corrupted" then return "Corrupted" end
 	if not I18n.HasNonASCII(core) then return body end
 	local en = I18n.ReverseToEnglish(core)
-	if en and en ~= core then return en end
+	if en and en ~= core then return cleanReverseValue(en) end
 	return body
+end
+
+local SPECIAL_ITEM_LINES = {
+	["Corrupted"] = true,
+	["Split"] = true,
+	["Mirrored"] = true,
+	["Fractured Item"] = true,
+	["Synthesised Item"] = true,
+}
+local function isSpecialConvertedLine(text)
+	return SPECIAL_ITEM_LINES[text] or text:match("^Item Class:") or text:match("^Rarity:")
+		or text:match("^Item Level:") or text:match("^Requirements:") or text:match("^Requires Level:")
+		or text:match("^Level:") or text:match("^Sells for")
 end
 
 function I18n.ReverseItemText(raw)
 	if type(raw) ~= "string" or raw == "" or not I18n.HasNonASCII(raw) then return raw end
-	local out = { }
+	local entries = { }
+	local trailingNL = raw:match("\n$") ~= nil
 	for line in raw:gmatch("([^\n]*\n?)") do
 		local hasNL = line:match("\n$") ~= nil
 		local body = hasNL and line:sub(1, -2) or line
 		local converted = reverseItemTextLine(body)
 		if converted ~= "" then
-			out[#out + 1] = converted .. (hasNL and "\n" or "")
+			entries[#entries + 1] = { text = converted, translated = converted ~= body }
 		end
 	end
-	return table.concat(out)
+
+	-- Item Class 必须在 Rarity 之前，否则 ParseRaw 会把 Item Class 行当成物品名。
+	local classIdx
+	for i, entry in ipairs(entries) do
+		if entry.text:match("^Item Class:") then classIdx = i break end
+	end
+	if classIdx and classIdx > 1 then
+		table.insert(entries, 1, table.remove(entries, classIdx))
+	end
+	local rarityIdx
+	for i, entry in ipairs(entries) do
+		if entry.text:match("^Rarity:") then rarityIdx = i break end
+	end
+	if rarityIdx then
+		for i = #entries, 1, -1 do
+			if i ~= rarityIdx and entries[i].text:match("^Rarity:") then
+				table.remove(entries, i)
+			end
+		end
+		for i, entry in ipairs(entries) do
+			if entry.text:match("^Rarity:") then rarityIdx = i break end
+		end
+		local wantIdx = classIdx and 2 or 1
+		if rarityIdx > wantIdx then
+			table.insert(entries, wantIdx, table.remove(entries, rarityIdx))
+		end
+	end
+
+	-- 「需求:」下的「等级: N」要写成 PoB 的 Requires Level: N。
+	for i = 1, #entries - 1 do
+		if entries[i].text == "Requirements:" then
+			local level = entries[i + 1].text:match("^Level:%s*(%S+)")
+			if level then entries[i + 1].text = "Requires Level: " .. level end
+		end
+	end
+
+	-- 国服复制格式里，物品等级后的第一个词缀段是基底词缀，第二个才是显式词缀。
+	-- 插入 Implicits: N 让 ParseRaw 按正确数量归类（含多基底/腐化基底）。
+	local itemLevelIdx
+	for i, entry in ipairs(entries) do
+		if entry.text:match("^Item Level:") then itemLevelIdx = i break end
+	end
+	if itemLevelIdx then
+		local sectionStart
+		for i = itemLevelIdx + 1, #entries do
+			if entries[i].text == "--------" then sectionStart = i + 1 break end
+		end
+		if sectionStart then
+			local sections, cur = { }, { }
+			local function flushSection()
+				if #cur > 0 then
+					sections[#sections + 1] = { start = cur[1], lines = cur }
+					cur = { }
+				end
+			end
+			for i = sectionStart, #entries do
+				if entries[i].text == "--------" then
+					flushSection()
+				else
+					cur[#cur + 1] = i
+				end
+			end
+			flushSection()
+			local modSections = { }
+			for _, section in ipairs(sections) do
+				local count = 0
+				for _, idx in ipairs(section.lines or { }) do
+					local entry = entries[idx]
+					if entry.translated and not isSpecialConvertedLine(entry.text) then
+						count = count + 1
+					end
+				end
+				if count > 0 then
+					modSections[#modSections + 1] = { start = section.start, count = count }
+				end
+			end
+			if #modSections >= 2 then
+				table.insert(entries, modSections[1].start,
+					{ text = "Implicits: " .. modSections[1].count, translated = true })
+			end
+		end
+	end
+
+	local out = { }
+	for i, entry in ipairs(entries) do out[i] = entry.text end
+	local result = table.concat(out, "\n")
+	if trailingNL then result = result .. "\n" end
+	return result
 end
 
 local T = I18n.T

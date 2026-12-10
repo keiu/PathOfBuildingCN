@@ -2901,6 +2901,10 @@ function ItemsTabClass:EditDisplayItemText(alsoAddItem)
 		local editBuf = controls.edit.buf
 		if editBuf:match("^Item Class: .*\nRarity: ") or editBuf:match("^Rarity: ") then
 			return editBuf
+		elseif editBuf:match("稀%s*有%s*度%s*[:：]") then
+			-- 国服文本自带稀有度行；由 ReverseItemText 映射，避免重复 Rarity 且
+			-- 让 Item Class / Rarity / 物品名 / 基底 保持正确顺序。
+			return editBuf
 		else
 			return "Rarity: "..controls.rarity.list[controls.rarity.selIndex].rarity.."\n"..controls.edit.buf
 		end
