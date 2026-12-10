@@ -111,6 +111,23 @@ check(dup_out == got, "再次反查不重复添加 {implicit} 标记")
 check(dup_out.count("{implicit}") == 1,
       "多次反查后基底词缀仍只有一条标记")
 
+# 已保存的 PoB 英文物品文本即使物品名是中文，也不能删掉 Implicits 计数。
+# 否则用户在编辑框把 Implicits 改成 1，保存时反查又删掉，双击添加仍得到 0。
+SAVED_RAW = """Rarity: Rare
+疫源 破碎之地
+Crimson Jewel
+Item Level: 80
+Implicits: 1
+Corrupted Blood cannot be inflicted on you
++2% Chance to Block Spell Damage while wielding a Staff
++13% to Melee Critical Strike Multiplier
+6% chance to Impale Enemies on Hit with Attacks
+Corrupted"""
+check(R(SAVED_RAW) == SAVED_RAW,
+      "已保存英文物品文本的 Implicits: 1 不会被中文物品名误删")
+check(R(SAVED_RAW.replace("Implicits: 1", "Implicits: 0")).count("Implicits: 0") == 1,
+      "已保存英文物品文本的 Implicits: 0 同样原样保留")
+
 # 传奇戒指：2 条基底词缀、中文传奇稀有度、需求等级都要正确映射。
 ZH_RING = """物品类别: 戒指
 稀 有 度: 传奇

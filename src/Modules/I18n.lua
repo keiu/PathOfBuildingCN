@@ -1853,15 +1853,6 @@ function I18n.ReverseItemText(raw)
 		end
 	end
 
-	-- 反查可能被多次调用（保存/校验/tooltip/Ctrl+V），不要在反查文本里保留
-	-- Implicits: N；它由 ItemClass:BuildRaw 根据解析出的隐式词缀重新生成。
-	-- 否则新建物品会把这行当成一条隐式词缀，Tooltip 上出现重复的标题。
-	for i = #entries, 1, -1 do
-		if entries[i].text:match("^Implicits:") then
-			table.remove(entries, i)
-		end
-	end
-
 	-- 国服复制格式里，物品等级后的第一个词缀段是基底词缀，第二个才是显式词缀。
 	-- 给这些行加 {implicit} 标记，ParseRaw 会据此归类并在 BuildRaw 时生成正确的
 	-- Implicits: N（多次反查也幂等，标记不会重复添加）。
@@ -1904,6 +1895,14 @@ function I18n.ReverseItemText(raw)
 				end
 			end
 			if #modSections >= 2 then
+				-- 只有确实检测到国服中文基底词缀段、要用 {implicit} 重新归类时，
+				-- 才移除已有的 Implicits: N。已保存的英文 PoB 文本即使物品名是中文，
+				-- 也不应丢失用户手动修正的计数（否则改 1 保存又被算成 0）。
+				for i = #entries, 1, -1 do
+					if entries[i].text:match("^Implicits:") then
+						table.remove(entries, i)
+					end
+				end
 				local first = modSections[1]
 				for _, idx in ipairs(first.lines or { }) do
 					local entry = entries[idx]
