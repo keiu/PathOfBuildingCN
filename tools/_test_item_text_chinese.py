@@ -79,8 +79,7 @@ EN_LINES = [
     "--------",
     "Item Level: 80",
     "--------",
-    "Implicits: 1",
-    "Corrupted Blood cannot be inflicted on you",
+    "{implicit}Corrupted Blood cannot be inflicted on you",
     "--------",
     "+2% Chance to Block Spell Damage while wielding a Staff",
     "+13% to Melee Critical Strike Multiplier",
@@ -100,17 +99,17 @@ check("?" not in got, "反查结果不含 ???")
 check("出售获得通货" not in got, "出售获得通货等非属性行被丢弃")
 check(got.startswith("Item Class: Jewel\nRarity: Rare\n"),
       "Item Class 在 Rarity 之前，物品名不会被当成 Item Class 行")
-check("\nImplicits: 1\nCorrupted Blood" in got,
-      "腐化珠宝基底词缀按 1 条隐式归类")
+check("\n{implicit}Corrupted Blood cannot be inflicted on you" in got,
+      "腐化珠宝基底词缀用 {implicit} 标记，BuildRaw 会生成 Implicits: 1")
+check("Implicits:" not in got,
+      "反查文本不含 Implicits 标题，避免新建物品把它当词缀显示")
 check(R(EN_ITEM) == EN_ITEM, "英文物品文本原样返回")
 
-# 反查会被保存/校验/tooltip 多次调用，Implicits 行必须幂等去重。
-dup = got.replace("Implicits: 1\n", "Implicits: 1\nImplicits: 1\n", 1)
-dup_out = R(dup)
-check(dup_out.count("Implicits:") == 1,
-      "已有 Implicits 行时反查不会重复插入（避免保存后两行 Implicits）")
-check("Implicits: 1\nCorrupted Blood" in dup_out,
-      "去重后 Implicits 行仍紧贴基底词缀")
+# 反查会被保存/校验/tooltip 多次调用，{implicit} 标记必须幂等。
+dup_out = R(got)
+check(dup_out == got, "再次反查不重复添加 {implicit} 标记")
+check(dup_out.count("{implicit}") == 1,
+      "多次反查后基底词缀仍只有一条标记")
 
 # 传奇戒指：2 条基底词缀、中文传奇稀有度、需求等级都要正确映射。
 ZH_RING = """物品类别: 戒指
@@ -138,8 +137,8 @@ check(ring.startswith("Item Class: Ring\nRarity: Unique\nThe Queller of Minds\nN
 check("Rarity: Uniques" not in ring, "「传奇」映射为 Unique，不是词典复数 Uniques")
 check("\nRequirements:\nRequires Level: 50\n" in ring,
       "「需求: 等级: 50」映射为 Requires Level: 50")
-check("\nImplicits: 2\n50% increased Elemental Ailment Duration on you\n50% reduced Effect of Curses on you\n" in ring,
-      "传奇戒指 2 条基底词缀按 Implicits: 2 归类")
+check("\n{implicit}50% increased Elemental Ailment Duration on you\n{implicit}50% reduced Effect of Curses on you\n" in ring,
+      "传奇戒指 2 条基底词缀都用 {implicit} 标记")
 check("\\t" not in ring, "词典值里的转义制表符前缀已清理")
 
 # 接入点：Ctrl+V 与文本编辑弹窗的解析/校验/tooltip 都要走反查。
@@ -160,8 +159,8 @@ check('core:find("：", 1, true)' in i18n_src,
       "全角冒号用纯字节查找，不放入 Lua 字符类")
 check('ITEM_TEXT_RARITY_VALUES' in i18n_src and '["传奇"] = "Unique"' in i18n_src,
       "中文稀有度单独映射为 PoB 合法值")
-check('"Implicits: " .. modSections[1].count' in i18n_src,
-      "国服复制格式自动插入 Implicits 计数，支持多基底/腐化基底")
+check('entry.text = "{implicit}" .. entry.text' in i18n_src,
+      "国服复制格式用 {implicit} 标记基底词缀，支持多基底/腐化基底")
 
 if failures:
     print("\n失败 %d 项" % len(failures))

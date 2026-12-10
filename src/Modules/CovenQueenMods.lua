@@ -28,8 +28,11 @@ function CovenQueenMods.isCovenQueen(item)
 	return item ~= nil and (item.name == COVEN_QUEEN_NAME or item.baseName == COVEN_QUEEN_NAME)
 end
 
--- 返回全部内脏基底词缀模板池（去重，保持 Viscera.lua 出现顺序）。
--- 每个元素：{ line = 词缀模板（带原始数值范围）, template = 归一化模板 }
+-- 返回全部内脏基底词缀池（按原始词缀行去重，保留不同数值档位）。
+-- 之前按归一化模板去重会吞掉同模板的不同档位，例如
+-- (10-12)% increased Attack and Cast Speed if you've used a Movement Skill Recently
+-- 会被 (5-7)% 的同模板条目覆盖，导致下拉框缺项。
+-- 每个元素：{ line = 原始词缀行, template = 归一化模板 }
 function CovenQueenMods.getPool()
 	if pool then return pool end
 	pool = { }
@@ -42,14 +45,22 @@ function CovenQueenMods.getPool()
 		-- 结构：name / baseName / Implicits: N / 后续 N 行词缀
 		for i = 4, #lines do
 			local line = lines[i]
-			local t = templateOf(line)
-			if not seen[t] then
-				seen[t] = true
-				pool[#pool + 1] = { line = line, template = t }
+			if not seen[line] then
+				seen[line] = true
+				pool[#pool + 1] = { line = line, template = templateOf(line) }
 			end
 		end
 	end
-	table.sort(pool, function(a, b) return a.line < b.line end)
+	-- 按当前语言显示文本排序，中文界面下按译文排，方便查找。
+	local function displayOf(entry)
+		if I18n and I18n.T then return I18n.T(entry.line) end
+		return entry.line
+	end
+	table.sort(pool, function(a, b)
+		local da, db = displayOf(a), displayOf(b)
+		if da == db then return a.line < b.line end
+		return da < db
+	end)
 	return pool
 end
 
@@ -58,16 +69,18 @@ end
 function CovenQueenMods.getCurrentLines(item)
 	local result = { }
 	if not item then return result end
-	local byTemplate = { }
+	local byTemplate, byLine = { }, { }
 	for _, entry in ipairs(CovenQueenMods.getPool()) do
 		byTemplate[entry.template] = entry
+		byLine[entry.line] = entry
 	end
 	for _, modLine in ipairs(item.implicitModLines) do
 		local line = modLine.line or ""
 		-- 去掉存档的 {range:x} 前缀
 		line = line:gsub("^%s*%{range:[^}]*%}%s*", "")
 		local t = templateOf(line)
-		local entry = byTemplate[t]
+		-- 优先精确匹配原始数值档位，找不到再退回模板匹配。
+		local entry = byLine[line] or byTemplate[t]
 		result[#result + 1] = {
 			line = entry and entry.line or line,
 			template = t,

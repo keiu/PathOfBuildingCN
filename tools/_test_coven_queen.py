@@ -35,6 +35,7 @@ function new(...)
 end
 """ % (ROOT, ROOT))
 lua.execute("data = { viscera = LoadModule('Data/Viscera') }")
+lua.execute("I18n = require('Modules.I18n')")
 lua.execute("CovenQueenMods = require('Modules.CovenQueenMods')")
 
 names = lua.eval("function() local t={} for _,raw in ipairs(data.viscera) do local n=raw:match('^([^\\n]+)') t[#t+1]=n end return table.concat(t,'|') end")()
@@ -42,7 +43,22 @@ check("Coven Queen's Crown" in str(names), "Viscera.lua 含巫会女王之冠条
 check(lua.eval("CovenQueenMods.itemName") == "Coven Queen's Crown", "模块物品名正确")
 
 pool_size = lua.eval("function() local n=0 for _ in ipairs(CovenQueenMods.getPool()) do n=n+1 end return n end")()
-check(pool_size > 100, "词缀池从全部内脏提取，条目数=%d" % pool_size)
+check(pool_size == 457, "词缀池保留全部内脏词缀档位，条目数=%d" % pool_size)
+check(lua.eval("""function()
+  for _, e in ipairs(CovenQueenMods.getPool()) do
+    if e.line == "(10-12)% increased Attack and Cast Speed if you've used a Movement Skill Recently" then return true end
+  end
+  return false
+end""")(), "位移技能攻击施法速度 (10-12)% 档位不再被模板去重吞掉")
+check(lua.eval("""function()
+  local prev
+  for _, e in ipairs(CovenQueenMods.getPool()) do
+    local label = I18n.T(e.line)
+    if prev and prev > label then return false end
+    prev = label
+  end
+  return true
+end""")(), "下拉词缀按当前语言译文排序")
 check(lua.eval("CovenQueenMods.hasRange('(10-12)% more Maximum Physical Attack Damage')") is True,
       "带范围词缀识别为可拖动")
 check(lua.eval("CovenQueenMods.hasRange('+1 to maximum number of Spectres')") is False,

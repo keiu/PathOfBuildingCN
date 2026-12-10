@@ -71,9 +71,9 @@
 | `Modules/ConfigModBrowser.lua` | 添加修正弹窗搜索支持中文（对原文+译文变体做匹配） |
 | `Modules/Common.lua` | `sanitiseText` 改为 UTF-8 安全：合法汉字原样保留，孤立 CP1252 高位字节仍按旧规则替换 |
 | `Data/Viscera.lua` | 新增头部内脏「巫会女王之冠」（Coven Queen's Crown）条目 |
-| `Modules/CovenQueenMods.lua` | 巫会女王之冠：从全部内脏基底词缀提取 321 条去重词缀池 + range 存档辅助 |
+| `Modules/CovenQueenMods.lua` | 巫会女王之冠：从全部内脏基底词缀提取 457 条词缀池（按原始行去重，保留不同数值档位；按当前语言译文排序）+ range 存档辅助 |
 | `Modules/CovenQueenPopup.lua` | 巫会女王之冠：选择 1-4 条基底词缀的弹窗，数值词缀带可拖动滑块 |
-| `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持；反查出口统一把官方英文 "against Rare monsters" 规整为 parseMod 可完整解析的 "against rare and unique enemies"；en_US 仍加载简中词典供反查但关闭显示翻译；内置玩家常用中文别名（含 Viscera 内脏词缀）并支持英文存储后显示回中文；新增 ReverseItemText：国服中文物品文本逐行反查，修正 Item Class/Rarity/物品名/基底顺序、中文稀有度与需求等级、自动插入 Implicits 计数以支持 1-4 条（含腐化）基底词缀 |
+| `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持；反查出口统一把官方英文 "against Rare monsters" 规整为 parseMod 可完整解析的 "against rare and unique enemies"；en_US 仍加载简中词典供反查但关闭显示翻译；内置玩家常用中文别名（含 Viscera 内脏词缀）并支持英文存储后显示回中文；新增 ReverseItemText：国服中文物品文本逐行反查，修正 Item Class/Rarity/物品名/基底顺序、中文稀有度与需求等级；基底词缀用 {implicit} 标记，由 BuildRaw 生成 Implicits 计数以支持 1-4 条（含腐化）基底词缀，避免新建物品显示重复标题 |
 | `Classes/ConfigTab.lua` | 自定义修正改为「存储英文、按语言显示」：进入编辑框显示译文，离开时规范化为英文原文，未聚焦按当前语言显示；老构建打开时自动迁移；修复多行文本离开编辑后被拼成一行导致词缀判红失效 |
 | `Modules/Main.lua` | 汉化相关修改 |
 | `Modules/StatDescriber.lua` | 词缀描述在 gsub 前先经 I18n.T 翻译 |
