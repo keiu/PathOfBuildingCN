@@ -74,7 +74,7 @@
 | `Data/Viscera.lua` | 新增头部内脏「巫会女王之冠」（Coven Queen's Crown）条目 |
 | `Modules/CovenQueenMods.lua` | 巫会女王之冠：从全部内脏基底词缀提取 457 条词缀池（按原始行去重，保留不同数值档位；按当前语言译文排序）+ range 存档辅助 |
 | `Modules/CovenQueenPopup.lua` | 巫会女王之冠：选择 1-4 条基底词缀的弹窗，数值词缀带可拖动滑块 |
-| `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持；反查出口统一把官方英文 "against Rare monsters" 规整为 parseMod 可完整解析的 "against rare and unique enemies"；en_US 仍加载简中词典供反查但关闭显示翻译；内置玩家常用中文别名（含 Viscera 内脏词缀）并支持英文存储后显示回中文；新增 ReverseItemText：国服中文物品文本逐行反查，修正 Item Class/Rarity/物品名/基底顺序、中文稀有度与需求等级；基底词缀用 {implicit} 标记，由 BuildRaw 生成 Implicits 计数以支持 1-4 条（含腐化）基底词缀，避免新建物品显示重复标题 |
+| `Modules/I18n.lua` | 新增中文词缀→英文原文反查 ReverseToEnglish（自定义修正框用）；中文搜索支持；反查出口统一把官方英文 "against Rare monsters" 规整为 parseMod 可完整解析的 "against rare and unique enemies"；en_US 仍加载简中词典供反查但关闭显示翻译；内置玩家常用中文别名（含 Viscera 内脏词缀）并支持英文存储后显示回中文；新增 ReverseItemText：国服中文物品文本逐行反查，修正 Item Class/Rarity/物品名/基底顺序、中文稀有度与需求等级；基底词缀用 {implicit} 标记，由 BuildRaw 生成 Implicits 计数以支持 1-4 条（含腐化）基底词缀，避免新建物品显示重复标题；仅在实际检测到国服中文词缀段时才移除旧 Implicits 计数，避免已保存英文物品文本（含中文物品名）编辑时把 Implicits: 1 又删成 0 |
 | `Classes/ConfigTab.lua` | 自定义修正改为「存储英文、按语言显示」：进入编辑框显示译文，离开时规范化为英文原文，未聚焦按当前语言显示；老构建打开时自动迁移；修复多行文本离开编辑后被拼成一行导致词缀判红失效 |
 | `Modules/Main.lua` | 汉化相关修改 |
 | `Modules/StatDescriber.lua` | 词缀描述在 gsub 前先经 I18n.T 翻译 |
@@ -96,7 +96,7 @@
 | `tools/_test_i18n_case.py` | 回归：小写字幕回退翻译 |
 | `tools/_test_incoming_damage.py` | 回归：最大承受、公式行、标签、每秒行等动态文本 |
 | `tools/_test_paste_utf8.py` | 回归：编辑框粘贴 UTF-8/GBK 中文 |
-| `tools/_test_item_text_chinese.py` | 回归：国服官网中文物品文本粘贴不乱码，并逐行反查为 PoB 可解析英文；覆盖稀有珠宝与传奇戒指的名称/基底顺序、中文稀有度、需求等级、1/2 条基底词缀计数 |
+| `tools/_test_item_text_chinese.py` | 回归：国服官网中文物品文本粘贴不乱码，并逐行反查为 PoB 可解析英文；覆盖稀有珠宝与传奇戒指的名称/基底顺序、中文稀有度、需求等级、1/2 条基底词缀计数，以及已保存英文物品文本的 Implicits 计数不被误删 |
 | `tools/_test_trade_url.py` | 回归：买同款国服/国际服 URL |
 | `tools/_test_update_guard.py` | 回归：发布版自动更新跳过汉化文件 |
 | `tools/add_manual_stat_translations.py` | 用户人工提供的 4 条新机制词缀（幂等） |
