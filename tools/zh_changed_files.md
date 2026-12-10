@@ -69,6 +69,7 @@
 | `Launch.lua` | 启动时尽早载入 I18n 模块，确保在其它模块绘制前装好 hook |
 | `Modules/AddImplicitPopup.lua` | 添加基底弹窗缺少 data.itemMods 时的 nil 守卫，避免崩溃 |
 | `Modules/ConfigModBrowser.lua` | 添加修正弹窗搜索支持中文（对原文+译文变体做匹配） |
+| `Modules/Common.lua` | `sanitiseText` 改为 UTF-8 安全：合法汉字原样保留，孤立 CP1252 高位字节仍按旧规则替换 |
 | `Data/Viscera.lua` | 新增头部内脏「巫会女王之冠」（Coven Queen's Crown）条目 |
 | `Modules/CovenQueenMods.lua` | 巫会女王之冠：从全部内脏基底词缀提取 321 条去重词缀池 + range 存档辅助 |
 | `Modules/CovenQueenPopup.lua` | 巫会女王之冠：选择 1-4 条基底词缀的弹窗，数值词缀带可拖动滑块 |
@@ -94,6 +95,7 @@
 | `tools/_test_i18n_case.py` | 回归：小写字幕回退翻译 |
 | `tools/_test_incoming_damage.py` | 回归：最大承受、公式行、标签、每秒行等动态文本 |
 | `tools/_test_paste_utf8.py` | 回归：编辑框粘贴 UTF-8/GBK 中文 |
+| `tools/_test_item_text_chinese.py` | 回归：国服官网中文物品文本粘贴不乱码，并逐行反查为 PoB 可解析英文 |
 | `tools/_test_trade_url.py` | 回归：买同款国服/国际服 URL |
 | `tools/_test_update_guard.py` | 回归：发布版自动更新跳过汉化文件 |
 | `tools/add_manual_stat_translations.py` | 用户人工提供的 4 条新机制词缀（幂等） |

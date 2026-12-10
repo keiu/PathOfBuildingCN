@@ -507,8 +507,9 @@ DIRECT_COPY = [
     "Classes/TimelessJewelListControl.lua",  # 永恒珠宝搜索结果 tooltip 词条翻译
     "Classes/CompareBuySimilar.lua",  # 买同款窗口汉化 + PC国服交易站链接
     "Classes/TreeTab.lua",  # 永恒珠宝搜索弹窗 PC国服交易链接
-    "Classes/ItemsTab.lua",  # 变体下拉框裸名翻译（Variant: 前缀词典 key）
+    "Classes/ItemsTab.lua",  # 变体下拉框裸名翻译 + 中文物品文本反查
     "Classes/ConfigTab.lua",  # 自定义修正框：中文词缀反查回英文再解析
+    "Modules/Common.lua",  # sanitiseText 对 UTF-8 中文保持原样，不再逐字节替换成 '?'
     "Modules/ConfigModBrowser.lua",  # 添加修正弹窗：中文搜索命中英文词缀
     "Modules/CovenQueenMods.lua",  # 巫会女王之冠：内脏基底词缀池
     "Modules/CovenQueenPopup.lua",  # 巫会女王之冠：1-4 条基底词缀选择弹窗
@@ -766,6 +767,7 @@ def main() -> int:
             "Classes/TreeTab.lua",
             "Classes/ItemsTab.lua",
             "Classes/ConfigTab.lua",
+            "Modules/Common.lua",
             "Modules/ConfigModBrowser.lua",
             "Modules/CovenQueenMods.lua",
             "Modules/CovenQueenPopup.lua",
