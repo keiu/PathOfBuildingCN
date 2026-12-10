@@ -1685,6 +1685,7 @@ local M = {
 	["TEMPLAR"] = "圣堂武僧",
 	["Tasalio, Cleansing Water"] = "塔赛里奥，纯净之水",
 	["Taste for Blood"] = "赤色之味",
+	["Tawhoa, Forest's Strength"] = "森林之力.塔赫亚",
 	["Tempered Arrowheads"] = "淬火箭头",
 	["Tempest Blast"] = "风暴冲击",
 	["Templar"] = "圣堂武僧",

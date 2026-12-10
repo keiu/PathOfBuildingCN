@@ -84,7 +84,16 @@ check(T("^xFF7700Allocates Withering Presence if you have the matching modifier 
 # 4) 普通 Allocates 不受影响。
 check(T("Allocates Enigmatic Defence") == "配置 秘巫防御", "普通 Allocates 仍可翻译")
 
-# 5) 源码里确实有处理带后缀 Allocates 行的分支。
+# 5) 交易站数据里出现的每个禁断节点都必须收录（防止新增赛季节点漏掉下拉框词条）。
+trade_src = Path(ROOT + "/src/Data/TradeSiteStats.lua").read_text(encoding="utf-8")
+trade_names = set(re.findall(
+    r'\["text"\] = "Allocates (.+?) if you have the matching modifier on Forbidden (?:Flame|Flesh)"',
+    trade_src))
+known_names = {en for entries in data.values() for en in entries}
+missing_trade = sorted(trade_names - known_names)
+check(not missing_trade, "交易站禁断节点全部收录，缺: %s" % missing_trade)
+
+# 6) 源码里确实有处理带后缀 Allocates 行的分支。
 i18n_src = Path(ROOT + "/src/Modules/I18n.lua").read_text(encoding="utf-8")
 check("if you have the matching modifier on Forbidden" in i18n_src,
       "I18n.lua 含禁断珠宝 Allocates 后缀模板分支")
