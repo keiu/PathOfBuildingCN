@@ -26,6 +26,16 @@ function SharedItemListClass:SharedItemListControl(anchor, rect, itemsTab, force
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil
 	end
+	self.controls.deleteAll = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.delete,"LEFT"}, {-4, 0, 70, 18}, "Delete All", function()
+		main:OpenConfirmPopup("Delete All", "Are you sure you want to delete all items from the shared item list?", "Delete", function()
+			wipeTable(self.list)
+			self.selIndex = nil
+			self.selValue = nil
+		end)
+	end)
+	self.controls.deleteAll.enabled = function()
+		return #self.list > 0
+	end
 	return self
 end
 

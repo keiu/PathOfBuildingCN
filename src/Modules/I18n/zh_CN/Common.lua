@@ -41,6 +41,8 @@ return {
 	["Save"] = "保存",
 	["Load"] = "读取",
 	["Delete"] = "删除",
+	["Delete All"] = "删除全部",
+	["Are you sure you want to delete all items from the shared item list?"] = "确定要删除共享物品列表中的所有物品吗？",
 	["New"] = "新建",
 	["Copy"] = "复制",
 	["Reset"] = "重置",

@@ -509,6 +509,7 @@ DIRECT_COPY = [
     "Classes/TreeTab.lua",  # 永恒珠宝搜索弹窗 PC国服交易链接
     "Classes/ItemsTab.lua",  # 变体下拉框裸名翻译 + 中文物品文本反查
     "Classes/ConfigTab.lua",  # 自定义修正框：中文词缀反查回英文再解析
+    "Classes/SharedItemListControl.lua",  # 共享物品列表删除全部按钮
     "Modules/Common.lua",  # sanitiseText 对 UTF-8 中文保持原样，不再逐字节替换成 '?'
     "Modules/ConfigModBrowser.lua",  # 添加修正弹窗：中文搜索命中英文词缀
     "Modules/CovenQueenMods.lua",  # 巫会女王之冠：内脏基底词缀池
@@ -767,6 +768,7 @@ def main() -> int:
             "Classes/TreeTab.lua",
             "Classes/ItemsTab.lua",
             "Classes/ConfigTab.lua",
+            "Classes/SharedItemListControl.lua",
             "Modules/Common.lua",
             "Modules/ConfigModBrowser.lua",
             "Modules/CovenQueenMods.lua",
