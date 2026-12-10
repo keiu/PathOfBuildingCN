@@ -1853,21 +1853,18 @@ function I18n.ReverseItemText(raw)
 		end
 	end
 
-	-- 反查可能被多次调用（保存/校验/tooltip/Ctrl+V），Implicits 行必须先去重，
-	-- 否则会出现两行相同的 Implicits: N。
-	local implicitsIdx
+	-- 反查可能被多次调用（保存/校验/tooltip/Ctrl+V），不要在反查文本里保留
+	-- Implicits: N；它由 ItemClass:BuildRaw 根据解析出的隐式词缀重新生成。
+	-- 否则新建物品会把这行当成一条隐式词缀，Tooltip 上出现重复的标题。
 	for i = #entries, 1, -1 do
 		if entries[i].text:match("^Implicits:") then
-			if implicitsIdx then
-				table.remove(entries, i)
-			else
-				implicitsIdx = i
-			end
+			table.remove(entries, i)
 		end
 	end
 
 	-- 国服复制格式里，物品等级后的第一个词缀段是基底词缀，第二个才是显式词缀。
-	-- 插入 Implicits: N 让 ParseRaw 按正确数量归类（含多基底/腐化基底）。
+	-- 给这些行加 {implicit} 标记，ParseRaw 会据此归类并在 BuildRaw 时生成正确的
+	-- Implicits: N（多次反查也幂等，标记不会重复添加）。
 	local itemLevelIdx
 	for i, entry in ipairs(entries) do
 		if entry.text:match("^Item Level:") then itemLevelIdx = i break end
@@ -1903,19 +1900,16 @@ function I18n.ReverseItemText(raw)
 					end
 				end
 				if count > 0 then
-					modSections[#modSections + 1] = { start = section.start, count = count }
+					modSections[#modSections + 1] = { start = section.start, count = count, lines = section.lines }
 				end
 			end
 			if #modSections >= 2 then
-				local implicitsText = "Implicits: " .. modSections[1].count
-				if implicitsIdx and entries[implicitsIdx] and entries[implicitsIdx].text:match("^Implicits:") then
-					entries[implicitsIdx].text = implicitsText
-					if implicitsIdx ~= modSections[1].start then
-						table.insert(entries, modSections[1].start, table.remove(entries, implicitsIdx))
+				local first = modSections[1]
+				for _, idx in ipairs(first.lines or { }) do
+					local entry = entries[idx]
+					if entry and not entry.text:match("^{implicit}") then
+						entry.text = "{implicit}" .. entry.text
 					end
-				else
-					table.insert(entries, modSections[1].start,
-						{ text = implicitsText, translated = true })
 				end
 			end
 		end
