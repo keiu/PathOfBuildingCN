@@ -47,6 +47,11 @@ end
 local dict = { }
 I18n.dict = dict
 
+-- 风味文本（flavour text）中文行集合：国服复制会带上这些行，它们不是词缀，
+-- 物品文本反查时要丢弃，否则会被 ParseRaw 当显式词缀显示成「Not supported」。
+-- loadDicts 加载 flavour 词典时顺带填充（多行词条按行拆开）。
+local flavourZhLines = { }
+
 -- 语言目录（zh_CN / en_US）；缺省简体中文，可由启动前设置的全局变量覆盖。
 -- 简中汉化：启动时从 Settings.xml 的 <Misc locale="..."> 读取选项窗口所选语言，
 -- 选 en_US 时关闭全部翻译，界面恢复英文原文（重启生效）。
@@ -142,6 +147,17 @@ local function loadDicts()
 			end
 			for k, v in pairs(entries) do
 				dict[k] = v
+			end
+			-- 装备风味文本：收集中文译文行，供 ReverseItemText 丢弃
+			if name:match("flavour$") and not name:match("tree_flavour$") then
+				for _, zh in pairs(entries) do
+					if type(zh) == "string" then
+						for line in zh:gmatch("([^\n]+)") do
+							local t = line:gsub("^%s+", ""):gsub("%s+$", "")
+							if t ~= "" and t ~= "..." then flavourZhLines[t] = true end
+						end
+					end
+				end
 			end
 		end)
 		if not ok and ConPrintf then
@@ -1751,6 +1767,7 @@ local ITEM_TEXT_RARITY_VALUES = {
 local ITEM_TEXT_DROP_PREFIXES = {
 	"出售获得通货",
 	"Sells for",
+	"仅限", -- 国服复制格式的「仅限: 1」，PoB 不需要也不可能解析
 }
 
 -- Lua 模式的字符类按字节工作，不能把全角冒号的多字节序列放进 [^...]，
@@ -1773,6 +1790,11 @@ local function reverseItemTextLine(line)
 	local body = line:gsub("\r$", "")
 	local core = body:match("^%s*(.-)%s*$") or body
 	if core == "" then return body end
+
+	-- 风味文本不是词缀，直接丢弃（英文 PoB 格式本来就不含这段）。
+	-- 否则会被当成显式词缀显示成「(Not supported in PoB yet)」，
+	-- 还会被误算成词缀段而改变 true/implicit 的判定。
+	if flavourZhLines[core] then return "" end
 
 	local label, value = splitItemTextLabelValue(core)
 	if label then
