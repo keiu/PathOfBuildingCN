@@ -33,4 +33,10 @@ return {
 	["She was the last of countless progeny bred to test the limits of limitless power."] = "她是最后一批被培养来测试无限之力的人选。",
 	["In the cosmic prison of her birth, her siblings fought each other to the death"] = "在她出生的洪荒监狱里，她的兄弟姐妹为争夺霸权",
 	["for supremacy. She alone reached her limit... and broke through."] = "战斗至死。但只有她达到了极限……并完成了突破。",
+
+	-- 崇高愿景（poedb 国服）
+	["This world is not good enough for her,"] = "这个世界对她来说还不够美好，",
+	["so I will make a better one. Nothing"] = "所以我要把它变好。没什么",
+	["matters but the pursuit of perfection."] = "比追求完美更重要了。",
+	["This world is not good enough for her,\nso I will make a better one. Nothing\nmatters but the pursuit of perfection."] = "这个世界对她来说还不够美好，\n所以我要把它变好。没什么\n比追求完美更重要了。",
 }

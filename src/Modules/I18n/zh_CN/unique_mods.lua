@@ -1464,4 +1464,12 @@ return {
 	["Shaper 2: Ele ES Leech"] = "塑界者 2：元素伤害偷取能量护盾",
 	["Variant: Shaper 2: Ele ES Leech"] = "塑界者 2：元素伤害偷取能量护盾",
 	["(1-3)% of Elemental Damage Leeched as Energy Shield if 2 Shaper Items Equipped"] = "若装备 2 件塑界者物品，元素伤害的 (1-3)% 转化为能量护盾偷取",
+
+	-- 命运的拘束：PoB 未支持计算的物品数量条件行
+	["4 Warlord Items are Equipped"] = "已装备 4 件督军物品",
+	["6 Shaper Items are Equipped"] = "已装备 6 件塑界者物品",
+
+	-- 无颜色码的未支持行（带 ^8 时由 I18n.T 后缀分支处理）
+	["4 Warlord Items are Equipped (Not supported in PoB yet)"] = "已装备 4 件督军物品（PoB 尚不支持）",
+	["6 Shaper Items are Equipped (Not supported in PoB yet)"] = "已装备 6 件塑界者物品（PoB 尚不支持）",
 }

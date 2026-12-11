@@ -15403,4 +15403,23 @@ return {
 	["{0}% increased Effect of Arcane Surge on you while affected by Clarity"] = "受到清晰光环影响时，你的秘术增强效果提高 {0}%",
 	["{0}% reduced Effect of Arcane Surge on you while affected by Clarity"] = "受到清晰光环影响时，你的秘术增强效果降低 {0}%",
 	["{0}% of Elemental Damage Leeched as Energy Shield if 2 Shaper Items Equipped"] = "若装备 2 件塑界者物品，元素伤害的 {0}% 转化为能量护盾偷取",
+
+	-- WatchersEye：全量审计补漏（官方 cn 模板 + 多行词缀按独立行收录）
+	["{0:+d} to Maximum Endurance Charges while affected by Determination"] = "受到坚定影响时，耐力球数量上限{0:+d}",
+	["{0:+d} to Maximum Frenzy Charges while affected by Grace"] = "受到优雅影响时，狂怒球数量上限{0:+d}",
+	["{0:+d} to Maximum Power Charges while affected by Discipline"] = "受到纪律影响时，暴击球数量上限{0:+d}",
+	["{0}% more Critical Strike chance while affected by Precision"] = "受到精准光环影响时，暴击率总增 {0}%",
+	["{0}% increased Action Speed while affected by Haste"] = "受到迅捷光环影响时，行动速度加快 {0}%",
+	["Enemies you Kill while using Pride have {0}% chance to Explode, dealing a tenth of their maximum Life as Physical Damage"] = "使用尊严时消灭的敌人有{0}%的几率爆炸，造成相当于最大生命值十分之一的物理伤害",
+	["Regenerate {0}% Life over one second when hit while affected by Vitality"] = "被活力影响时，被击中时在一秒内再生 {0}% 生命",
+	["Prevent {0:+d}% of Reflected Lightning Damage you would take while"] = "阻止 {0:+d}% 你所承受的反射闪电伤害",
+	["Prevent {0:+d}% of Reflected Elemental Damage you would take while"] = "阻止 {0:+d}% 你所承受的反射元素伤害",
+	["{0}% of Fire and Cold Damage taken as Lightning Damage while"] = "{0}% 的火焰与冰霜伤害视为闪电伤害",
+	["affected by Purity of Lightning"] = "（受到闪电净化影响时）",
+	["affected by Purity of Elements"] = "（受到元素净化影响时）",
+
+	-- WatchersEye：召唤劲弩异常状态几率（数值归一化模板）
+	["Summoned Arbalists have {0}% chance to Shock"] = "召唤的劲弩有{0}%的几率造成感电",
+	["Summoned Arbalists have {0}% chance to Freeze"] = "召唤的劲弩有{0}%的几率造成冰冻",
+	["Summoned Arbalists have {0}% chance to Ignite"] = "召唤的劲弩有{0}%的几率造成点燃",
 }

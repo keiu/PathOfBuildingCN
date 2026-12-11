@@ -60,6 +60,7 @@
 | `Classes/GemSelectControl.lua` | 宝石选择支持中文搜索（中文反查英文 key） |
 | `Classes/GemTooltip.lua` | 宝石 description 绘制前翻译，解决换行描述不生效 |
 | `Classes/ItemDBControl.lua` | 物品库中文搜索：反查词典英文 key 再过滤 item.name |
+| `Classes/ItemListControl.lua` | 汉化相关修改 |
 | `Classes/ItemsTab.lua` | 汉化相关修改 |
 | `Classes/NotableDBControl.lua` | 汉化相关修改 |
 | `Classes/PassiveTreeView.lua` | 天赋树中文搜索匹配修复（布尔判断与大小写查询） |
