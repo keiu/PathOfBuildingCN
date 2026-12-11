@@ -158,6 +158,43 @@ check("\n{implicit}50% increased Elemental Ailment Duration on you\n{implicit}50
       "传奇戒指 2 条基底词缀都用 {implicit} 标记")
 check("\\t" not in ring, "词典值里的转义制表符前缀已清理")
 
+# 守望之眼（三相珠宝）：国服复制的风味文本不能变成词缀。
+# 风味文本若被反查成英文，ParseRaw 会当成显式词缀显示「(Not supported in PoB yet)」，
+# 还会把它误算成第二个词缀段，导致前面的真实词缀被标成 {implicit}。
+ZH_WATCHERS_EYE = """物品类别: 珠宝
+稀 有 度: 传奇
+守望之眼
+三相珠宝
+--------
+仅限: 1
+--------
+物品等级: 87
+--------
+能量护盾上限提高 4%
+生命上限提高 4%
+魔力上限提高 6%
+在受精准影响时不会被致盲
+受到精准影响时，+23% 暴击伤害加成
+使用尊严时有 10% 的几率造成双倍伤害
+--------
+他们一个又一个地挺身而出，
+与他们无从理解更无从对抗的怪物战斗，
+然后前赴后继地成为怪物的一份子。
+--------
+放置到一个天赋树的珠宝插槽中以产生效果。右键点击以移出插槽。
+--------
+出售获得通货:非绑定"""
+watchers = R(ZH_WATCHERS_EYE)
+for bad in ["One by one", "stood their ground", "became a part of it", "仅限: 1"]:
+    check(bad not in watchers, "守望之眼：风味文本/限制行被丢弃（%s）" % bad)
+check("{implicit}" not in watchers, "守望之眼：无基底词缀时真实词缀不被误标 implicit")
+for good in ["4% increased maximum Energy Shield", "Cannot be Blinded while affected by Precision",
+             "+23% to Critical Strike Multiplier while affected by Precision",
+             "10% chance to deal Double Damage while using Pride"]:
+    check(good in watchers, "守望之眼：真实词缀保留（%s）" % good)
+check(watchers.startswith("Item Class: Jewel\nRarity: Unique\nWatcher's Eye\nPrismatic Jewel\n"),
+      "守望之眼：Item Class/Rarity/名称/基底顺序正确")
+
 # 接入点：Ctrl+V 与文本编辑弹窗的解析/校验/tooltip 都要走反查。
 items_src = Path(ROOT + "/src/Classes/ItemsTab.lua").read_text(encoding="utf-8")
 check("I18n.ReverseItemText(itemRaw)" in items_src,
