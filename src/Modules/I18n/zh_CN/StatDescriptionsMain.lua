@@ -12743,7 +12743,7 @@ return {
 	["{0}% of Physical Damage Dealt with Claws Leeched as Life"] = "爪类攻击造成物理伤害的 {0}% 会转化为生命偷取",
 	["{0}% of Physical Damage Dealt with Claws Leeched as Mana"] = "爪类攻击造成物理伤害的 {0}% 会转化为魔力偷取",
 	["{0}% of Physical Damage Leeched as Energy Shield"] = "物理伤害的 {0}% 转化为能量护盾偷取",
-	["{0}% of Physical Damage Leeched as Energy Shield if 2 Elder Items are Equipped"] = "若装备 2 件塑界者物品，物理伤害的 {0}% 转化为能量护盾偷取",
+	["{0}% of Physical Damage Leeched as Energy Shield if 2 Elder Items are Equipped"] = "若装备 2 件裂界者物品，物理伤害的 {0}% 转化为能量护盾偷取",
 	["{0}% of Physical Damage Leeched as Life"] = "物理伤害的 {0}% 转化为生命偷取",
 	["{0}% of Physical Damage Leeched as Mana"] = "物理伤害的 {0}% 转化为魔力偷取",
 	["{0}% of Physical Damage Leeched by Enemy as Life"] = "{0}%的物理伤害被敌人吸取为生命",
@@ -15398,4 +15398,9 @@ return {
 	["Grants Level 30 Purity of Lightning"] = "赋予 30 级闪电净化",
 	["Grants Level 30 Will of the Lords"] = "赋予 30 级君主意志",
 	["Grants Level 15 Envy"] = "赋予 15 级嫉妒",
+
+	-- 崇高愿景/塑界者：模板占位符统一为 {0}，供 I18n 数字归一化匹配实际数值
+	["{0}% increased Effect of Arcane Surge on you while affected by Clarity"] = "受到清晰光环影响时，你的秘术增强效果提高 {0}%",
+	["{0}% reduced Effect of Arcane Surge on you while affected by Clarity"] = "受到清晰光环影响时，你的秘术增强效果降低 {0}%",
+	["{0}% of Elemental Damage Leeched as Energy Shield if 2 Shaper Items Equipped"] = "若装备 2 件塑界者物品，元素伤害的 {0}% 转化为能量护盾偷取",
 }
