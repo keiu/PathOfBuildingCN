@@ -255,14 +255,27 @@ function ItemListClass:GetRowValue(column, index, itemId)
 		if used == "" then
 			local slot, itemSet = self.itemsTab:GetEquippedSlotForItem(item)
 			if not slot then
-				used = "  ^9(Unused)"
+				used = "  ^9" .. (I18n and I18n.T and I18n.T("(Unused)") or "(Unused)")
 			elseif itemSet then
-				used = "  ^9(Used in '" .. (itemSet.title or "Default") .. "')"
+				used = "  ^9(" .. (I18n and I18n.T and I18n.T("Used in") or "Used in") .. " '" .. (I18n and I18n.T and I18n.T(itemSet.title or "Default") or (itemSet.title or "Default")) .. "')"
 			end
 		else
-			used = "  ^9(Used in '" .. used .. "')"
+			used = "  ^9(" .. (I18n and I18n.T and I18n.T("Used in") or "Used in") .. " '" .. (I18n and I18n.T and I18n.T(used) or used) .. "')"
 		end
-		return colorCodes[item.rarity] .. item.name .. used
+		-- 国服复制的物品存入英文基底名（如「鲜明 裂毁者, Viridian Jewel」）；
+		-- 整行查词不命中时，单独翻译基底部分，保持中文标题不变。
+		local name = colorCodes[item.rarity] .. item.name
+		local shown = I18n and I18n.T and I18n.T(name) or name
+		if shown == name then
+			local title, base = item.name:match("^(.+), ([^,]+)$")
+			if title and base then
+				local zhBase = I18n and I18n.T and I18n.T(base) or base
+				if zhBase ~= base then
+					shown = colorCodes[item.rarity] .. title .. ", " .. zhBase
+				end
+			end
+		end
+		return shown .. used
 	end
 end
 

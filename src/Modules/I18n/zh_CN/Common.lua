@@ -5625,4 +5625,8 @@ return {
 	["Recharges # Charges when you take a Critical Strike"] = "你承受暴击时恢复 # 次充能",
 	["Recover an additional #% of Flask's Life Recovery Amount over # seconds if used while not on Full Life"] = "在生命不满时使用则在 # 秒内额外恢复生命，等于生命药剂恢复量的 #%",
 	["Removes Curses on use"] = "使用时移除诅咒",
+
+	-- 物品列表状态标记
+	["(Unused)"] = "（未使用）",
+	["Used in"] = "用于",
 }
