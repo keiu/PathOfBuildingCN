@@ -6643,6 +6643,7 @@ return {
 	["Skills that Summon a Totem Summon two Totems instead of one"] = "可以召唤一个图腾的技能改为召唤两个图腾",
 	["Skills that Summon a Totem have {0}% chance to Summon two Totems instead of one"] = "可以召唤一个图腾的技能有 {0}% 的几率改为召唤两个图腾",
 	["Skills that leave Lingering Blades have {:+d} to Maximum Lingering Blades"] = "产生徘徊之刃的技能的徘徊之刃上限 {:+d}",
+	["Skills that leave Lingering Blades have {0:+d} to Maximum Lingering Blades"] = "产生徘徊之刃的技能的徘徊之刃上限 {0:+d}",
 	["Skills that leave Lingering Blades have {}% chance to leave two Lingering Blades instead of one"] = "产生徘徊之刃的技能有 {}% 的几率产生两个徘徊之刃",
 	["Skills used by Mines deal {0}% increased Area Damage if you Detonated a Mine Recently"] = "若你近期内引爆过地雷，则地雷类技能造成的范围伤害提高 {0}%",
 	["Skills used by Mines deal {0}% reduced Area Damage if you Detonated a Mine Recently"] = "若你近期内引爆过地雷，则地雷类技能造成的范围伤害降低 {0}%",
@@ -7591,6 +7592,7 @@ return {
 	["Trigger a Socketed Spell when you Attack with this Weapon, with a 0.25 second Cooldown"] = "你用该武器攻击时触发一个插入的法术，它有 0.25 秒冷却时间",
 	["Trigger a Socketed Spell when you Block, with a 0.25 second Cooldown"] = "格挡时触发一个镶嵌的法术，冷却时间 0.25 秒",
 	["Trigger a Socketed Spell when you Use a Skill, with a 8 second Cooldown\nSpells Triggered this way have 150% more Cost"] = "使用技能时触发一个镶嵌法术，冷却时间为 8 秒\n以此法触发的法术消耗提高 150%",
+	["Trigger a Socketed Spell when you Use a Skill, with a 8 second Cooldown/Spells Triggered this way have 150% more Cost"] = "使用技能时触发一个镶嵌法术，冷却时间为 8 秒/以此法触发的法术消耗提高 150%",
 	["Trigger a Socketed Warcry Skill on losing Endurance Charges, with a 0.25 second Cooldown"] = "失去耐力球触发一个插入的战吼技能，它有 0.25 秒冷却时间",
 	["Trigger level 20 Suspend in Time on Casting a Spell"] = "施放法术时触发 20 级时间停滞",
 	["Trigger level 20 Temporal Mirage on using a Movement Attack"] = "使用位移攻击时触发 20 级时空幻影",
@@ -15431,4 +15433,11 @@ return {
 	["{0} to maximum Life"] = "最大生命 {0}",
 	["{0} to maximum Mana"] = "最大魔力 {0}",
 	["{0} to maximum Energy Shield"] = "最大能量护盾 {0}",
+	-- 带显式 + 的写法（物品编辑框的 "+#" 与配置页 rangedLine 共用）
+	["+{0} to maximum Life"] = "最大生命 +{0}",
+	["+{0} to maximum Mana"] = "最大魔力 +{0}",
+	["+{0} to maximum Energy Shield"] = "最大能量护盾 +{0}",
+	["{0:+d} to maximum Life"] = "{0:+d} 最大生命",
+	["{0:+d} to maximum Mana"] = "{0:+d} 最大魔力",
+	["{0:+d} to maximum Energy Shield"] = "{0:+d} 最大能量护盾",
 }
