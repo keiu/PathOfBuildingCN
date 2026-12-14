@@ -363,6 +363,45 @@ local function translateColorParens(s)
 	return nil
 end
 
+-- 单段 mod：整串 -> 去颜色码整串 -> 数值模板（由 numericTemplate 回填）
+local function translateModTextPiece(s)
+	local zh = dict[s]
+	if zh and zh ~= s then return zh end
+	local plen = prefixLen(s)
+	if plen > 0 then
+		zh = dict[s:sub(plen + 1)]
+		if zh then return s:sub(1, plen) .. zh end
+	end
+	zh = numericTemplate(s)
+	if zh and zh ~= s then return zh end
+end
+
+-- PoB 数据用 "/" 把一条前缀/后缀里的多个 mod 拼在一起，例如
+--   "+(26-30) to maximum Mana/Regenerate 2 Mana per second"
+-- 整串数值模板无法命中，逐段翻译后再拼回；只有每段都命中才采用，避免误伤
+-- 普通 UI 文案里的斜杠。
+local function translateSlashModText(s)
+	if not s or not s:find("/", 1, true) then return nil end
+	local parts, pos = { }, 1
+	while true do
+		local a, b = s:find("/", pos, true)
+		if not a then
+			parts[#parts + 1] = s:sub(pos)
+			break
+		end
+		parts[#parts + 1] = s:sub(pos, a - 1)
+		pos = b + 1
+	end
+	local out, changed = { }, false
+	for i, part in ipairs(parts) do
+		local zh = translateModTextPiece(part)
+		if not zh then return nil end
+		if zh ~= part then changed = true end
+		out[i] = zh
+	end
+	if changed then return table.concat(out, "/") end
+end
+
 -- ---------------------------------------------------------------------------
 -- 物品页「添加词缀」弹窗里动态拼接的 mod label：
 --   a) Crafting Bench / Veiled / Fossil 等来源： "<mod> ^8(Prefix|Suffix)" 或
@@ -373,12 +412,16 @@ end
 -- 只有主体确实命中词条才采用，避免误伤其它含 ^8 的普通文本。
 -- ---------------------------------------------------------------------------
 local function translateCraftModLabel(s)
-	local prefix, body, suffixType = s:match("^(%^?%d*[xX]?%d*%s*)(.-)%s+%^8%((%a+)%)$")
-	if not prefix then
-		prefix, body, suffixType = s:match("^(.-)(.-)%s+%((%a+)%)$")
+	-- 只用 prefixLen 剥颜色码：旧正则的 %d* 会把 "100% chance..." 开头的数值
+	-- 误当成颜色码前缀，导致词缀主体从 "% chance..." 开始而查不到词条。
+	local plen = prefixLen(s)
+	local prefix, core = s:sub(1, plen), s:sub(plen + 1)
+	local body, suffixType = core:match("^(.-)%s+%^8%((%a+)%)$")
+	if not body then
+		body, suffixType = core:match("^(.-)%s+%((%a+)%)$")
 	end
 	if not body or (suffixType ~= "Prefix" and suffixType ~= "Suffix") then return nil end
-	local zhBody = dict[body] or numericTemplate(body)
+	local zhBody = translateModTextPiece(body) or translateSlashModText(body)
 	if not zhBody or zhBody == body then return nil end
 	return prefix .. zhBody .. " ^8（" .. (dict[suffixType] or suffixType) .. "）"
 end
@@ -388,7 +431,7 @@ local function translateEssenceModLabel(s)
 	if not essence then return nil end
 	if affixType ~= "Prefix" and affixType ~= "Suffix" then return nil end
 	local zhEssence = dict[essence]
-	local zhBody = dict[body] or numericTemplate(body)
+	local zhBody = translateModTextPiece(body) or translateSlashModText(body)
 	if not zhEssence or not zhBody then return nil end
 	return zhEssence .. "   ^8[" .. zhBody .. "] (" .. (dict[affixType] or affixType) .. ")"
 end
@@ -1307,6 +1350,16 @@ function I18n.T(s)
 			if zh then out = s:sub(1, plen) .. zh end
 		else
 			out = numericTemplate(s)
+		end
+	end
+	-- 2.702) 数据里的复合 mod（"A/B"）：每段都命中词条时才逐段翻译，避免误伤普通斜杠文案
+	if not out then
+		local plen = prefixLen(s)
+		if plen > 0 then
+			local zh = translateSlashModText(s:sub(plen + 1))
+			if zh then out = s:sub(1, plen) .. zh end
+		else
+			out = translateSlashModText(s)
 		end
 	end
 	-- 2.705) 计算页动态 tip / Notes 列：固定前缀 + 动态来源/变量名

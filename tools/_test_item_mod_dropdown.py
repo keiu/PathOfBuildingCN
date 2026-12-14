@@ -43,6 +43,11 @@ hash_mods = {
     "#% to Item Rarity": "物品稀有度提高 #%",
     "#% increased Physical Damage": "物理伤害提高 #%",
     "Adds # to Item Mana": "附加 # 点物品魔力",
+    "+# to maximum Life": "最大生命 +#",
+    "+# to maximum Energy Shield": "最大能量护盾 +#",
+    "+# to maximum Mana": "最大魔力 +#",
+    "Skills that leave Lingering Blades have +(5-10) to Maximum Lingering Blades":
+        "产生徘徊之刃的技能的徘徊之刃上限 +(5-10)",
 }
 for key, expect in hash_mods.items():
     got = T(key)
@@ -55,6 +60,15 @@ craft_labels = {
     "(15-25) to maximum Life ^8(Prefix)": "最大生命 (15-25) ^8（前缀）",
     "(31-45) to maximum Mana ^8(Prefix)": "最大魔力 (31-45) ^8（前缀）",
     "Adds (7-10) to (14-20) Lightning Damage to Attacks ^8(Prefix)": None,
+    # 截图：数值开头的词缀不能被误当成颜色码前缀；slash 组合词缀逐段翻译
+    "100% chance to Avoid being Frozen ^8(Prefix)":
+        "100% 几率避免被冰冻 ^8（前缀）",
+    "+(26-30) to maximum Mana/Regenerate 2 Mana per second ^8(Prefix)":
+        "最大魔力 +(26-30)/每秒再生 2 魔力 ^8（前缀）",
+    "+(36-40) to maximum Mana/(10-12)% increased Mana Cost Efficiency ^8(Prefix)":
+        "最大魔力 +(36-40)/魔力消耗效能提高 (10-12)% ^8（前缀）",
+    "+(36-40) to maximum Mana/6% of Damage taken Recouped as Mana ^8(Prefix)":
+        "最大魔力 +(36-40)/将所受伤害的6%吸纳为魔力 ^8（前缀）",
 }
 for key, expect in craft_labels.items():
     got = T(key)
@@ -66,6 +80,24 @@ for key, expect in craft_labels.items():
 veiled = "Adds (5-13) to (10-18) Physical Damage to Attacks (Prefix)"
 got = T(veiled)
 check("（前缀）" in got, "Veiled/Fossil label 已翻译: %s" % got)
+
+# 全量 Crafting Bench 下拉标签不得残留英文主体
+lua.execute("MM = LoadModule('Data/ModMaster')")
+master_miss = list(lua.eval("""
+(function()
+	local out = { }
+	for _, craft in pairs(MM) do
+		local label = table.concat(craft, "/") .. " ^8(" .. craft.type .. ")"
+		local zh = I18n.T(label)
+		if zh:find("[A-Za-z]") then out[#out + 1] = label end
+	end
+	table.sort(out)
+	return out
+end)()
+""").values())
+check(not master_miss, "全部 %d 个工艺词缀 label 已汉化（残留 %d: %s）" % (
+    lua.eval("(function() local n=0 for _ in pairs(MM) do n=n+1 end return n end)()"),
+    len(master_miss), master_miss[:5]))
 
 # --- 3) Essence 来源复合 label ---
 ess_labels = [
