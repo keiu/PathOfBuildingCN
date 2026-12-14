@@ -364,6 +364,36 @@ local function translateColorParens(s)
 end
 
 -- ---------------------------------------------------------------------------
+-- 物品页「添加词缀」弹窗里动态拼接的 mod label：
+--   a) Crafting Bench / Veiled / Fossil 等来源： "<mod> ^8(Prefix|Suffix)" 或
+--      "<mod> (Prefix|Suffix)"。词缀主体带数值范围，需数字归一化；前后缀
+--      单独查词。整串查词必失配，故拆开翻译再拼回。
+--   b) Essence 来源： "<essence name>   ^8[<mod>] (Prefix|Suffix)"。
+--      精华名、方括号内词缀、前后缀分别翻译（方括号 translateColorParens 不处理）。
+-- 只有主体确实命中词条才采用，避免误伤其它含 ^8 的普通文本。
+-- ---------------------------------------------------------------------------
+local function translateCraftModLabel(s)
+	local prefix, body, suffixType = s:match("^(%^?%d*[xX]?%d*%s*)(.-)%s+%^8%((%a+)%)$")
+	if not prefix then
+		prefix, body, suffixType = s:match("^(.-)(.-)%s+%((%a+)%)$")
+	end
+	if not body or (suffixType ~= "Prefix" and suffixType ~= "Suffix") then return nil end
+	local zhBody = dict[body] or numericTemplate(body)
+	if not zhBody or zhBody == body then return nil end
+	return prefix .. zhBody .. " ^8（" .. (dict[suffixType] or suffixType) .. "）"
+end
+
+local function translateEssenceModLabel(s)
+	local essence, body, affixType = s:match("^(.+)%s%s%s%^8%[(.-)%]%s%((%a+)%)$")
+	if not essence then return nil end
+	if affixType ~= "Prefix" and affixType ~= "Suffix" then return nil end
+	local zhEssence = dict[essence]
+	local zhBody = dict[body] or numericTemplate(body)
+	if not zhEssence or not zhBody then return nil end
+	return zhEssence .. "   ^8[" .. zhBody .. "] (" .. (dict[affixType] or affixType) .. ")"
+end
+
+-- ---------------------------------------------------------------------------
 -- 最大承受（Maximum Hit Taken）tooltip 的 breakdown 行：
 --   CalcDefence.incomingDamageBreakdown 生成 "\t%d "..colorCode..名称.." ^7(%d remaining)"。
 --   数值、颜色码和括号后缀都是动态的，整串查词必然失配；这里逐段翻译名称与后缀，
@@ -1285,6 +1315,14 @@ function I18n.T(s)
 	end
 	if not out then
 		out = translateCalcTags(s)
+	end
+	-- 2.707) 物品页「添加词缀」弹窗的动态 mod label（须在 translateColorParens
+	--        之前，否则 ^8(Prefix) 会先被改成中文导致正则失配）。
+	if not out then
+		out = translateEssenceModLabel(s)
+	end
+	if not out then
+		out = translateCraftModLabel(s)
 	end
 	-- 2.71) 计算/伤害明细里的灰色注释 ^8(english)：数值动态，整行模板难覆盖，
 	--       只翻译括号内的固定短语，保留数值、公式和颜色码。
