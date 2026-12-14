@@ -1285,6 +1285,7 @@ return {
 	["One Handed Mace"] = "单手锤",
 	["Two Handed Mace"] = "双手锤",
 	["One Handed Sword"] = "单手剑",
+	["Thrusting One Handed Sword"] = "细剑",
 	["Two Handed Sword"] = "双手剑",
 	["Claw"] = "爪",
 	["Dagger"] = "匕首",

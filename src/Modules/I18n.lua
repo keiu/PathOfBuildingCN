@@ -421,7 +421,10 @@ local function translateCraftModLabel(s)
 		body, suffixType = core:match("^(.-)%s+%((%a+)%)$")
 	end
 	if not body or (suffixType ~= "Prefix" and suffixType ~= "Suffix") then return nil end
-	local zhBody = translateModTextPiece(body) or translateSlashModText(body)
+	-- 含 "/" 的复合词缀必须先逐段整串查词；否则 translateModTextPiece 内部的
+	-- numericTemplate 会对整串逐词替换，把已收录的整条词条打成半英半中的乱码。
+	local zhBody = (body:find("/", 1, true) and translateSlashModText(body) or nil)
+		or translateModTextPiece(body) or translateSlashModText(body)
 	if not zhBody or zhBody == body then return nil end
 	return prefix .. zhBody .. " ^8（" .. (dict[suffixType] or suffixType) .. "）"
 end
@@ -431,7 +434,8 @@ local function translateEssenceModLabel(s)
 	if not essence then return nil end
 	if affixType ~= "Prefix" and affixType ~= "Suffix" then return nil end
 	local zhEssence = dict[essence]
-	local zhBody = translateModTextPiece(body) or translateSlashModText(body)
+	local zhBody = (body:find("/", 1, true) and translateSlashModText(body) or nil)
+		or translateModTextPiece(body) or translateSlashModText(body)
 	if not zhEssence or not zhBody then return nil end
 	return zhEssence .. "   ^8[" .. zhBody .. "] (" .. (dict[affixType] or affixType) .. ")"
 end
@@ -993,6 +997,28 @@ function I18n.T(s)
 	end
 	-- 1) 整串精确匹配（含颜色码的完整原文也走这里）
 	if not out then out = dict[s] end
+	-- 1.3) 物品页「添加词缀」弹窗的动态 mod label 含 (Prefix|Suffix) 后缀，
+	--      必须在任何逐词/逐段兜底之前拆开翻译，否则长英文串会被 translateConcatenatedLine
+	--      等逐段替换成半英半中的乱码（例如解密来源的双匕首/双法杖词缀）。
+	if not out and (s:match("%s%^8%((%a+)%)$") or s:match("%s%((%a+)%)$")) then
+		out = translateEssenceModLabel(s) or translateCraftModLabel(s)
+	end
+	-- 1.5) 交易查询词缀（QueryMods/TradeSiteStats）带查询分隔符 "+"，实际显示为
+	--      "+#%" 或 "++ to ..."（第二个 + 对应 #）。词典只收录 # 形式，这里
+	--      仅在能明确映射到已有词条时归一化，避免误伤普通英文文案。
+	if not out and not s:find("[\128-\255]") then
+		local variant
+		if s:sub(1, 3) == "+#%" then
+			variant = "#" .. s:sub(3)
+		elseif s:sub(1, 2) == "++" then
+			variant = "+#" .. s:sub(3)
+		end
+		if variant and dict[variant] then
+			out = dict[variant]
+			-- "+#%" 的词典译文以 "#" 起头，补回查询分隔符 "+"，避免丢失加号含义
+			if s:sub(1, 3) == "+#%" then out = "+" .. out end
+		end
+	end
 	-- 2) 去掉开头颜色码后精确匹配，再拼回前缀
 	if not out then
 		local plen = prefixLen(s)
@@ -1352,8 +1378,10 @@ function I18n.T(s)
 			out = numericTemplate(s)
 		end
 	end
-	-- 2.702) 数据里的复合 mod（"A/B"）：每段都命中词条时才逐段翻译，避免误伤普通斜杠文案
-	if not out then
+	-- 2.702) 数据里的复合 mod（"A/B"）：每段都命中词条时才逐段翻译，避免误伤普通斜杠文案。
+	--        末尾带 (Prefix|Suffix) 的是物品页下拉 label，须留给 2.707 拆掉后缀后
+	--        逐段整串查词；否则此处的 numericTemplate 会把整条词条逐词打散成乱码。
+	if not out and not s:match("%(%a+%)$") then
 		local plen = prefixLen(s)
 		if plen > 0 then
 			local zh = translateSlashModText(s:sub(plen + 1))
