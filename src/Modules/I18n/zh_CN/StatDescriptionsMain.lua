@@ -15422,4 +15422,13 @@ return {
 	["Summoned Arbalists have {0}% chance to Shock"] = "召唤的劲弩有{0}%的几率造成感电",
 	["Summoned Arbalists have {0}% chance to Freeze"] = "召唤的劲弩有{0}%的几率造成冰冻",
 	["Summoned Arbalists have {0}% chance to Ignite"] = "召唤的劲弩有{0}%的几率造成点燃",
+
+	-- 精华词缀补漏（弓类伤害/幽灵触发）
+	["{0}% increased Damage with Bow Skills"] = "弓类技能伤害提高 {0}%",
+	["Triggers Level {0} Spectral Spirits when Equipped"] = "装备时触发 {0} 级幽灵",
+
+	-- 数字范围（(N-M)）的 maximum 模板：numericTemplate 归一化到 {0}（无符号）
+	["{0} to maximum Life"] = "最大生命 {0}",
+	["{0} to maximum Mana"] = "最大魔力 {0}",
+	["{0} to maximum Energy Shield"] = "最大能量护盾 {0}",
 }
