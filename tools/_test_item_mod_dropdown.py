@@ -118,6 +118,58 @@ check(len(ess_names) >= 100, "精华名样本数 >= 100（实际 %d）" % len(es
 check(not ess_miss, "全部 %d 个精华名可翻译（缺失 %d: %s）" % (
     len(ess_names), len(ess_miss), ess_miss[:5]))
 
+# --- 4) 四张截图中的具体新残留 ---
+screenshot_mods = {
+    # 解密来源：冰/火电复合词缀
+    "Adds (14-16) to (20-22) Cold Damage/Adds (14-16) to (20-22) Lightning Damage ^8(Prefix)":
+        "该装备附加 (14-16) - (20-22) 基础冰霜伤害/该装备附加 (14-16) - (20-22) 基础闪电伤害 ^8（前缀）",
+    "Socketed Gems are Supported by Level 1 Arcane Surge Support": "镶嵌的宝石被 1 级秘术增强辅助",
+    "Spells Triggered this way have 150% more Cost": "以此法触发的法术消耗提高 150%",
+    # 野兽工艺：Aspect 等级 20/30
+    "Grants Level 30 Aspect of the Avian": "赋予 30 级鸟之势",
+    "Grants Level 20 Aspect of Arakaali": "赋予 20 级阿拉卡力之相",
+    "Grants Level 20 Aspect of the Brine King": "赋予 20 级惊海之王之相",
+    # 裂隙掉落限定：复合能量护盾再生
+    "+(44-47) to maximum Energy Shield/Regenerate 0.4% of Energy Shield per second ^8(Prefix)":
+        "最大能量护盾 +(44-47)/每秒再生 0.4% 能量护盾 ^8（前缀）",
+    "Trigger a Socketed Spell when you Use a Skill, with a 8 second Cooldown":
+        "使用技能时触发一个镶嵌法术，冷却时间为 8 秒",
+    # 交易查询词缀（QueryMods）：+#% / ++ 变体归一化
+    "+#% to Global Critical Strike Multiplier": "+#% 全域暴击伤害加成",
+    "+#% to Damage over Time Multiplier": "+#% 持续伤害加成",
+    "++ to all Attributes": "全属性 +#",
+    "++ to Dexterity": "敏捷 +#",
+    "++ to Accuracy Rating": "命中值 +#",
+    "+" + "#% to Critical Strike Multiplier": "+#% 暴击伤害加成",
+    # 工艺基底类别
+    "Thrusting One Handed Sword": "细剑",
+}
+for key, expect in screenshot_mods.items():
+    got = T(key)
+    check(got == expect, "截图残留 %s -> %s（期望 %s）" % (key, got, expect))
+
+# 全量四类下拉来源不得残留英文主体
+lua.execute("""
+VM = LoadModule('Data/ModVeiled')
+BC = LoadModule('Data/BeastCraft')
+ID = LoadModule('Data/IncursionDropOnly')
+""")
+for name in ("Data/ModVeiled", "Data/BeastCraft", "Data/IncursionDropOnly"):
+    miss = list(lua.eval("""
+(function()
+	local data = LoadModule('%s')
+	local out = { }
+	for _, mod in pairs(data) do
+		local label = table.concat(mod, "/") .. " (" .. (mod.type or "Prefix") .. ")"
+		local zh = I18n.T(label)
+		if zh:find("[A-Za-z]") then out[#out + 1] = label end
+	end
+	table.sort(out)
+	return out
+end)()
+""" % name).values())
+    check(not miss, "全部 %s 词缀 label 已汉化（残留 %d: %s）" % (name, len(miss), miss[:5]))
+
 # 不误伤：普通含 ^8(...) 的文本仍原样
 check(T("Some random text ^8(hello)") == "Some random text ^8(hello)",
       "不误伤普通 ^8() 文本")
