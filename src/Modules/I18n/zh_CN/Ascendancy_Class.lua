@@ -9,7 +9,7 @@ return {
 	["Luminary"] = "光明使者",
     -- 决斗者
 	["Duelist"] = "决斗者",
-    ["Slayer"] = "裂劈",
+    ["Slayer"] = "处刑者",
     ["Gladiator"] = "卫士",
     ["Champion"] = "冠军",
     -- 野蛮人
@@ -19,19 +19,19 @@ return {
     ["Chieftain"] = "酋长",
     -- 游侠
 	["Ranger"] = "游侠",
-    ["Warden"] = "看守",
+    ["Warden"] = "守望者",
     ["Deadeye"] = "锐眼",
     ["Pathfinder"] = "追猎者",
     -- 女巫
 	["Witch"] = "女巫",
     ["Occultist"] = "秘术家",
     ["Elementalist"] = "元素使",
-    ["Necromancer"] = "死灵法师",
+    ["Necromancer"] = "召唤师",
     -- 圣堂武僧
 	["Templar"] = "圣堂武僧",
     ["Inquisitor"] = "判官",
     ["Hierophant"] = "圣宗",
-    ["Guardian"] = "守卫者",
+    ["Guardian"] = "守护者",
     -- 暗影
 	["Shadow"] = "暗影刺客",
     ["Assassin"] = "暗影",
