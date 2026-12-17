@@ -1,7 +1,7 @@
 name: Create new installer
+# 已移除 release:published 自动触发：自动发布只产出便携版 ZIP，不构建安装包。
+# 如需安装包，请在 Actions 页面手动触发本工作流。
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag_name:
