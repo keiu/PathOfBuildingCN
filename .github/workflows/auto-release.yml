@@ -1,0 +1,126 @@
+name: Auto Release (便携版)
+
+# 推送版本 Tag（如 2.70.0 或 v2.70.0）或在 Actions 页面手动触发时：
+#   1. 打包与正式发布版一致的 Windows 便携版 ZIP（含简中字体，下载即用）
+#   2. 生成 Release Notes
+#   3. 创建并正式发布 GitHub Release，上传 ZIP
+# 使用内置 GITHUB_TOKEN，无需额外配置 PAT / Secret。
+
+on:
+  push:
+    tags:
+      # GitHub 使用 glob 而非正则：这里宽松匹配，具体版本格式在 job 内校验
+      - 'v*'
+      - '[0-9]*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号（留空则取 manifest.xml 中的版本）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Resolve version and tag
+        id: ver
+        shell: bash
+        run: |
+          set -euo pipefail
+          INPUT="${{ github.event.inputs.version }}"
+          if [ -n "$INPUT" ]; then
+            VERSION="${INPUT#v}"
+          elif [ "${{ github.ref_type }}" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION=$(python -c "import re;print(re.search(r'number=\"([^\"]+)\"',open('manifest.xml',encoding='utf-8').read()).group(1))")
+          fi
+          # 校验版本格式（纯数字点分，允许 3/4 段）
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$'; then
+            echo "Invalid version: $VERSION" >&2
+            exit 1
+          fi
+          TAG="v${VERSION}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release version: $VERSION (tag: $TAG)"
+
+      - name: Build portable ZIP
+        shell: bash
+        run: |
+          python tools/build_release_zip.py dist "${{ steps.ver.outputs.version }}"
+
+      - name: Verify archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP=$(ls dist/*.zip)
+          python - "$ZIP" <<'PY'
+          import sys, zipfile
+          z = zipfile.ZipFile(sys.argv[1])
+          names = z.namelist()
+          assert any(n.endswith('/Path of Building.exe') for n in names), 'missing main exe'
+          assert any('/I18n/zh_CN/' in n for n in names), 'missing zh_CN dictionaries'
+          data = z.read('PathOfBuildingCommunityCN/SimpleGraphic/Fonts/Liberation Sans.tgf').decode('utf-8', 'ignore')
+          assert '[U+' in data[:4096], 'CN fonts not installed'
+          print('Archive verified:', len(names), 'entries')
+          PY
+
+      - name: Generate release notes
+        id: notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.ver.outputs.tag }}"
+          PREV=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
+          {
+            echo "## Path of Building Community CN ${TAG}"
+            echo
+            echo "中文便携版，解压后运行 \`Path of Building.exe\` 即可使用（已内置简中字体与翻译）。"
+            echo
+            if [ -n "$PREV" ]; then
+              echo "**:sparkles: 自 $PREV 以来的变更**"
+              echo
+              git log --pretty=format:'- %s (%h)' "${PREV}..${TAG}" | grep -v '^$' || true
+            else
+              echo "首个自动发布版本。"
+              git log --pretty=format:'- %s (%h)' -20 || true
+            fi
+          } > release_notes.md
+          cat release_notes.md
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.ver.outputs.tag }}"
+          ZIP=$(ls dist/*.zip)
+          # 若 tag 上已存在同名 release 则复用，否则新建
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "Path of Building Community CN $TAG" \
+              --notes-file release_notes.md --draft=false --prerelease=false
+          else
+            # tag push 场景 tag 已存在；手动触发时由 gh 在 checkout 的 commit 上创建 tag
+            gh release create "$TAG" --title "Path of Building Community CN $TAG" \
+              --notes-file release_notes.md
+          fi
+          gh release upload "$TAG" "$ZIP" --clobber
+          echo "Release published: https://github.com/${{ github.repository }}/releases/tag/$TAG"
