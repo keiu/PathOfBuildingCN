@@ -1,6 +1,6 @@
-name: Create new installer
-# 已移除 release:published 自动触发：自动发布只产出便携版 ZIP，不构建安装包。
-# 如需安装包，请在 Actions 页面手动触发本工作流。
+name: Create new installer (DISABLED)
+# 已彻底关闭安装器构建：只需便携版 ZIP，不构建安装包。
+# job 级 if: false 保证即使手动触发也不会运行；如需恢复，删除该行即可。
 on:
   workflow_dispatch:
     inputs:
@@ -12,6 +12,7 @@ env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 jobs:
   release:
+    if: false
     runs-on: windows-latest
     steps:
             - name: Checkout

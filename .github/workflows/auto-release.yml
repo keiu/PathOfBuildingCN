@@ -1,10 +1,9 @@
-name: Auto Release (便携版)
+name: Release (便携版)
 
-# 三种触发方式：
-#   1. 推送版本 Tag（2.70.0 或 v2.70.0）-> 正式 Release
-#   2. 定时（每天 UTC 16:00 = 北京时间次日 00:00）-> 滚动快照 Release（tag: snapshot，预发布）
-#   3. Actions 页面手动触发（可指定版本号）-> 正式 Release
-# 均为：打包含简中字体的便携版 ZIP -> 校验 -> 生成 Notes -> 发布并上传 ZIP。
+# 无自动发布：仅在下面两种情况才发布
+#   1. 推送版本 Tag（2.70.0 或 v2.70.0）—— 说“发布 release X.Y.Z”时按版本号打新 Tag 推送
+#   2. Actions 页面手动触发（可指定版本号）
+# 流程：打包含简中字体的便携版 ZIP -> 校验 -> 生成 Notes -> 正式发布并上传 ZIP。
 # 使用内置 GITHUB_TOKEN，无需额外配置 PAT / Secret。
 
 on:
@@ -13,8 +12,6 @@ on:
       # GitHub 使用 glob 而非正则：这里宽松匹配，具体版本格式在 job 内校验
       - 'v*'
       - '[0-9]*'
-  schedule:
-    - cron: '0 16 * * *'
   workflow_dispatch:
     inputs:
       version:
@@ -39,39 +36,28 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Resolve mode, version and tag
+      - name: Resolve version and tag
         id: ver
         shell: bash
         run: |
           set -euo pipefail
-          EVENT="${{ github.event_name }}"
           INPUT="${{ github.event.inputs.version }}"
-          REF_TYPE="${{ github.ref_type }}"
-          if [ "$EVENT" = "schedule" ]; then
-            # 定时触发：滚动快照，tag 固定为 snapshot，版本从 manifest 读取仅用于 zip 文件名
-            MODE="snapshot"
-            VERSION=$(python -c "import re;print(re.search(r'number=\"([^\"]+)\"',open('manifest.xml',encoding='utf-8').read()).group(1))")
-            TAG="snapshot"
+          if [ -n "$INPUT" ]; then
+            VERSION="${INPUT#v}"
+          elif [ "${{ github.ref_type }}" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME#v}"
           else
-            MODE="release"
-            if [ -n "$INPUT" ]; then
-              VERSION="${INPUT#v}"
-            elif [ "$REF_TYPE" = "tag" ]; then
-              VERSION="${GITHUB_REF_NAME#v}"
-            else
-              VERSION=$(python -c "import re;print(re.search(r'number=\"([^\"]+)\"',open('manifest.xml',encoding='utf-8').read()).group(1))")
-            fi
-            TAG="v${VERSION}"
+            VERSION=$(python -c "import re;print(re.search(r'number=\"([^\"]+)\"',open('manifest.xml',encoding='utf-8').read()).group(1))")
           fi
           # 校验版本格式（纯数字点分，允许 3/4 段）
           if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$'; then
             echo "Invalid version: $VERSION" >&2
             exit 1
           fi
-          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          TAG="v${VERSION}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "Mode=$MODE version=$VERSION tag=$TAG"
+          echo "Release version: $VERSION (tag: $TAG)"
 
       - name: Build portable ZIP
         shell: bash
@@ -101,35 +87,21 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          MODE="${{ steps.ver.outputs.mode }}"
           TAG="${{ steps.ver.outputs.tag }}"
-          SHA=$(git rev-parse --short HEAD)
           {
-            if [ "$MODE" = "snapshot" ]; then
-              echo "## Path of Building Community CN 定时快照"
+            echo "## Path of Building Community CN ${TAG}"
+            echo
+            echo "中文便携版，解压后运行 \`Path of Building.exe\` 即可使用（已内置简中字体与翻译）。"
+            echo
+            PREV=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
+            if [ -n "$PREV" ]; then
+              echo "**:sparkles: 自 $PREV 以来的变更**"
               echo
-              echo "> 由 dev 分支最新代码自动打包，可能包含尚未正式发布的翻译更新。构建 commit: \`$SHA\`"
-              echo
-              echo "中文便携版，解压后运行 \`Path of Building.exe\` 即可使用（已内置简中字体与翻译）。"
-              echo
-              echo "**:sparkles: 近期提交**"
+              git log --pretty=format:'- %s (%h)' "${PREV}..${TAG}" | grep -v '^$' || true
+            else
+              echo "首个自动发布版本。"
               echo
               git log --pretty=format:'- %s (%h)' -20 || true
-            else
-              echo "## Path of Building Community CN ${TAG}"
-              echo
-              echo "中文便携版，解压后运行 \`Path of Building.exe\` 即可使用（已内置简中字体与翻译）。"
-              echo
-              PREV=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
-              if [ -n "$PREV" ]; then
-                echo "**:sparkles: 自 $PREV 以来的变更**"
-                echo
-                git log --pretty=format:'- %s (%h)' "${PREV}..${TAG}" | grep -v '^$' || true
-              else
-                echo "首个自动发布版本。"
-                echo
-                git log --pretty=format:'- %s (%h)' -20 || true
-              fi
             fi
           } > release_notes.md
           cat release_notes.md
@@ -140,27 +112,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          MODE="${{ steps.ver.outputs.mode }}"
           TAG="${{ steps.ver.outputs.tag }}"
           ZIP=$(ls dist/*.zip)
+          # 若 tag 上已存在同名 release 则复用，否则新建
           if gh release view "$TAG" >/dev/null 2>&1; then
-            # 已存在则复用（快照每次覆盖更新）
-            if [ "$MODE" = "snapshot" ]; then
-              gh release edit "$TAG" --title "Path of Building Community CN 定时快照" \
-                --notes-file release_notes.md --draft=false --prerelease=true
-            else
-              gh release edit "$TAG" --title "Path of Building Community CN $TAG" \
-                --notes-file release_notes.md --draft=false --prerelease=false
-            fi
+            gh release edit "$TAG" --title "Path of Building Community CN $TAG" \
+              --notes-file release_notes.md --draft=false --prerelease=false
           else
-            # tag push 场景 tag 已存在；快照/手动触发时由 gh 在 checkout 的 commit 上创建 tag
-            if [ "$MODE" = "snapshot" ]; then
-              gh release create "$TAG" --title "Path of Building Community CN 定时快照" \
-                --notes-file release_notes.md --prerelease=true
-            else
-              gh release create "$TAG" --title "Path of Building Community CN $TAG" \
-                --notes-file release_notes.md
-            fi
+            # tag push 场景 tag 已存在；手动触发时由 gh 在 checkout 的 commit 上创建 tag
+            gh release create "$TAG" --title "Path of Building Community CN $TAG" \
+              --notes-file release_notes.md
           fi
           gh release upload "$TAG" "$ZIP" --clobber
           echo "Release published: https://github.com/${{ github.repository }}/releases/tag/$TAG"
